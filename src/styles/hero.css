@@ -1,0 +1,289 @@
+@keyframes atmosphere-drift {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 18px -6px;
+  }
+}
+
+@keyframes atmosphere-drift-slow {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -16px 8px;
+  }
+}
+
+.atmosphere-drift {
+  animation: atmosphere-drift 28s ease-in-out infinite alternate;
+}
+
+.atmosphere-drift-slow {
+  animation: atmosphere-drift-slow 40s ease-in-out infinite alternate;
+}
+
+.sky-hero {
+  --fx-swatch: 18px;
+  --fx-text-shadow: 0 4px 16px #1428461c;
+  --fx-sky: #749bd0;
+  pointer-events: none;
+}
+
+.sky-hero a,
+.sky-hero button,
+.sky-hero .sky-hero-looks,
+.sky-hero h1,
+.sky-hero .sky-hero-copy {
+  pointer-events: auto;
+}
+
+.sky-hero-host {
+  isolation: isolate;
+  background: var(--fx-sky);
+}
+
+.sky-hero-host[data-look="night"] {
+  --fx-sky: #27314b;
+}
+
+.sky-hero-host[data-look="morning"] {
+  --fx-sky: #aaa9bc;
+}
+
+.sky-hero-unsupported {
+  background: linear-gradient(180deg, #86a7d3 0%, var(--fx-sky) 55%, #5b7fae 100%);
+}
+
+.dusk-hero-host {
+  isolation: isolate;
+  --fx-sky: #1b2438;
+  background: var(--fx-sky);
+}
+
+.dusk-hero-host[data-look="night"] {
+  --fx-sky: #0c111c;
+}
+
+.dusk-hero-host[data-look="amber"] {
+  --fx-sky: #2a221c;
+}
+
+.dusk-hero-unsupported {
+  background: linear-gradient(180deg, #0b1020 0%, #1b2438 55%, #3a2e28 100%);
+}
+
+.dawn-hero-host {
+  isolation: isolate;
+  --fx-sky: #6a7a94;
+  background: var(--fx-sky);
+}
+
+.dawn-hero-host[data-look="before"] {
+  --fx-sky: #1a2238;
+}
+
+.dawn-hero-host[data-look="sepia"] {
+  --fx-sky: #8a7a68;
+}
+
+.dawn-hero-unsupported {
+  background: linear-gradient(180deg, #4a6288 0%, #6a7a94 55%, #c4a090 100%);
+}
+
+.eaves-hero-host {
+  isolation: isolate;
+  --fx-sky: #2a3048;
+  background: var(--fx-sky);
+}
+
+.eaves-hero-host[data-look="night"] {
+  --fx-sky: #0c101c;
+}
+
+.eaves-hero-host[data-look="ink"] {
+  --fx-sky: #3a3834;
+}
+
+.eaves-hero-unsupported {
+  background: linear-gradient(180deg, #1a243c 0%, #2a3048 55%, #4a4868 100%);
+}
+
+.blue-hero-host {
+  isolation: isolate;
+  --fx-sky: #0a1020;
+  background: var(--fx-sky);
+}
+
+.blue-hero-host[data-look="blue"] {
+  --fx-sky: #0a1828;
+}
+
+.blue-hero-host[data-look="sunrise"] {
+  --fx-sky: #2a2438;
+}
+
+.blue-hero-unsupported {
+  background: linear-gradient(180deg, #050814 0%, #0a1020 55%, #1a2038 100%);
+}
+
+.sky-hero-canvas-host {
+  pointer-events: auto;
+  user-select: none;
+}
+
+.sky-hero-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--fx-sky);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.sky-hero-canvas.is-drawn {
+  opacity: 1;
+}
+
+.sky-hero .fx-el-in,
+.sky-hero .fx-title-in,
+.sky-hero-index .sky-hero-row {
+  opacity: 0;
+  text-shadow: var(--fx-text-shadow);
+  animation: fx-wait 0s linear 5s 1 forwards;
+}
+
+.sky-hero[data-fx-ready] .fx-el-in,
+.sky-hero[data-fx-ready] .sky-hero-index .sky-hero-row {
+  animation: fx-el-in 0.8s ease-out both;
+  animation-delay: calc(var(--fx-order, 3) * 0.3s + var(--fx-row, 0) * 45ms);
+}
+
+.sky-hero[data-fx-ready] .fx-title-in {
+  animation: fx-title-in 0.8s ease-out both;
+  animation-delay: calc(var(--fx-order, 1) * 0.3s);
+}
+
+.sky-hero-looks {
+  position: absolute;
+  z-index: 20;
+  bottom: 22px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.sky-hero-look {
+  box-sizing: border-box;
+  width: var(--fx-swatch);
+  height: var(--fx-swatch);
+  padding: 0;
+  overflow: hidden;
+  color: transparent;
+  font-size: 0;
+  appearance: none;
+  cursor: pointer;
+  background: var(--sw);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(20, 40, 70, 0.08);
+  transition:
+    border-width 0.16s,
+    transform 0.16s,
+    border-color 0.16s;
+}
+
+.sky-hero-look:hover {
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.sky-hero-look:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.sky-hero-look.is-on {
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  transform: scale(1.04);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .sky-hero-index:hover li:not(:hover) {
+    opacity: 0.8;
+    filter: blur(0.5px);
+  }
+
+  .sky-hero-index:hover li:hover + li {
+    opacity: 0.94;
+    filter: blur(0.15px);
+  }
+
+  .sky-hero-index:hover li:hover + li + li {
+    opacity: 0.86;
+    filter: blur(0.35px);
+  }
+}
+
+.sky-hero-index li {
+  transition:
+    opacity 0.4s,
+    filter 0.4s;
+}
+
+@keyframes fx-title-in {
+  0% {
+    opacity: 0;
+    filter: blur(26px);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes fx-el-in {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes fx-wait {
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere-drift,
+  .atmosphere-drift-slow {
+    animation: none;
+  }
+
+  .sky-hero,
+  .sky-hero * {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .sky-hero-canvas {
+    opacity: 1;
+  }
+}

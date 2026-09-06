@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/prose.css";
+@import "../styles/hero.css";
+
+html {
+  background: var(--paper);
+  font-optical-sizing: auto;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--type-body);
+  line-height: var(--type-body-leading);
+  overflow-wrap: break-word;
+}
+
+a {
+  text-underline-position: from-font;
+  text-decoration-thickness: from-font;
+  text-decoration-skip-ink: auto;
+}
+
+img,
+svg,
+canvas,
+a {
+  -webkit-user-drag: none;
+}
+
+header,
+footer {
+  user-select: none;
+}
+
+abbr {
+  text-decoration: underline dotted;
+  text-underline-position: from-font;
+  text-decoration-thickness: from-font;
+}
+
+::selection {
+  color: var(--ink);
+  background-color: var(--selection);
+  text-shadow: none;
+}
+
+::target-text {
+  color: var(--ink);
+  background-color: var(--selection);
+  text-shadow: none;
+}

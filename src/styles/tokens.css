@@ -1,0 +1,103 @@
+:root {
+  --paper: #f3efe6;
+  --paper-deep: #ebe6db;
+  --ink: #1a1814;
+  --ink-muted: #6a645a;
+  --ink-faint: #9a9388;
+  --rule: #d4cec3;
+  --sky-top: #5d92b8;
+  --sky-mid: #8eb9d4;
+  --sky-horizon: #d5e5ee;
+  --highlight: #c4a23a;
+  --selection: color-mix(in srgb, var(--highlight) 42%, var(--paper));
+  --cloud: rgba(255, 255, 255, 0.58);
+  --hero-ink: #ffffff;
+  --measure: 65ch;
+  --measure-wide: 80ch;
+  --page-gutter: 1.25rem;
+  --header-h: 3.75rem;
+
+  /* Article rhythm. Headings belong to what follows.
+     em values are tuned so physical gaps hold after the title/heading sizes. */
+  --space-prose: 0.75em;
+  --space-prose-head: 0.4em;
+  --space-prose-h2: 1.75em;
+  --space-prose-h3: 1.15em;
+  --space-prose-block: 1.25em;
+
+  /* Role-based type scale. Use the role, not a one-off size. */
+  --type-display: 2.75rem;
+  --type-display-leading: 1.1;
+  --type-display-weight: 600;
+  --type-display-md: 3rem;
+  --type-display-md-leading: 1.1;
+  --type-display-lg: 3.75rem;
+  --type-display-lg-leading: 1.1;
+  --type-title: 2.25rem;
+  --type-title-leading: 1.1;
+  --type-title-weight: 600;
+  --type-heading: 1.75rem;
+  --type-heading-leading: 1.2;
+  --type-heading-weight: 600;
+  --type-lead: 1.125rem;
+  --type-lead-leading: 1.5;
+  --type-body: 1rem;
+  --type-body-leading: 1.6;
+  --type-ui: 0.875rem;
+  --type-ui-leading: 1.5;
+  --type-caption: 0.8125rem;
+  --type-caption-leading: 1.4;
+  --type-label: 0.75rem;
+  --type-label-leading: 1.4;
+  --letter-heading: -0.02em;
+  --letter-label: 0.05em;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-sky-top: var(--sky-top);
+  --color-sky-mid: var(--sky-mid);
+  --color-sky-horizon: var(--sky-horizon);
+  --color-hero-ink: var(--hero-ink);
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-source-serif);
+  --font-mono: var(--font-geist-mono);
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--type-display-leading);
+  --text-display--font-weight: var(--type-display-weight);
+  --text-display-md: var(--type-display-md);
+  --text-display-md--line-height: var(--type-display-md-leading);
+  --text-display-lg: var(--type-display-lg);
+  --text-display-lg--line-height: var(--type-display-lg-leading);
+  --text-title: var(--type-title);
+  --text-title--line-height: var(--type-title-leading);
+  --text-title--font-weight: var(--type-title-weight);
+  --text-heading: var(--type-heading);
+  --text-heading--line-height: var(--type-heading-leading);
+  --text-heading--font-weight: var(--type-heading-weight);
+  --text-lead: var(--type-lead);
+  --text-lead--line-height: var(--type-lead-leading);
+  --text-body: var(--type-body);
+  --text-body--line-height: var(--type-body-leading);
+  --text-ui: var(--type-ui);
+  --text-ui--line-height: var(--type-ui-leading);
+  --text-caption: var(--type-caption);
+  --text-caption--line-height: var(--type-caption-leading);
+  --text-label: var(--type-label);
+  --text-label--line-height: var(--type-label-leading);
+  --tracking-heading: var(--letter-heading);
+  --tracking-label: var(--letter-label);
+  --max-width-measure: var(--measure);
+  --max-width-measure-wide: var(--measure-wide);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --page-gutter: 2rem;
+  }
+}
