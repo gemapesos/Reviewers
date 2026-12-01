@@ -1,0 +1,146 @@
+---
+title: Module 4
+dek: "Malware families, email and browser fraud, social-engineering deception, and attacks across wired networks, wireless links, and applications."
+subject: CS0081
+status: notes
+type: article
+updated: "2026-11-29"
+order: 4
+sources:
+  - file: sources/cs0081/module-04/IT201 Module 4 - Cybersecurity Threats, Vulnerabilities, and Attacks.pdf
+    pages: "pp. 1–25"
+---
+
+This module examines how attackers actually breach systems and manipulate users: core malware families, email and browser deception, non-technical social engineering, network and wireless attacks, and application vulnerabilities alongside the coding and configuration practices that stop them.
+
+## Malware and malicious code
+
+### Types of malware
+
+**Malware** is software or code written intentionally to infiltrate, spy on, disrupt, or take control of end devices and networks.
+
+<DataTable caption="Six core malware categories, how they attach or trigger, and how they spread.">
+
+| Malware | Attachment and host | Execution and impact |
+| --- | --- | --- |
+| Virus | Malicious executable code attached to another executable file, such as a legitimate program. | Usually requires end-user initiation to run and may activate on a specific date or time. |
+| Worm | Independent malicious code requiring no host program. | Replicates by exploiting network vulnerabilities without further user participation, often slowing networks. |
+| Trojan horse | Binds itself to non-executable files such as images, audio files, or games under the guise of a desired operation. | Exploits the privileges of the user who runs it. |
+| Logic bomb | Dormant code embedded in a system awaiting a trigger condition. | Awakens on a date, time, program launch, or deleted user account to execute harmful actions. |
+| Ransomware | Locks a computer system or its data until a ransom is paid. | Typically encrypts files with a key unavailable to the victim. |
+| Backdoors and rootkits | Code introduced after initial compromise. | A backdoor bypasses normal authentication; a rootkit modifies the OS itself to maintain persistent remote access. |
+
+</DataTable>
+
+### Email and browser attacks
+
+Because billions of people rely on email and web browsers daily, attackers exploit both channels with deceptive software and fraudulent messages.
+
+**Spam.** Unsolicited junk email — usually advertising, but frequently carrying malicious links, malware attachments, or deceptive lures.
+
+**Spyware.** Software that records a user’s computer activity through activity trackers, keystroke capture, and data collection, often altering system security settings to stay hidden.
+
+**Adware.** Software that tracks visited websites to profile interests and display targeted, revenue-generating pop-up advertisements.
+
+**Scareware.** Deceptive software that forges pop-up alerts resembling genuine operating system dialogs to frighten users into installing malware or paying for fake fixes.
+
+**Browser plugins, SEO poisoning, and browser hijackers.** Legacy browser plugins such as Adobe Flash and Shockwave added rich graphics and animation, creating frequent exploit targets. **SEO poisoning** abuses Search Engine Optimization techniques so malicious pages rank near the top of search results. A **browser hijacker** — commonly installed silently through a drive-by download — alters browser settings to redirect users to attacker-chosen websites.
+
+### Phishing variations
+
+**Phishing** is fraud in which an attacker masquerades as a trustworthy entity over email, instant messaging, or social media to trick victims into revealing credentials or installing malware.
+
+<DataTable caption="Five targeted variations of phishing distinguished by target or medium.">
+
+| Attack | Medium or target | Distinguishing feature |
+| --- | --- | --- |
+| Phishing | Mass email, IM, or social media | Impersonates a reputable organization or person to harvest logins or financial data. |
+| Spear phishing | Customized email | Tailored specifically to one individual target. |
+| Vishing | Voice communication (VoIP or recorded messages) | Spoofs caller IDs from legitimate organizations to deceive victims by phone. |
+| Pharming | Impersonated website | Redirects or mimics a legitimate site to steal entered credentials. |
+| Whaling | High-profile executives | Targets senior leaders or high-value individuals inside an organization. |
+
+</DataTable>
+
+## Deception and social engineering
+
+### Social engineering
+
+A non-technical method of gathering information or gaining access by manipulating human behavior — preying on helpfulness, trust, fear, or curiosity rather than software flaws.
+
+<DataTable caption="Common physical and psychological social-engineering techniques.">
+
+| Technique | How the attacker manipulates the target |
+| --- | --- |
+| Pretexting | Invents a believable lie or scenario (for example, pretending to verify personal or financial details over the phone) to extract privileged information. |
+| Quid pro quo | “Something for something” — offers a gift, prize, or favor in exchange for personal information. |
+| Shoulder surfing | Directly observes PINs, access codes, or card numbers from nearby, with binoculars, or through cameras. |
+| Dumpster diving | Searches discarded paper, receipts, or media in trash for sensitive information. |
+| Impersonation and hoaxes | Poses as an authority (such as a tax agency representative claiming unpaid taxes); workplace hoax emails and joke forwards can also violate acceptable use policies. |
+| Piggybacking and tailgating | Follows closely behind an authorized person to enter a physically restricted area. |
+
+</DataTable>
+
+## Network, wireless, and application attacks
+
+### Wired and network attacks
+
+Network attacks target availability, confidentiality of traffic in transit, and trust relationships between hosts.
+
+<DataTable caption="Six core network and host-monitoring cyberattacks.">
+
+| Attack | Mechanism and consequence |
+| --- | --- |
+| Denial-of-Service (DoS) | Interrupts network services for users, devices, or applications; simple even for unskilled attackers, yet causes major time and financial loss. |
+| Sniffing | Monitors and captures all traffic crossing a network interface card (NIC) via software or hardware regardless of destination address. |
+| Spoofing | Impersonates a trusted host to exploit mutual authentication or trust relationships between two systems. |
+| Man-in-the-Middle (MitM) | Intercepts communications between two hosts to steal or alter messages silently and take control without user knowledge. |
+| Zero-day attack | Exploits a software vulnerability unknown or undisclosed by the vendor; **zero hour** marks the moment the exploit is discovered. |
+| Keyboard logging | Uses installed software or a physical hardware logger to record keystrokes and email captured usernames, passwords, and visited URLs. |
+
+</DataTable>
+
+<Figure caption="A man-in-the-middle intercepts and relays traffic between victim and server while both endpoints believe they are communicating directly." wide>
+  <Photo
+    id="mitm-interception"
+    alt="A shadowed operator in an arched dusk hall intercepting golden signal arcs between a workstation labeled Victim and a rack labeled Server."
+  />
+</Figure>
+
+### Wireless and mobile attacks
+
+Smartphones and wireless LANs introduce attacks tailored to mobile apps, radio spectrum, and Bluetooth.
+
+**Grayware.** Mobile applications that behave in annoying or undesirable ways and pose privacy or security risks even without containing classic malware.
+
+**SMiShing.** SMS phishing — fake text messages that lure victims to malicious websites (which may trigger malware downloads) or phone numbers to disclose credit card or account details.
+
+**Rogue access points and RF jamming.** A **rogue access point** is an unauthorized wireless AP plugged into a secure network. **Radio-frequency (RF) jamming** deliberately disrupts wireless, radio, or satellite transmissions, adding to accidental electromagnetic interference (EMI), radio-frequency interference (RFI), lightning, or fluorescent-light noise.
+
+**Bluejacking and bluesnarfing.** **Bluejacking** sends unsolicited messages to a nearby Bluetooth device, whereas **bluesnarfing** covertly copies victim data — such as emails and contact lists — off the device.
+
+**WEP and WPA/WPA2 attacks.** **Wired Equivalent Privacy (WEP)** lacked key management, allowing shared encryption keys to proliferate and enabling attackers to recover the key from observed traffic. **WPA** and **WPA2** fixed passive key recovery, yet attackers can still sniff packets exchanged between an AP and legitimate client and run offline passphrase-cracking attacks.
+
+**Defending wireless networks.** Change factory default settings to enable authentication and encryption; place wireless access points outside the main firewall or inside a **demilitarized zone (DMZ)** alongside untrusted email and web servers; scan for rogue APs and unauthorized stations using tools such as **NetStumbler**; enforce a separate guest Wi-Fi policy for visitors; and require a remote-access **VPN** for authorized employees.
+
+### Application attacks
+
+Software bugs let attackers hijack browsers, query databases, corrupt memory, or execute arbitrary OS commands.
+
+<DataTable caption="Five major application-layer attacks and plugin risks.">
+
+| Attack | How it works |
+| --- | --- |
+| Cross-Site Scripting (XSS) | Involves three participants — criminal, victim, and vulnerable website: the attacker injects client-side scripts into web pages that later execute in victims’ browsers. |
+| Code injection (SQL and XML) | Exploits programs that fail to validate database queries, letting attackers manipulate SQL or XML databases. |
+| Buffer overflow | Writes data past the boundaries of an allocated memory buffer into adjacent process memory, causing crashes, data leaks, or privilege escalation. |
+| Remote Code Execution (RCE) | Lets an attacker execute arbitrary commands on a target machine with the privileges of the user running the vulnerable app. |
+| ActiveX and Java control abuse | Malicious third-party ActiveX controls (used in legacy Internet Explorer and Microsoft apps) can monitor browsing or log keys; Java Virtual Machine (JVM) flaws can let untrusted code escape its sandbox. |
+
+</DataTable>
+
+**Defending against application attacks.** Write solid code; treat every input arriving from outside a function as hostile and validate all inputs strictly; and keep operating systems and applications updated, selecting manual updates whenever automatic updates are not available.
+
+<Callout title="When you review">
+Separate viruses, worms, and Trojan horses by host requirement and propagation, contrast phishing, spear phishing, vishing, pharming, whaling, and SMiShing, distinguish bluejacking from bluesnarfing, and identify why WEP fails differently from WPA2.
+</Callout>

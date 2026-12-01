@@ -1,0 +1,199 @@
+{
+  "photosynthesis": {
+    "course": "ged0065",
+    "destFile": "photosynthesis.png",
+    "dest": "/figures/ged0065/photosynthesis.png",
+    "picks": [
+      {
+        "optionId": "photosynthesis-1",
+        "title": "Overall process — sunflower",
+        "why": "One plant, four arrows: sunlight, CO₂, and water in; oxygen and carbohydrate out.",
+        "source": "https://commons.wikimedia.org/wiki/File:Photosynthesis_en.svg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Photosynthesis_en.svg?width=1600",
+        "file": "Photosynthesis_en.svg"
+      }
+    ]
+  },
+  "decomposition": {
+    "course": "ged0065",
+    "destFile": "decomposition.png",
+    "dest": "/figures/ged0065/decomposition.png",
+    "picks": [
+      {
+        "optionId": "decomposition-3",
+        "title": "Compost heap",
+        "why": "Wide pile of leaves and waste returning to soil.",
+        "source": "https://commons.wikimedia.org/wiki/File:Compost_heap.jpg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Compost_heap.jpg?width=2000",
+        "file": "Compost_heap.jpg"
+      },
+      {
+        "optionId": "decomposition-4",
+        "title": "Forest leaf litter",
+        "why": "The forest-floor version of the same claim — fallen leaves becoming soil.",
+        "source": "https://commons.wikimedia.org/wiki/File:Leaf_litter.jpg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Leaf_litter.jpg?width=2000",
+        "file": "Leaf_litter.jpg"
+      },
+      {
+        "optionId": "decomposition-5",
+        "title": "Mycelium",
+        "why": "The decomposer itself: fungal threads that unlock nutrients in dead matter.",
+        "source": "https://commons.wikimedia.org/wiki/File:Mycelium.jpg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mycelium.jpg?width=1600",
+        "file": "Mycelium.jpg"
+      }
+    ]
+  },
+  "flower-reproduction": {
+    "course": "ged0065",
+    "destFile": "flower-reproduction.png",
+    "dest": "/figures/ged0065/flower-reproduction.png",
+    "picks": [
+      {
+        "optionId": "flower-reproduction-1",
+        "title": "Mature flower cutaway",
+        "why": "Pistil and stamen labeled — the organs the note names.",
+        "source": "https://commons.wikimedia.org/wiki/File:Mature_flower_diagram.svg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mature_flower_diagram.svg?width=1600",
+        "file": "Mature_flower_diagram.svg"
+      }
+    ]
+  },
+  "soil-formation": {
+    "course": "ged0065",
+    "destFile": "soil-formation.png",
+    "dest": "/figures/ged0065/soil-formation.png",
+    "picks": [
+      {
+        "optionId": "soil-formation-1",
+        "title": "Generic soil profile",
+        "why": "A–B–C–R block that matches the note’s horizon language.",
+        "source": "https://commons.wikimedia.org/wiki/File:Soil_profile.svg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Soil_profile.svg?width=1200",
+        "file": "Soil_profile.svg"
+      }
+    ]
+  },
+  "pollination": {
+    "course": "ged0065",
+    "destFile": "pollination.png",
+    "dest": "/figures/ged0065/pollination.png",
+    "picks": [
+      {
+        "optionId": "pollination-3",
+        "title": "Bee on a flower",
+        "why": "The note’s example animal, dusted and working the bloom.",
+        "source": "https://commons.wikimedia.org/wiki/File:Bee_pollinating_a_flower.jpg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bee_pollinating_a_flower.jpg?width=2000",
+        "file": "Bee_pollinating_a_flower.jpg"
+      },
+      {
+        "optionId": "pollination-4",
+        "title": "Honey bee, pollen visible",
+        "why": "Close honey-bee still with pollen on the body.",
+        "source": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_-_honey_bee.jpg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Apis_mellifera_-_honey_bee.jpg?width=2000",
+        "file": "Apis_mellifera_-_honey_bee.jpg"
+      }
+    ]
+  },
+  "biodiversity": {
+    "course": "ged0065",
+    "destFile": "biodiversity.png",
+    "dest": "/figures/ged0065/biodiversity.png",
+    "picks": [
+      {
+        "optionId": "biodiversity-2",
+        "title": "Biodiversity by Dano",
+        "why": "The Wikipedia lead photograph: stacked life in one habitat.",
+        "source": "https://commons.wikimedia.org/wiki/File:Biodiversity_by_Dano.jpg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Biodiversity_by_Dano.jpg?width=2000",
+        "file": "Biodiversity_by_Dano.jpg"
+      }
+    ]
+  },
+  "sun-layers": {
+    "course": "ged0065",
+    "destFile": "sun-layers.png",
+    "dest": "/figures/ged0065/sun-layers.png",
+    "picks": [
+      {
+        "optionId": "sun-layers-2",
+        "title": "Layers with temperatures",
+        "why": "NASA disk plus labeled zones and temperature ranges.",
+        "source": "https://commons.wikimedia.org/wiki/File:Layers_of_the_Sun.png",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Layers_of_the_Sun.png?width=2000",
+        "file": "Layers_of_the_Sun.png"
+      }
+    ]
+  },
+  "water-cycle": {
+    "course": "ged0065",
+    "destFile": "water-cycle.png",
+    "dest": "/figures/ged0065/water-cycle.png",
+    "picks": [
+      {
+        "optionId": "water-cycle-2",
+        "title": "Vector water cycle",
+        "why": "A simpler evaporation–condensation–precipitation loop.",
+        "source": "https://commons.wikimedia.org/wiki/File:Water_cycle.svg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Water_cycle.svg?width=1600",
+        "file": "Water_cycle.svg"
+      }
+    ]
+  },
+  "carbon-cycle": {
+    "course": "ged0065",
+    "destFile": "carbon-cycle.png",
+    "dest": "/figures/ged0065/carbon-cycle.png",
+    "picks": [
+      {
+        "optionId": "carbon-cycle-1",
+        "title": "NASA / DOE carbon cycle",
+        "why": "The Earth Observatory plate: plants, ocean, fossil fuels, fluxes in GtC.",
+        "source": "https://commons.wikimedia.org/wiki/File:Carbon_cycle.jpg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Carbon_cycle.jpg?width=2000",
+        "file": "Carbon_cycle.jpg"
+      }
+    ]
+  },
+  "rock-cycle": {
+    "course": "ged0065",
+    "destFile": "rock-cycle.png",
+    "dest": "/figures/ged0065/rock-cycle.png",
+    "picks": [
+      {
+        "optionId": "rock-cycle-1",
+        "title": "NPS rock cycle",
+        "why": "The National Park Service classroom loop: igneous, sedimentary, metamorphic.",
+        "source": "https://commons.wikimedia.org/wiki/File:Rock_cycle_nps.PNG",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rock_cycle_nps.PNG?width=1600",
+        "file": "Rock_cycle_nps.PNG"
+      }
+    ]
+  },
+  "moon-phases": {
+    "course": "ged0065",
+    "destFile": "moon-phases.png",
+    "dest": "/figures/ged0065/moon-phases.png",
+    "picks": [
+      {
+        "optionId": "moon-phases-2",
+        "title": "Phases of the Moon (photo moons)",
+        "why": "Orbit diagram using real Moon photographs for each phase.",
+        "source": "https://commons.wikimedia.org/wiki/File:Phases_of_the_Moon.png",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Phases_of_the_Moon.png?width=1600",
+        "file": "Phases_of_the_Moon.png"
+      },
+      {
+        "optionId": "moon-phases-4",
+        "title": "Phases around Earth",
+        "why": "Compact SVG of the eight positions.",
+        "source": "https://commons.wikimedia.org/wiki/File:Phases-of-the-moon-diagram.svg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Phases-of-the-moon-diagram.svg?width=1600",
+        "file": "Phases-of-the-moon-diagram.svg"
+      }
+    ]
+  }
+}

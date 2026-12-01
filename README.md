@@ -1,13 +1,14 @@
 # Reviewers
 
-Public study notes for five courses. There is no login. The published text keeps the lecture PDFs’ **coverage, claims, terms, and teaching order**. The voice is rewritten study text, not a slide transcript. See **Writing notes**.
+Public study notes for six courses. There is no login. The published text keeps the lecture PDFs’ **coverage, claims, terms, and teaching order**. The voice is rewritten study text, not a slide transcript. See **Writing notes**.
 
-Figures from the slides are **not** pasted in by default. They are redrawn so every page uses the same type, line weight, and palette.
+Figures from the slides are **not** pasted in by default. They are generated as style-frame images in the header palette (sky, gold, olive, ink), then captioned like the rest of the note.
 
 ## Subjects
 
 | Code | Title | Hub |
 | --- | --- | --- |
+| CS0037 | Social Issues and Professional Practice | `/cs0037` |
 | CS0039 | CS Project 2 | `/cs0039` |
 | CS0081 | Introduction to Cybersecurity and Cybersecurity Essentials | `/cs0081` |
 | GED0065 | Environmental Science | `/ged0065` |
@@ -26,7 +27,9 @@ Warm paper, serif titles, quiet sans body, comfortable vertical rhythm, dotted-l
 
 **Home list:** [Distill](https://distill.pub/) — one vertical index of subjects, not a card grid.
 
-**Figures:** [A Gentle Introduction to Graph Neural Networks](https://distill.pub/2021/gnn-intro/) — captioned figures that can run wider than the text.
+**Figures (layout):** [A Gentle Introduction to Graph Neural Networks](https://distill.pub/2021/gnn-intro/) — captioned figures that can run wider than the text (`--measure-wide`).
+
+**Figures (look):** generated style-frame images in the header palette — atmospheric gradients, sculpted silhouettes, short in-picture labels. Not React SVG. The rules live in `.cursor/skills/concept-diagrams/`.
 
 **Interactivity, only when it teaches better than prose:** [Parametric Press, Carbon History](https://parametric.press/issue-02/carbon-history/). [Seeing Theory](https://seeing-theory.brown.edu/basic-probability/index.html) is a last-resort reference for fully visual essays.
 
@@ -36,7 +39,7 @@ These notes are long-form study text: a term heading, a genus–differentia sent
 
 Rules from Butterick’s *Practical Typography*, Distill’s text column, and the writing rule that the heading and first sentence are one unit.
 
-**Measure.** Reading text and headings cap at `--measure` (`65ch`). Tables and `wide` figures may go to `--measure-wide` (`80ch`), centered on that column. Do not set a one-off max-width.
+**Measure.** Reading text, headings, and tables stay on `--measure` (`65ch`). A table row wider than the column scrolls inside it. `wide` figures may go to `--measure-wide` (`80ch`), centered on that column. Do not set a one-off max-width.
 
 **Type roles.** Body stays `--type-body` (`1rem` / `400` / leading `1.6`). `h2` is title (`2.25rem` / `600`). `h3` is heading (`1.75rem` / `600`). Display sits above title so the page `h1` stays the loudest line. Do not invent a size.
 
@@ -56,6 +59,7 @@ Subject hubs and article title pages use `AtmosphereHero`. The type and outline 
 
 | Subject | Atmosphere |
 | --- | --- |
+| CS0037 Social Issues and Professional Practice | `placeholder` — CSS sky until a scene is designed |
 | GED0065 Environmental Science | `sky-branches` — WebGL sky, moon, clouds, wind-swayed branches |
 | CS0081 Cybersecurity | `dusk-masts` — dusk sky, amber-lit mist, moon, blurred radio masts |
 | GED0049 Life and Works of Rizal | `bagumbayan-dawn` — dawn over the bay, sea mist, back-turned silhouette, ink lines |
@@ -72,7 +76,7 @@ Do not upload PDFs through the site. There is no scraper.
 2. Create `content/articles/{subject}/module-01.mdx` (zero-padded module number).
 3. Rewrite the PDF into study text. Follow **Writing notes**. Same coverage and claims; do not invent new lessons.
 4. Restyle source tables as Markdown or HTML tables.
-5. Recreate diagrams as React/SVG in `src/components/figures/` or as designed assets in `public/figures/`. Until a drawing exists, use `FigurePlaceholder`. Use an original raster only when a photograph is the point.
+5. Recreate diagrams as generated style-frame images in `public/figures/`, registered in `src/components/article/Photo.tsx`. Until an image exists, use `FigurePlaceholder`. Use an original photograph only when a photograph is the point.
 6. Fill in frontmatter, including `sources` so the PDF and page range stay attached to the note.
 
 ```yaml
@@ -135,7 +139,7 @@ src/lib/mdx.tsx                  MDX render via next-mdx-remote
 src/components/hero/             AtmosphereHero + per-subject scenes
 docs/atmospheres.md              How to build a hero atmosphere
 src/components/article/          Prose, tables, figures, previous/next pager
-src/components/figures/          Redrawn diagrams
+public/figures/                  Photographs and generated style frames
 src/components/interactive/      Optional widgets later
 ```
 

@@ -1,0 +1,137 @@
+---
+title: Module 1
+dek: "Personal and organizational data, the CIA triad, attacker motives and cyberwarfare, common vulnerabilities and malware, and the tools that defend users and organizations."
+subject: CS0081
+status: notes
+type: article
+updated: "2026-11-29"
+order: 1
+sources:
+  - file: sources/cs0081/module-01/01_m1_main.md
+  - file: sources/cs0081/syllabus/IT00201_IT SPECIALIZATION 4 - INTRODUCTION TO CYBERSECURITY AND CYBERSECURITY ESSENTIALS.pdf
+    pages: "pp. 2–3"
+---
+
+This module introduces why digital information needs protection: what makes personal and organizational data valuable, the three properties of the CIA triad, who attacks systems and why, the vulnerabilities and malware they exploit, and the personal and enterprise defenses that stop them.
+
+## The need for cybersecurity
+
+Every phone login, Wi-Fi connection, message, file upload, and online service creates, transmits, or stores information that attracts attackers. Security work therefore begins by mapping what data exists and what happens if it is lost or altered.
+
+### Personal data
+
+Information tied to an individual’s **offline and online identity**, computing devices, and daily records. Personal targets include school and education records, medical histories, online banking and financial accounts, employment records, social media profiles, emails, cloud files, photos, and smart-home or mobile devices. Compromising even one online account can hand an attacker credentials, identity details, and leverage for fraud, extortion, or impersonation.
+
+### Organizational data
+
+Information managed by enterprises, schools, and governments at much higher scale and consequence. It spans **personnel records**, **intellectual property**, **financial data**, **customer databases**, **Internet of Things (IoT)** sensor streams, and **Big Data** repositories. A single breach or exploited vulnerability can cause stolen records, interrupted services, financial loss, damaged reputation, and compromised infrastructure.
+
+### The CIA triad
+
+The three core security properties that any policy, control, or incident response seeks to preserve.
+
+<DataTable caption="The three properties of the CIA triad, the failures they prevent, and typical controls.">
+
+| Property | What it protects | Example failure | Common controls |
+| --- | --- | --- | --- |
+| Confidentiality | Keeps information hidden from unauthorized people, processes, and devices. | Leaked grade records or stolen login credentials. | Authentication, access control, encryption. |
+| Integrity | Ensures information stays accurate, complete, and unaltered except by authorized action. | Tampered financial records or altered files. | Hashing, validation checks, access restrictions. |
+| Availability | Keeps systems, services, and data accessible when authorized users need them. | Ransomware lockout or an overloaded exam portal. | Backups, redundancy, patching, DoS defense. |
+
+</DataTable>
+
+## Attackers, ethics, and cyberwarfare
+
+### Cyber attackers
+
+Individuals and groups who probe or compromise systems, classified by authorization, skill, and motive. **White-hat** attackers work with permission to find weaknesses so defenders can fix them. **Gray-hat** attackers operate in the middle — finding flaws without prior authorization, sometimes disclosing them and sometimes acting on personal agendas. **Black-hat** attackers break into systems without permission for financial gain, espionage, or malice.
+
+Attackers also span **amateurs (script kiddies)** relying on prebuilt tools, skilled **hackers**, and **organized attackers** backed by crime syndicates or states. Equally critical is origin: **external threats** strike from outside the network, whereas **internal threats** come from employees, contractors, or partners acting either accidentally or intentionally with legitimate access.
+
+### Legal and ethical responsibilities
+
+Technical skill alone does not separate a cybersecurity professional from an attacker. Specialists routinely hold elevated access to sensitive records and powerful scanning or testing tools, so every action is bounded by explicit organizational authorization, legal limits, privacy obligations, and professional ethics.
+
+### Cyberwarfare
+
+The use of cyberspace by states or state-backed actors during conflict to gain strategic advantage over an adversary. Rather than targeting individual consumers, cyberwarfare focuses on intelligence gathering, disrupting critical national infrastructure, and sabotaging military or government networks.
+
+## Vulnerabilities, malware, and infiltration
+
+### Security vulnerabilities
+
+Weaknesses in hardware, software, or operational practice that allow an attacker to compromise a system.
+
+<DataTable caption="Common technical and procedural vulnerabilities covered in Module 1.">
+
+| Vulnerability | Mechanism |
+| --- | --- |
+| Hardware vulnerability | Design or manufacturing flaw in physical computing or network equipment. |
+| Buffer overflow | Writing data past the memory boundary allocated to a program, overwriting adjacent memory. |
+| Non-validated input | Accepting user-supplied data without checking length, type, or format, enabling injection or crashes. |
+| Race condition | Flaw where system behavior depends on the timing or sequence of competing events. |
+| Weak security practices | Operational mistakes such as default passwords, unpatched software, or custom weak cryptography. |
+| Access-control problems | Overly broad permissions or broken authentication that let unauthorized users reach sensitive resources. |
+
+</DataTable>
+
+### Malware and cyberattacks
+
+**Malware** is software designed to infiltrate, spy on, disrupt, or damage a device or network.
+
+<DataTable caption="Malware families and network-disruption threats introduced in Module 1.">
+
+| Threat | How it operates |
+| --- | --- |
+| Spyware | Secretly collects activity data, keystrokes, or personal information from a user’s device. |
+| Bots and botnets | Compromised devices remotely controlled as a coordinated network to launch spam or attacks. |
+| Ransomware | Locks a system or encrypts files and demands payment for release. |
+| Scareware | Uses fake warnings or forged system alerts to frighten users into installing malware or paying money. |
+| Rootkit | Modifies system software to conceal malicious presence and maintain privileged backdoor access. |
+| DoS and DDoS | Floods or disrupts a target service so legitimate users cannot reach it. |
+
+</DataTable>
+
+### Methods of infiltration
+
+Attackers combine human deception with technical exploitation to cross a perimeter. **Social engineering** manipulates people into revealing secrets or bypassing rules. **Phishing** sends deceptive emails or messages disguised as trusted institutions to harvest credentials or deliver payloads. **Wi-Fi password attacks** crack weak wireless passphrases or intercept unencrypted traffic, while **vulnerability exploitation** targets unpatched software flaws directly.
+
+## Protecting personal data and privacy
+
+Defending personal devices and online identity rests on layered daily habits: use strong, unique passwords paired with multi-factor authentication; encrypt sensitive files and drives; keep operating systems and applications patched; maintain offline or separate backups; lock down home Wi-Fi with strong encryption and turn off unused wireless or Bluetooth radios; use a VPN on untrusted public networks; and limit personal details shared publicly online.
+
+## Organizational cyber defense and incident response
+
+### Perimeter and network defense
+
+Organizations deploy dedicated controls at network boundaries and across internal segments. **Firewalls** filter traffic entering or leaving a network according to policy rules, supported by **security appliances** and **malware detection** engines. **Intrusion Detection Systems (IDS)** monitor traffic passively for suspicious patterns and raise alerts, whereas **Intrusion Prevention Systems (IPS)** sit inline to block malicious packets immediately. At the routing layer, routers determine the best path between networks, and administrators verify connectivity across directly connected networks before enforcing perimeter filters.
+
+### Behavior-based security
+
+Signature-based tools recognize only previously cataloged malware, so organizations add behavior-based defenses to catch novel intrusions.
+
+**Honeypot.** A decoy system placed on a network to attract, observe, and study attacker behavior without exposing production assets.
+
+**Cyber Kill Chain.** A staged model describing the sequence of steps an attacker must complete to compromise a target, allowing defenders to break the attack at any stage.
+
+**NetFlow.** Network telemetry that records traffic flow metadata (source, destination, volume, timing) so analysts can spot abnormal behavior even inside encrypted traffic.
+
+### Incident prevention and response
+
+When prevention fails, coordinated teams and telemetry systems contain damage and preserve evidence.
+
+<DataTable caption="Core organizational technologies and teams for incident prevention and response.">
+
+| Component | Role |
+| --- | --- |
+| CSIRT | Computer Security Incident Response Team responsible for managing detection, containment, recovery, and follow-up. |
+| Security playbooks | Documented, repeatable procedures guiding how responders handle specific incident types. |
+| SIEM | Security Information and Event Management platform aggregating logs and alerts across systems for real-time correlation. |
+| DLP | Data Loss Prevention controls that detect and block unauthorized exfiltration of sensitive data. |
+| Role-Based Access Control (RBAC) | Restricts system and data permissions strictly according to each user’s organizational job role. |
+
+</DataTable>
+
+<Callout title="When you review">
+Distinguish white-hat, gray-hat, and black-hat attackers, explain how a buffer overflow differs from non-validated input and a race condition, and state the exact role of a honeypot, NetFlow, SIEM, DLP, and CSIRT.
+</Callout>

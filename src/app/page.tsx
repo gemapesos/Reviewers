@@ -16,8 +16,8 @@ export default function HomePage() {
         Course notes, cleaned for reading.
       </h1>
       <p className="mt-5 max-w-xl text-lead text-pretty text-ink-muted">
-        Five subjects. The text stays close to the lecture PDFs. Typos, grammar,
-        and unclear sentences are fixed. Figures are redrawn for this site.
+        Six subjects. The text stays close to the lecture PDFs. Typos, grammar,
+        and unclear sentences are fixed. Figures are generated for this site.
       </p>
       <div className="mt-14">
         <SubjectIndex rows={rows} />

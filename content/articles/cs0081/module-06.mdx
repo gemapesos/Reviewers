@@ -1,0 +1,108 @@
+---
+title: Module 6
+dek: "Cryptographic hashing, salting, and HMAC, digital signatures and X.509 certificates under PKI, and the rules that enforce database integrity."
+subject: CS0081
+status: notes
+type: article
+updated: "2026-11-29"
+order: 6
+sources:
+  - file: sources/cs0081/module-06/IT201 Module 6 - The Art of Ensuring Integrity.pdf
+    pages: "pp. 1–22"
+---
+
+This module examines how organizations verify that information remains accurate, authentic, and unaltered across its life cycle: cryptographic hashing, salting, and HMACs; digital signatures; X.509 digital certificates and Public Key Infrastructure; and the relational rules and validation checks that protect database integrity.
+
+## Types of data integrity controls
+
+### Hashing algorithms
+
+**Hashing** takes binary data of any length and computes a fixed-length digital fingerprint called a **hash value** or **message digest**. It acts as a **one-way mathematical function** — easy to compute in the forward direction, practically impossible to reverse — much like grinding coffee beans, where reconstructing the original beans from the grounds is virtually impossible.
+
+A cryptographic hash function holds four properties: the input can be any length, the output always has a fixed length, the function is one-way and irreversible, and two different inputs always produce different hash values.
+
+<DataTable caption="Modern hashing algorithms and digest sizes introduced in Module 6.">
+
+| Algorithm | Developer | Output length |
+| --- | --- | --- |
+| MD5 (Message Digest 5) | Ron Rivest | 128 bits |
+| SHA-224 | U.S. NIST | 224 bits |
+| SHA-256 | U.S. NIST | 256 bits |
+| SHA-384 | U.S. NIST | 384 bits |
+| SHA-512 | U.S. NIST | 512 bits |
+
+</DataTable>
+
+### Salting
+
+Adding a random string of characters (**salt**) to a password before hashing it. Without salting, two users who choose the same password produce identical password hashes, exposing both accounts if a hash table is leaked. By storing both the random salt and the resulting hash in the database, identical passwords yield completely different stored hashes.
+
+### HMAC
+
+**Keyed-Hash Message Authentication Code (HMAC)** strengthens a cryptographic hash function by feeding an additional **secret key** into the calculation alongside the plaintext message. Because only parties holding the secret key can generate or verify the resulting fixed-length fingerprint, HMAC adds **authentication** on top of integrity assurance.
+
+## Digital signatures
+
+A mathematical mechanism built on asymmetric cryptography that provides the electronic equivalent of a handwritten signature for messages, digital documents, and software. In many jurisdictions, digital signatures carry the same legal standing as manually signed paper documents, verifying that a signature is authentic, unalterable, not reusable across other documents, and non-repudiable.[^1]
+
+<Figure caption="Creating a digital signature: the document is hashed into a message digest and signed with the sender’s private key." wide>
+  <Photo
+    id="digital-signature"
+    alt="A luminous document labeled Message passing through a prism funnel to form a glowing seal labeled Message Digest, bound by an ornate key labeled Private Key into an emblem labeled Digital Signature."
+  />
+</Figure>
+
+To sign a document, a public-key algorithm such as **RSA** generates a mathematically related private and public key pair. The sender computes a message digest of the document and encrypts that digest with her **private key** to produce the digital signature; any recipient can then use her **public key** to verify both who signed the document and that no bit changed after signing.
+
+## Certificates and PKI
+
+### Digital certificates
+
+Electronic credentials — analogous to an **electronic passport** — that let users, hosts, and organizations exchange data securely over the Internet. A digital certificate authenticates that a sender is who they claim to be and supplies the verified public key a receiver needs to encrypt a confidential reply.
+
+### X.509 and Public Key Infrastructure
+
+Every entity must be able to parse a certificate regardless of which authority issued it. **X.509** defines the standard certificate structure across eleven fields: *Version Number*, *Serial Number*, *Certificate Algorithm Identifier*, *Issuer Name*, *Validity Period*, *Subject Name*, *Subject Public Key Information*, *Issuer Unique Identifier*, *Subject Unique Identifier*, *Extensions*, and the *Certificate Authority’s (CA) Digital Signature*.
+
+**Public Key Infrastructure (PKI)** is the full framework of policies, roles, and procedures required to create, manage, distribute, use, store, and revoke digital certificates.
+
+## Database integrity enforcement
+
+Databases store, retrieve, and analyze large collections of records organized into **tables**, **records** (rows), **fields** (columns), and individual **data** values. **Database integrity** means maintaining the accuracy, consistency, and reliability of that stored information.
+
+### Four database integrity rules
+
+<DataTable caption="The four relational database integrity constraints and how each preserves consistency.">
+
+| Rule | What it enforces | Example |
+| --- | --- | --- |
+| Entity integrity | Every table must have a **primary key** that uniquely identifies every row and is never `NULL` (missing or unknown). | Assigning a unique `Part ID` or customer `ID` to every row. |
+| Referential integrity | Foreign keys in one table must match valid primary keys in a referenced table, preventing deletion of linked records. | Requiring `Item Ordered` in a Customers table to match an existing `Part ID` in Inventory. |
+| Domain integrity | Every value in a column (attribute) must fall within a valid data type, length, format, and allowed set. | Limiting fields to exact lengths and formats for SSNs, card numbers, or email addresses. |
+| User-defined integrity | Enforces business-specific rules that fall outside the other three constraints. | Checking whether a customer placing an order is new and inserting them into Customers first. |
+
+</DataTable>
+
+Slide examples illustrate **domain integrity** at the column level: a U.S. Social Security Number must contain nine integers formatted `xxx-xx-xxxx`, entered by the customer and validated; a credit card number must contain sixteen integers formatted `xxxx-xxxx-xxxx-xxxx`, entered by the customer and validated; and an email address must contain at most 128 characters formatted `xxxx@xxxx.xxx` and validated by email response.
+
+### Database validation criteria
+
+A **validation rule** checks whether entered data meets designer-defined parameters for completeness, accuracy, and consistency across five criteria.
+
+<DataTable caption="Five database validation criteria used to catch entry errors.">
+
+| Criterion | What it checks |
+| --- | --- |
+| Size | Verifies the number of characters in a data item. |
+| Format | Checks that input matches a required structural pattern. |
+| Consistency | Verifies that codes agree across related data items. |
+| Range | Confirms a value falls between defined minimum and maximum bounds. |
+| Check digit | Appends an extra calculated digit for error detection — for instance, multiplying the first nine digits of an ISBN-10 by weights 10 down to 2, summing the products, and choosing the tenth check digit so the total is a multiple of 11. |
+
+</DataTable>
+
+<Callout title="When you review">
+Contrast hashing, salting, and HMAC, explain how RSA creates and verifies a digital signature, separate X.509 from PKI, and match primary keys, foreign keys, `NULL` restrictions, and ISBN check digits to the four database integrity rules.
+</Callout>
+
+[^1]: Module 6’s bullet text reads “Digital signatures also provide repudiation,” whereas its accompanying diagram states “Signature Cannot Be Repudiated” — non-repudiation is the intended property.

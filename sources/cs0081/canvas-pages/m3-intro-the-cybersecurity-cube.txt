@@ -1,0 +1,128 @@
+IT0201 • Module 3
+
+## 🧊 The Cybersecurity Cube
+
+ Understanding how information, security objectives, and safeguards work together to protect digital systems.
+
+### 👋 Welcome to Module 3!
+
+ Now that you have explored why cybersecurity matters and the people involved in protecting or attacking digital systems, it is time to look at one of the frameworks used to organize cybersecurity concepts.
+
+ In this module, you will be introduced to the Cybersecurity Cube , also known as the McCumber Cube .
+
+ This model provides a structured way of thinking about what we are protecting, how information is being used, and what safeguards should be applied .
+
+### 🧩 What Is the Cybersecurity Cube?
+
+ Cybersecurity professionals need more than an understanding of threats and attacks. They also need frameworks that help them organize security requirements and identify appropriate protection strategies.
+
+ The McCumber Cube helps visualize cybersecurity through three interconnected dimensions.
+
+ Instead of looking at security from only one perspective, the cube encourages professionals to consider security objectives, the state of information, and the safeguards used to protect it .
+
+### 🎯 The Three Dimensions of the Cybersecurity Cube
+
+ Think of the Cybersecurity Cube as three different questions that must be considered together.
+
+ 🔐 Dimension 1: The CIA Triad
+ The first dimension identifies the three primary security objectives of information systems:
+
+- Confidentiality – Ensuring that information is accessible only to authorized individuals.
+
+- Integrity – Ensuring that information remains accurate, complete, and protected from unauthorized modification.
+
+- Availability – Ensuring that information and systems are accessible when authorized users need them.
+
+ 💾 Dimension 2: States of Data
+ Information can exist in different states, and each state creates different security concerns.
+
+- Data at Rest – Information that is stored on devices, databases, servers, drives, or other storage systems.
+
+- Data in Transit – Information being transmitted from one location or device to another.
+
+- Data in Process – Information currently being accessed, modified, analyzed, or processed by a system.
+
+ 🛡️ Dimension 3: Security Safeguards
+ Security cannot depend on technology alone. The McCumber Cube identifies three broad categories of safeguards.
+
+- Technology – Security tools such as firewalls, encryption, authentication systems, antivirus software, and intrusion detection systems.
+
+- Policies and Practices – Rules, procedures, standards, guidelines, and organizational processes that guide secure behavior.
+
+- People – Users, administrators, cybersecurity professionals, managers, and other individuals responsible for maintaining security.
+
+### 🔗 The Big Idea: Security Works in Combination
+
+ The real value of the Cybersecurity Cube is not found by looking at each dimension separately.
+
+ Security decisions should consider all three dimensions together.
+
+ Security Objective   +   State of Data   +   Appropriate Safeguard   =   Stronger Protection
+
+ For example, protecting the confidentiality of data in transit may require technologies such as encryption, supported by organizational policies and trained users.
+
+### 🧠 Let's Apply the Cube
+
+ Imagine that a university stores student grades in an online information system.
+
+ The organization needs to consider:
+
+- Confidentiality: Only authorized users should be able to view student grades.
+
+- Integrity: Grades should not be changed without proper authorization.
+
+- Availability: Authorized students and faculty should be able to access the system when needed.
+
+- Data States: Grades must be protected while stored, transmitted, and processed.
+
+- Safeguards: Security technology, policies, and properly trained users must work together.
+
+### 💡 Why Does This Matter?
+
+ Cybersecurity problems are rarely solved with one tool or one security control.
+
+ A firewall cannot replace good policies. A strong password cannot help if users willingly provide their credentials to an attacker. Security policies are also ineffective if nobody follows them.
+
+ The Cybersecurity Cube reminds us that effective security requires a balanced combination of technology, policies, practices, and people .
+
+### 💭 Think About This
+
+ Imagine an organization has invested in the most advanced cybersecurity technologies available.
+
+ Would the organization automatically be secure if its employees ignored security policies?
+
+ Think about how the three dimensions of the Cybersecurity Cube help answer this question.
+
+### 🌍 Connecting the Cube to Security Standards
+
+ Frameworks such as the Cybersecurity Cube help cybersecurity professionals think systematically about information protection.
+
+ These principles also support broader organizational security practices and internationally recognized information-security standards, including the ISO/IEC 27000 series .
+
+### 🚀 Your Goal for This Module
+
+ By the end of this module, you should be able to:
+
+- Explain the purpose of the Cybersecurity Cube.
+
+- Describe the three principles of the CIA Triad: Confidentiality, Integrity, and Availability.
+
+- Differentiate between data at rest, data in transit, and data in process.
+
+- Identify technology, policies and practices, and people as important cybersecurity safeguards.
+
+- Explain how the three dimensions of the cube work together to support information security.
+
+- Apply the Cybersecurity Cube to simple real-world security scenarios.
+
+ 🧊
+
+### Remember
+
+ Effective cybersecurity requires us to consider what must be protected, where the information exists, and which safeguards should be applied.
+
+### Ready to Explore the Cube? 🧊
+
+ As you continue through this module, try looking at every cybersecurity situation from more than one perspective. Ask yourself what information is being protected, what security objective is involved, and which safeguards would be most appropriate.
+
+ Think in dimensions. Protect in layers. Secure the whole system. 🧊🛡️

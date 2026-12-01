@@ -1,0 +1,106 @@
+IT0201 • Module 2
+
+## 🌐 A World of Experts and Criminals
+
+ Exploring the people behind cybersecurity—the professionals who defend our digital world and the attackers who continually challenge it.
+
+### 👋 Welcome to Module 2!
+
+ Have you ever wondered who is actually behind the cyberattacks we hear about in the news?
+
+ Or who works behind the scenes to stop those attacks before they cause serious damage?
+
+ Today's interconnected world is filled with both cybersecurity experts and cybercriminals . While security professionals work to protect systems, networks, applications, and information, attackers continually search for weaknesses they can exploit.
+
+ In this module, you will explore both sides of the cybersecurity world and discover why skilled and responsible cybersecurity professionals are increasingly important.
+
+### ⚔️ The Digital Battlefield
+
+ Cybersecurity is much more than installing antivirus software or creating strong passwords.
+
+ It involves a continuous struggle between individuals and groups attempting to discover and exploit vulnerabilities and cybersecurity professionals working to identify, prevent, detect, and respond to threats .
+
+ Technology changes quickly, and so do the methods used by attackers. Because of this, cybersecurity professionals must continually learn, adapt, and improve their skills.
+
+### 🎯 What Will You Explore?
+
+ As you move through this module, focus on the people, motivations, responsibilities, and skills that shape today's cybersecurity environment.
+
+ 🕵️ Types of Cyber Attackers
+Learn about the different individuals and groups involved in cyberattacks and how their objectives may differ.
+
+ 🎯 Attacker Motivations
+Explore why attackers target systems—from financial gain and personal recognition to espionage, disruption, activism, and cyberwarfare.
+
+ 🛡️ Cybersecurity Professionals
+Discover how security professionals protect networks, systems, applications, users, and organizational information.
+
+ ⚖️ Ethical Responsibility
+Understand why technical knowledge must be paired with permission, professionalism, responsibility, and ethics.
+
+ 💼 Careers in Cybersecurity
+Explore cybersecurity career opportunities and discover the skills students can begin developing today.
+
+### 🧠 Similar Skills, Very Different Purposes
+
+ One of the most interesting things about cybersecurity is that attackers and cybersecurity professionals may understand many of the same technologies and vulnerabilities .
+
+ Cybersecurity professionals may use their knowledge to:
+
+- Identify vulnerabilities before attackers exploit them
+
+- Secure networks and computer systems
+
+- Investigate suspicious activity
+
+- Protect sensitive organizational information
+
+- Respond to and recover from cybersecurity incidents
+
+ Cybercriminals may use similar technical knowledge to:
+
+- Steal information or money
+
+- Gain unauthorized access to systems
+
+- Disrupt services
+
+- Spread malicious software
+
+- Manipulate or deceive users through social engineering
+
+### 💭 Think About This
+
+ Suppose two people have exactly the same technical ability to discover and exploit a system vulnerability.
+
+ What makes one person a cybersecurity professional and the other a cybercriminal?
+
+ Think beyond technical skills. Consider authorization, intention, ethics, responsibility, and the law.
+
+### 🚀 Your Goal for This Module
+
+ By the end of this module, you should be able to:
+
+- Describe the different individuals and groups involved in cybersecurity.
+
+- Explain why attackers target individuals, organizations, and governments.
+
+- Compare the goals and activities of cybersecurity professionals and cybercriminals.
+
+- Explain the importance of authorization, ethics, and professional responsibility.
+
+- Recognize the growing demand for cybersecurity professionals.
+
+- Identify possible cybersecurity career paths and the skills required to pursue them.
+
+ 🛡️
+
+### Remember
+
+ In cybersecurity, technical ability is powerful—but how you choose to use that ability matters just as much.
+
+### Ready to Explore the People Behind Cybersecurity? 🌐
+
+ As you continue through the module, look beyond the technology and consider the people, motivations, decisions, and responsibilities shaping today's digital world.
+
+ Understand the attackers. Develop the skills to defend. Always use those skills responsibly. 🛡️💻

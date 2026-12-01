@@ -1,30 +1,45 @@
-# Physical Shape Cookbook
+# Style-frame prompt brief
 
-Guidance for drawing physical objects when rectangles aren't enough.
+Use this when writing a `GenerateImage` description. One scene, one lesson.
 
-## Shape selection
+## Layers (back to front)
 
-| Physical form | SVG element | Example use |
-| --- | --- | --- |
-| Curved bodies | `path` with Q/C curves | Leaves, petals, streams, clouds |
-| Tapered/angular shapes | `polygon` | Rays, hills, stone facets |
-| Cylindrical/round | `circle`, `ellipse` | Sun, Moon, grains, pollen |
-| Linear structures | `line` | Stems, roots, leader lines, pollen tubes |
-| Internal sections | nested `rect` / `path` | Soil horizons, flower ovary |
-| Dashed boundaries | `strokeDasharray` | Hidden parts, water column |
+1. Environment: sky, night, water, or rock with real gradients (zenith to horizon, light falloff).
+2. Large silhouettes: landforms, canopy, factory, shoreline, sun disk as a glowing volume — not a line icon.
+3. Accents: smoke plumes, rays, pollen, cutaway wedges, fish, windows.
+4. Type: serif names, small sans kickers. Only the labels listed in the brief.
 
-## Layering approach
+## Palette
 
-1. Draw outer structure first (plant outline, stream banks, orbit).
-2. Add internal sections on top (horizons, organs, lit Moon halves).
-3. Add detail elements (grains, pollen, rain ticks).
-4. Add leader lines with labels.
+Day / land / water:
 
-## This project's paint
+- Sky `#5d92b8` / `#8eb9d4` / `#d5e5ee`
+- Sun cream `#fff3dc`, gold `#c4a23a`
+- Olive ground `#6b7355` / `#6e6252`
+- Ink `#1a1814`, paper `#f3efe6`
 
-Do not use the upstream `c-*` color ramps. Use the site figure tokens:
+Night / cutaway: `#0a1631` / `#27314b`, gold and cream for the subject.
 
-- Canvas `#ebe6db`
-- Stroke and primary fill `#1a1814`
-- Muted labels `#6a645a`
-- Stroke width `1.25` (emphasis `2.25`, leaders `1`)
+Dusk / security (CIA triad): dusk navy and amber, same ink/cream type.
+
+## Aspect
+
+- `16:9` — scenic cycles and landscapes (photosynthesis, carbon, water, rock, pollination, decomposition, sediment).
+- `4:3` — stacks and cutaways (soil stages, flower, sun layers, moon phases, biodiversity, sustainability, CIA).
+
+## Forbidden primitives
+
+Do not describe or accept: circle-with-stick-rays sun, rectangle factory, lollipop tree, stroke-only Venn or triangle, beige paper ground, rainbow clip-art, extra city landmarks, slogans that are not in the label list.
+
+## Prompt skeleton
+
+```
+High-end motion-graphics style frame, finished poster, edge to edge.
+[Scene in one sentence.]
+Sculpted silhouettes and volumetric forms. Real atmospheric gradients
+in [sky / water / smoke / night]. Palette: [hex list].
+Labels, spelled exactly: [list]. Serif names, small sans kickers.
+No textbook line art, no clip-art icons, no misspelled text, no extra claims.
+```
+
+Pass existing style-frame references when generating (layered silhouettes, volumetric smoke). The chimney poster is a composition reference; the site header is the atmosphere reference.

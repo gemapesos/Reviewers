@@ -1,0 +1,156 @@
+---
+title: Module 8
+dek: "Hardening hosts, wireless endpoints, servers, network infrastructure, and physical facilities across an organization’s cybersecurity domains."
+subject: CS0081
+status: notes
+type: article
+updated: "2026-11-29"
+order: 8
+sources:
+  - file: sources/cs0081/module-08/IT201 Module 8 - Protecting a Cybersecurity Domain.pdf
+    pages: "pp. 1–23"
+---
+
+This module moves from security principles to implementation across four operational layers: hardening individual hosts and workstations, securing remote access and physical environments for servers, protecting network infrastructure devices and IoT equipment, and enforcing physical facility perimeters and surveillance.
+
+## Defending systems and devices
+
+### Host hardening
+
+The process of modifying an operating system’s default configuration to reduce exposure to outside threats. Because operating systems control critical machine functions, they are primary targets for attackers. Hardening starts by removing unnecessary programs and services, applying security updates, and installing reputable **antimalware** software to stop viruses, worms, Trojan horses, keyloggers, spyware, and adware from invading privacy, stealing credentials, or corrupting data.
+
+**Patch management.** Distributing manufacturer code updates (**patches**) to fix newly discovered vulnerabilities before worms or exploits take advantage of them; vendors often bundle multiple patches and upgrades into a comprehensive **service pack**.
+
+### Host-based network controls
+
+Three software controls protect traffic entering, leaving, or traversing a host:
+
+**Host-based firewall.** A program running on a computer that inspects and filters incoming and outgoing data packets against security rules to allow or deny traffic.
+
+**Host Intrusion Detection System (HIDS).** Software installed on a host that monitors local activity for suspicious behavior.
+
+**Virtual Private Network (VPN).** An encrypted private communication channel linking remote users or sites across an untrusted public network such as the Internet.
+
+### Hardening wireless and mobile devices
+
+Laptops, tablets, and smartphones make up most endpoints on modern networks, making wireless encryption and endpoint verification essential.
+
+**Wired Equivalent Privacy (WEP).** One of the earliest Wi-Fi security standards, designed to give wireless LANs authentication and encryption comparable to wired Ethernet, later found to have serious cryptographic weaknesses.
+
+**WPA and WPA2.** Wi-Fi Protected Access standards introduced by the industry to correct the weaknesses in WEP.
+
+**Mutual authentication (two-way authentication).** A process in which both endpoints of a communications link authenticate each other, preventing imposter **rogue access points** from staging man-in-the-middle attacks to steal credentials and transmitted traffic.
+
+### Host data protection and system restoration
+
+Protecting data stored on a workstation combines access permissions, cryptography, backup discipline, and recovery baselines.
+
+**File access control.** Permissions restricting which individual users or groups can read, modify, or execute specific files and folders.
+
+**File encryption.** Transforming files, folders, or entire drives with an encryption algorithm so unauthorized readers see only unreadable ciphertext.
+
+**System and data backups.** Copying important files to removable or separate backup media — one of the most effective defenses against permanent data loss after hardware failure or compromise.
+
+**Content screening and blocking.** Software that restricts which websites and material (such as pornography or prohibited political or religious sites) a user can reach through a browser.
+
+**Disk cloning and Deep Freeze.** **Disk cloning** copies an entire hard disk into a clean image file for rapid re-imaging. **Deep Freeze** locks a hard-drive partition so that every restart reverts the computer to its frozen baseline, discarding any applications installed or files saved during the session.
+
+### Physical protection of workstations
+
+Logical controls fail if an unauthorized person can sit down at an unlocked machine or walk away with hardware. Organizations pair physical locks with session timers and asset trackers:
+
+<DataTable caption="Physical and session controls used to protect workstations and mobile assets.">
+
+| Control | How it protects the workstation |
+| --- | --- |
+| Cable locks, locked telecom rooms, security cages | Physically anchors hardware and blocks direct unauthorized access to equipment. |
+| Logout timers, idle timeout, and screen lock | Automatically logs out or locks unattended machines when an employee steps away without locking the session. |
+| Restricted login times | Blocks user logins outside permitted working hours (for example, outside 7 a.m. to 6 p.m.). |
+| GPS tracking | Uses satellite positioning (standard on smartphones) to pinpoint a lost or stolen device within 100 meters in real time. |
+| RFID inventory tags | Attaches radio-frequency identification tags to hardware so organizations can track and locate physical inventory. |
+
+</DataTable>
+
+## Server hardening
+
+### Secure remote access
+
+Administrators manage servers remotely using protocols that differ sharply in how they protect credentials and commands in transit.
+
+<DataTable caption="Comparison of remote administration and file-transfer protocols covered in server hardening.">
+
+| Protocol | Security model | Operational role |
+| --- | --- | --- |
+| Telnet | Unencrypted plaintext transmission of usernames, passwords, and session data | Legacy remote terminal protocol that should be replaced by SSH. |
+| Secure Shell (SSH) | Encrypted management connection | Replaces Telnet to protect remote administration sessions against sniffing. |
+| Secure Copy (SCP) | Uses SSH for both authentication and encrypted data transfer | Transfers files securely between two remote systems while preserving authenticity and confidentiality. |
+
+</DataTable>
+
+### Administrative server measures
+
+**Securing ports and services.** Reviewing every service running on a server, verifying whether it is needed, and removing unnecessary services so attackers have fewer open ports to exploit.
+
+**Privileged accounts.** Securing or removing accounts that hold unrestricted administrative authority over operating systems, applications, and network devices, since they are an attacker’s highest-value target.
+
+**Group policies.** Centrally enforcing account rules — such as password complexity and account-lockout thresholds — across Windows computers through Active Directory domains and user groups.
+
+**Logs and alerts.** Recording system events in log files and triggering alerts so security teams can trace suspicious activity.
+
+### Physical protection of servers
+
+Data centers and **server farms** (facilities housing hundreds or thousands of servers) depend on continuous environmental and electrical stability alongside cyber defenses.
+
+**Power.** Uninterrupted electrical power systems keep storage arrays and servers running through utility fluctuations or outages.
+
+**Heating, Ventilation, and Air Conditioning (HVAC).** Environmental systems regulating ambient temperature, humidity, airflow, and air filtering, engineered alongside cabling, fire protection, power, and physical access barriers.
+
+**Hardware monitoring.** Continuous instrumentation tracking temperature, power draw, and component health across large server deployments.
+
+## Network hardening
+
+### Securing network devices
+
+A **Network Operation Center (NOC)** centralizes the tools administrators use to monitor network status, troubleshoot faults, track performance, push software updates, and manage communications and devices. Inside the network, every switch, router, and appliance requires hardening — starting with changing missing or default factory passwords.
+
+<DataTable caption="Core network components, primary threats, and hardening controls.">
+
+| Component | Threats and exposure | Hardening practice |
+| --- | --- | --- |
+| Network switches | Theft, unauthorized remote access, protocol attacks (ARP/STP), and availability disruptions | Secure management access, disable unused ports, and segment traffic logically with VLANs rather than relying solely on physical cabling. |
+| Firewalls | Unauthorized or malicious traffic crossing network boundaries | Enforce network security policies through hardware or software packet filtering. |
+| Routers | Route manipulation and compromised internetwork paths | Harden routing protocols and administrative interfaces across backbone links. |
+| Wireless and mobile endpoints | Device theft, sniffing, unauthorized remote access, MitM, and availability attacks | Enforce strong encryption, authentication, and rogue-device detection. |
+| Network and routing services | Attackers exploiting exposed services or abusing them in attacks (`DHCP`, `DNS`, `ICMP`, `RIP`, `OSPF`, `IS-IS`, `NTP`) | Expose only necessary ports and services and keep protocol daemons patched. |
+
+</DataTable>
+
+### Voice, video, and IoT equipment
+
+Modern networks carry far more than workstation traffic. **VoIP equipment** routes phone calls over IP networks and the Internet; **Internet security cameras** stream live video over LANs and web browsers; **videoconferencing systems** support real-time high-definition communication in fields such as telemedicine; and **network and IoT sensors** automate industrial and building operations while alerting operators to adverse conditions. Each connected endpoint expands the attack surface that network hardening must cover.
+
+## Physical security
+
+### Physical access controls
+
+Physical security protects infrastructure against attackers who could otherwise bypass software defenses through direct hardware access.
+
+**Fencing and barricades.** The outermost, most visible perimeter layer, combining perimeter fences, security gates, bollards, vehicle entry barriers, and guard shelters.
+
+**Biometrics.** Automated identification based on physiological or behavioral traits — including face, fingerprint, hand geometry, iris, retina, signature, and voice — supporting high-assurance verification.
+
+**Badges and access logs.** Magnetic-stripe, barcode, or biometric badges controlling automated doors, turnstiles, and gates while logging every entry point, user identity, and timestamp for later audit.
+
+### Surveillance
+
+Even sophisticated electronic barriers depend on human response and continuous monitoring to stop an intrusion.
+
+**Guards and escorts.** Trained security personnel who control entry to sensitive areas and intervene directly when deterrent or detective alarms trigger.
+
+**Video and electronic surveillance.** Cameras and motion-detection sensors that monitor spaces when guards are absent, store long-term video logs, and issue automated notifications.
+
+**RFID and wireless surveillance.** Radio-frequency tracking systems used to monitor and locate critical IT hardware assets inside a facility.
+
+<Callout title="When you review">
+Contrast Telnet, SSH, and SCP, distinguish disk cloning from Deep Freeze, explain why mutual authentication defeats rogue access points, and match physical controls (fencing, biometrics, badges, guards, CCTV, RFID) to the layer of defense each provides.
+</Callout>

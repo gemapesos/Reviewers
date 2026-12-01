@@ -1,0 +1,187 @@
+.review-stage {
+  width: 100%;
+  max-width: 48rem;
+  perspective: 1400px;
+}
+
+.review-flip {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.review-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.review-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  border-radius: 1.5rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-deep);
+  padding: 2rem 2.5rem;
+  text-align: center;
+  box-shadow:
+    0 1px 0 rgb(26 24 20 / 4%),
+    0 18px 40px -28px rgb(26 24 20 / 45%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.review-face-back {
+  transform: rotateY(180deg);
+}
+
+.review-flip.is-flipped .review-face-front,
+.review-flip:not(.is-flipped) .review-face-back {
+  pointer-events: none;
+}
+
+.review-sheet {
+  display: flex;
+  aspect-ratio: 16 / 10;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  border-radius: 1.5rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-deep);
+  padding: 2rem 2.5rem;
+  text-align: center;
+  box-shadow:
+    0 1px 0 rgb(26 24 20 / 4%),
+    0 18px 40px -28px rgb(26 24 20 / 45%);
+}
+
+.review-sheet.is-leaving-hard {
+  animation: review-hard 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.review-sheet.is-leaving-okay {
+  animation: review-okay 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.review-sheet.is-leaving-easy {
+  animation: review-easy 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.review-flip.is-entering {
+  animation: review-in 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.review-done {
+  animation: review-in 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.review-grades {
+  display: grid;
+  width: 100%;
+  max-width: 48rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.review-grades button {
+  animation: review-grade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.review-grades button:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.review-grades button:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.review-grades button:active {
+  transform: scale(0.96);
+}
+
+.review-grades.is-dismissing {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+
+@keyframes review-hard {
+  0% {
+    transform: none;
+  }
+  18% {
+    transform: translateX(14px) rotate(1.5deg);
+  }
+  36% {
+    transform: translateX(-10px) rotate(-1.5deg);
+  }
+  100% {
+    transform: translateX(-120%) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes review-okay {
+  0% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(-22%) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes review-easy {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: translateY(-8%) scale(1.03);
+  }
+  100% {
+    transform: translateX(78%) translateY(-6%) rotate(14deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes review-in {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) rotate(-2.5deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes review-grade {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-flip,
+  .review-sheet,
+  .review-done,
+  .review-grades,
+  .review-grades button {
+    animation: none;
+    transition: none;
+  }
+}

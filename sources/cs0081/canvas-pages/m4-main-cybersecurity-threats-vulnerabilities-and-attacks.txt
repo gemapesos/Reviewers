@@ -1,0 +1,337 @@
+IT0201 • Module 4
+
+ ⚠️ Cybersecurity Threats, Vulnerabilities, and Attacks
+
+ Understanding Malware, Deception, Social Engineering, Network Attacks, and Application Threats
+
+## 👋 Hey! Welcome to Module 4!
+
+ Welcome to Module 4: Cybersecurity Threats, Vulnerabilities, and Attacks! 🎉 You have already explored cybersecurity principles, cybercriminals, data protection, and the Cybersecurity Cube. Now it is time to examine the actual techniques attackers may use to compromise systems, networks, applications, and people.
+
+ In this module, you will study different types of malware, phishing techniques, social engineering, deception methods, network attacks, mobile and wireless threats, and common application vulnerabilities.
+
+ One of the most important ideas to remember is that attackers do not always begin by attacking technology directly. Sometimes the easiest way into a system is through a person. That is why cybersecurity requires both technical defenses and strong user awareness.
+
+## 🔍 Key Concepts You’ll Explore
+
+- Malware and Malicious Code – understanding how malicious software can infect, damage, manipulate, or take control of systems.
+
+- Viruses, Worms, and Trojan Horses – comparing different methods malware uses to execute and spread.
+
+- Logic Bombs and Ransomware – examining malware triggered by specific events and attacks that hold systems or data hostage.
+
+- Backdoors and Rootkits – understanding techniques attackers may use to maintain unauthorized access to compromised systems.
+
+- Email and Browser Threats – including spam, spyware, adware, scareware, browser hijacking, and SEO poisoning.
+
+- Phishing Attacks – including phishing, spear phishing, vishing, pharming, whaling, and SMiShing.
+
+- Social Engineering – understanding how attackers manipulate people into revealing information or performing unsafe actions.
+
+- Deception Techniques – including pretexting, quid pro quo, shoulder surfing, dumpster diving, impersonation, hoaxes, piggybacking, and tailgating.
+
+- Network Attacks – examining Denial-of-Service, sniffing, spoofing, man-in-the-middle attacks, and zero-day attacks.
+
+- Wireless and Mobile Attacks – including rogue access points, RF jamming, bluejacking, bluesnarfing, WEP/WPA attacks, and mobile threats.
+
+- Application Attacks – including cross-site scripting, code injection, buffer overflow, and remote code execution.
+
+- Defense Strategies – understanding how secure configuration, updates, validation, authentication, encryption, VPNs, and secure coding practices help reduce cybersecurity risks.
+
+## 🎯 Module Objectives
+
+ By the end of this module, you should be able to:
+
+- Differentiate the various types of malware and malicious code.
+
+- Describe tactics, techniques, and procedures used by cybercriminals.
+
+- Compare different methods of social engineering.
+
+- Compare different types of cyberattacks.
+
+- Identify common wireless, mobile, network, and application threats.
+
+- Recognize appropriate defensive practices for reducing attack exposure.
+
+ These objectives follow the uploaded module’s major sections: Malware and Malicious Code, Deception, and Attacks . :contentReference[oaicite:1]{index=1}
+
+## 🦠 Malware and Malicious Code
+
+ Malware is software or code intentionally designed to perform malicious activities. Attackers may use malware to damage systems, steal information, spy on users, interrupt services, or gain unauthorized access.
+
+ 🦠 Virus
+Malicious executable code attached to another executable file. Most viruses require user interaction before they run.
+
+ 🪱 Worm
+Malicious code capable of replicating independently by exploiting vulnerabilities in networks.
+
+ 🐴 Trojan Horse
+Malware disguised as something useful or desirable while secretly performing malicious operations.
+
+ The module distinguishes viruses from worms by noting that worms can run independently and continue spreading after the initial infection, while viruses normally depend on a host program and user initiation. :contentReference[oaicite:2]{index=2}
+
+## 💣 More Types of Malware
+
+ 💣 Logic Bomb
+Malicious code that remains inactive until a specific trigger occurs, such as a date, time, program event, or account deletion.
+
+ 🔐 Ransomware
+Malware that holds a system or its data captive until a payment is made. It commonly encrypts information using a key unavailable to the victim.
+
+ 🚪 Backdoors and Rootkits
+Techniques that can bypass normal authentication and allow attackers to maintain unauthorized access to compromised systems.
+
+ These forms of malware are specifically discussed in the module as methods attackers use to trigger damage, extort victims, or preserve unauthorized access to systems. :contentReference[oaicite:3]{index=3}
+
+## 📧 Email and Browser Attacks
+
+ Email and web browsers are essential communication tools, but their popularity also makes them attractive targets for cybercriminals.
+
+- Spam – unsolicited email that may contain advertisements, malicious links, malware, or deceptive content.
+
+- Spyware – software used to collect information about a user’s computer activity.
+
+- Adware – software that displays advertising and may track browsing activity.
+
+- Scareware – deceptive software that attempts to frighten users into performing a particular action.
+
+ The module describes spyware as potentially collecting activity information such as keystrokes and other data, while scareware attempts to persuade users through fear. :contentReference[oaicite:4]{index=4} :contentReference[oaicite:5]{index=5}
+
+## 🎣 Phishing and Its Variations
+
+ Phishing is a form of fraud in which an attacker pretends to be a trusted person or organization in an attempt to obtain information or convince the victim to perform an unsafe action.
+
+ 🎣 Phishing
+Fraudulent messages sent to trick victims into sharing credentials, financial information, or installing malware.
+
+ 🎯 Spear Phishing
+A highly targeted phishing attack customized for a specific person.
+
+ 📞 Vishing
+Phishing conducted through voice communication.
+
+ 🌐 Pharming
+Impersonating a legitimate website to trick users into entering credentials.
+
+ 🐋 Whaling
+A phishing attack aimed at high-profile individuals such as senior executives.
+
+ These phishing variations are presented in the module as different ways criminals adapt deception to particular communication methods or targets. :contentReference[oaicite:6]{index=6} :contentReference[oaicite:7]{index=7}
+
+## 🌐 Browser-Based Threats
+
+- SEO Poisoning – manipulating search-engine optimization so malicious websites appear higher in search results.
+
+- Browser Hijacking – changing browser settings to redirect users to attacker-controlled or unwanted websites.
+
+- Malicious Plugins – exploiting vulnerabilities in software components that extend browser capabilities.
+
+ The module specifically describes SEO poisoning as the malicious use of optimization techniques to improve the ranking of harmful websites in search results. :contentReference[oaicite:8]{index=8}
+
+## 🎭 The Art of Deception: Social Engineering
+
+ Social engineering differs from many technical attacks because it focuses directly on people.
+
+ Social engineering attempts to manipulate people into:
+
+- Revealing confidential information
+
+- Providing passwords or financial details
+
+- Granting unauthorized access
+
+- Performing actions that benefit an attacker
+
+ The module defines social engineering as a non-technical method used to gather information by manipulating individuals and exploiting human behavior. :contentReference[oaicite:9]{index=9}
+
+## 🕵️ Common Social Engineering Techniques
+
+- Pretexting – inventing a believable scenario or identity to convince a victim to reveal information.
+
+- Quid Pro Quo – offering something in exchange for personal or sensitive information.
+
+- Shoulder Surfing – observing a victim to obtain information such as PINs, access codes, or account information.
+
+- Dumpster Diving – searching discarded materials for useful or sensitive information.
+
+- Impersonation – pretending to be another person or authority.
+
+- Hoaxes – spreading deceptive information intended to influence user behavior.
+
+- Piggybacking / Tailgating – following an authorized individual into a restricted or secure area.
+
+ These deception techniques are discussed in the module as ways attackers exploit physical access, trust, curiosity, authority, or helpfulness. :contentReference[oaicite:10]{index=10}
+
+## 💥 Types of Cyberattacks
+
+ 🚫 Denial-of-Service (DoS)
+Interrupts network services for users, devices, or applications.
+
+ 👂 Sniffing
+Monitoring network traffic passing through a network interface.
+
+ 🎭 Spoofing
+An impersonation attack that takes advantage of trusted relationships between systems.
+
+ The module highlights DoS attacks as potentially causing substantial disruption, while sniffing and spoofing attempt to observe communications or exploit trust. :contentReference[oaicite:11]{index=11}
+
+## 🧠 Additional Cyberattack Techniques
+
+- Man-in-the-Middle (MitM) – intercepting communication between systems to steal or modify information.
+
+- Zero-Day Attack – exploiting a vulnerability unknown or undisclosed by the software vendor.
+
+- Keyboard Logging – recording user keystrokes that may reveal usernames, passwords, websites, and other information.
+
+ The module explains that MitM attackers may intercept and manipulate communications, while zero-day attacks target vulnerabilities that vendors do not yet know about or have not disclosed. :contentReference[oaicite:12]{index=12}
+
+## 📱 Wireless and Mobile Attacks
+
+ Mobile devices and wireless networks introduce their own cybersecurity threats.
+
+- Grayware – unwanted or undesirable applications that may pose security risks.
+
+- SMiShing – phishing conducted through SMS or text messages.
+
+- Rogue Access Point – an unauthorized wireless access point connected to a secure network.
+
+- RF Jamming – intentionally interfering with radio-frequency communications.
+
+- Bluejacking – sending unauthorized messages to Bluetooth devices.
+
+- Bluesnarfing – copying information from a victim’s Bluetooth device.
+
+ The module describes SMiShing as fake SMS messages used to direct victims to malicious websites or phone numbers, while wireless attacks may also involve unauthorized access points, jamming, and Bluetooth abuse. :contentReference[oaicite:13]{index=13} :contentReference[oaicite:14]{index=14}
+
+## 📡 Wireless Network Security
+
+ The module also examines wireless encryption technologies such as WEP, WPA, and WPA2 .
+
+ Important Wireless Security Practices:
+
+- Change default wireless settings.
+
+- Use authentication and encryption.
+
+- Monitor for rogue access points.
+
+- Develop policies for guest wireless access.
+
+- Use secure remote-access VPNs where appropriate.
+
+ The module recommends changing default settings, enabling authentication and encryption, identifying rogue access points, and using secure access practices to help protect WLAN environments. :contentReference[oaicite:15]{index=15}
+
+## 💻 Application Attacks
+
+ Attackers may also target weaknesses in websites, databases, software, and application code.
+
+ Cross-Site Scripting (XSS)
+Exploits web-application vulnerabilities to inject scripts into pages viewed by users.
+
+ Code Injection
+Exploits applications that do not properly validate queries or input, including SQL and XML injection attacks.
+
+ Buffer Overflow
+Occurs when information exceeds the boundaries of allocated memory, potentially resulting in crashes, data compromise, or privilege escalation.
+
+ The module identifies XSS, injection attacks, and buffer overflow as common application-level vulnerabilities that attackers can exploit. :contentReference[oaicite:16]{index=16}
+
+## 🖥️ Remote Code Execution
+
+ Remote Code Execution vulnerabilities can allow an attacker to execute commands or malicious code on a targeted system.
+
+ The module also discusses technologies such as ActiveX controls and Java, noting that vulnerabilities in software components can potentially be abused by malicious code. :contentReference[oaicite:17]{index=17}
+
+## 🛡️ Defending Against Application Attacks
+
+ Important defensive practices include:
+
+- Write secure and reliable code.
+
+- Treat external input as potentially hostile.
+
+- Validate all inputs.
+
+- Keep operating systems updated.
+
+- Keep applications and software updated.
+
+- Do not ignore important security update notifications.
+
+ The module describes secure coding and input validation as the first line of defense against application attacks and emphasizes keeping software updated. :contentReference[oaicite:18]{index=18}
+
+## 💭 Before We Continue: Reflection Question
+
+ Imagine receiving an urgent message claiming to be from your bank. The message says your account will be suspended unless you immediately click a link and confirm your username, password, and account information.
+
+ What warning signs would make you suspicious, and what would be the safest way to verify whether the message is legitimate?
+
+## ✅ What You’ll Do in This Module
+
+- Watch and review the asynchronous lecture for Module 4.
+
+- Differentiate viruses, worms, Trojan horses, ransomware, rootkits, and other malware.
+
+- Identify common email and browser-based threats.
+
+- Compare phishing, spear phishing, vishing, pharming, whaling, and SMiShing.
+
+- Analyze different social-engineering and deception techniques.
+
+- Compare DoS, sniffing, spoofing, MitM, zero-day, and keyboard-logging attacks.
+
+- Explore wireless and mobile security threats.
+
+- Analyze common web and application attacks.
+
+- Identify appropriate defensive security practices.
+
+- Complete the formative assessment to check your understanding.
+
+## 🎯 By the End of This Module
+
+ By the end of this module, you should be able to:
+
+- Differentiate major categories of malware.
+
+- Recognize common email and browser attacks.
+
+- Differentiate major phishing techniques.
+
+- Explain how social engineering exploits human behavior.
+
+- Recognize common physical and psychological deception techniques.
+
+- Compare different types of network attacks.
+
+- Identify common wireless and mobile attacks.
+
+- Explain common application vulnerabilities and attacks.
+
+- Recommend basic defensive practices for reducing cybersecurity risks.
+
+## 🛡️ Quick Cybersecurity Reminder
+
+ Attackers do not only exploit software vulnerabilities—they also exploit human behavior.
+
+Before clicking, downloading, connecting, responding, or sharing information, always verify the source and consider what an attacker might gain from your action.
+
+## ⏱️ Estimated Time to Complete
+
+ Approximately 2–3 hours , depending on the assigned discussions, lecture review, activities, and formative assessment.
+
+## 📚 Main Learning Material
+
+ Module 4: Cybersecurity Threats, Vulnerabilities, and Attacks
+Use the PDF learning material provided in this Canvas module as your primary reference while reviewing malware, social engineering, network attacks, wireless threats, mobile threats, and application attacks.
+
+ 🔎 Recognize the Attack Before It Happens
+
+ The better you understand threats, vulnerabilities, and attacker techniques, the better prepared you are to recognize suspicious behavior and build stronger cybersecurity defenses.
+
+ 📄 Module 4 PDF Learning Material
+
+ Ready to explore cybersecurity threats and attacks in more detail? Open the complete Module 4 PDF below and use it as your primary reference while reviewing the concepts, examples, and attack techniques discussed in this lesson.
+
+ IT201 Module 4 - Cybersecurity Threats, Vulnerabilities, and Attacks.pdf

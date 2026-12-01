@@ -16,6 +16,7 @@
   --measure-wide: 80ch;
   --page-gutter: 1.25rem;
   --header-h: 3.75rem;
+  --figure-media-h: min(22rem, 40vh);
 
   /* Article rhythm. Headings belong to what follows.
      em values are tuned so physical gaps hold after the title/heading sizes. */

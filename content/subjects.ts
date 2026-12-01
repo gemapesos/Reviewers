@@ -1,4 +1,5 @@
 export const subjectCodes = [
+  "CS0037",
   "CS0039",
   "CS0081",
   "GED0065",
@@ -25,6 +26,13 @@ export type Subject = {
 };
 
 export const subjects: Subject[] = [
+  {
+    code: "CS0037",
+    slug: "cs0037",
+    title: "Social Issues and Professional Practice",
+    dek: "Ethics, stakeholder duties, and the codes that govern computing work.",
+    atmosphere: "placeholder",
+  },
   {
     code: "CS0039",
     slug: "cs0039",
@@ -57,7 +65,7 @@ export const subjects: Subject[] = [
     code: "GED0047",
     slug: "ged0047",
     title: "Foreign Language",
-    dek: "Mandarin Chinese: characters, speech, and the texts that carry them.",
+    dek: "Putonghua, pinyin, tones, and the classroom phrases that use them.",
     atmosphere: "ink-eaves",
     language: "Mandarin Chinese",
   },

@@ -1,0 +1,144 @@
+---
+title: Module 7
+dek: "Five-nines availability, asset management, defense in depth, storage, network, and site redundancy, incident response, and disaster-recovery continuity."
+subject: CS0081
+status: notes
+type: article
+updated: "2026-11-29"
+order: 7
+sources:
+  - file: sources/cs0081/module-07/IT201 Module 7 - The Five Nines Concept.pdf
+    pages: "pp. 1–28"
+---
+
+This module focuses on the third pillar of the CIA triad — **availability**: what the **five nines** standard requires, how asset management, defense in depth, redundancy, and resiliency eliminate single points of failure, and how incident-response teams and business-continuity plans restore operations after disruption.
+
+## High availability and the five nines
+
+**High availability** describes a system or component engineered to remain continuously operational over a long period. **Five nines** means a system or service is available **99.999%** of the time — limiting both planned and unplanned downtime combined to **less than 5.26 minutes per year**. Achieving that standard rests on three core practices: eliminate single points of failure, design for reliability, and detect failures as they occur.
+
+<DataTable caption="Annual downtime allowed at each availability tier from 99% to five nines.">
+
+| Availability | Approximate downtime per year |
+| --- | --- |
+| 99% | 87 hours 36 minutes |
+| 99.5% | 43 hours 48 minutes |
+| 99.95% | 4 hours 23 minutes |
+| 99.99% | About 53 minutes |
+| 99.999% | About 5 minutes (less than 5.26 minutes) |
+
+</DataTable>
+
+### Environments requiring five nines
+
+Sustaining five-nines infrastructure is expensive, so only sectors where outages carry severe financial, safety, or operational consequences justify it: **finance** (continuous trading, regulatory compliance, customer trust), **healthcare** (around-the-clock patient care), **public safety** (emergency and security agencies serving communities or nations), and **retail** (supply chains and peak holiday customer demand).
+
+### Threats to availability and design pillars
+
+Outages stem from mission-critical application failures, hardware faults, severe storms (hurricanes, tornadoes), building fires, or catastrophic bombings and terrorist attacks. High-availability engineering counters them with three pillars: **eliminating or reducing single points of failure**, **system resiliency**, and **fault tolerance**.
+
+## Measures to improve availability
+
+### Asset management
+
+An organization cannot defend assets it has not inventoried. Complete **asset management** (often automated) tracks every hardware system, operating system, hardware network device, network-device OS, software application, firmware, language runtime environment, and individual library. From that inventory, teams carry out five steps: **asset classification** (grouping documents, records, files, and disks by shared characteristics), **asset standardization** (defining approved IT assets), **threat identification** (using the **CVE** dictionary sponsored by US-CERT and DHS), **risk analysis** (weighing natural and human-caused dangers), and **mitigation** (cutting likelihood or severity with authentication, file permissions, and firewalls).
+
+### Defense in depth
+
+No single control forms an impenetrable shield. **Defense in depth** coordinates multiple defensive layers so an attacker who breaches one barrier still faces progressively harder protections behind it.
+
+<DataTable caption="Five principles of defense in depth.">
+
+| Principle | How it strengthens availability and security |
+| --- | --- |
+| Layering | Combines multiple coordinated defensive barriers so no single control carries all the risk. |
+| Limiting | Restricts user privileges strictly to the access needed to perform a job. |
+| Diversity | Varies controls, encryption algorithms, and authentication across layers so compromising one does not break all. |
+| Obscurity | Hides internal details such as server OS versions or hardware models that help attackers plan exploits. |
+| Simplicity | Avoids unnecessary complexity that breeds misconfigurations and compliance errors. |
+
+</DataTable>
+
+### Redundancy
+
+A **single point of failure (SPOF)** is any single hardware component, process, piece of data, router, or utility whose failure disrupts operations. Removing SPOFs relies on redundancy across hardware, storage, Layer-2 switching, default-gateway routing, and physical sites.
+
+**N+1 redundancy.** Ensures that every set of *N* required components is backed by at least one spare component (+1) — analogous to a car carrying four active tires (*N*) plus a spare tire (+1) in the trunk.
+
+**RAID (Redundant Array of Independent Disks).** Combines multiple physical drives into one logical unit (in hardware or software) to raise read speed and recover data if a drive fails, using **parity** (error detection), **striping** (writing data across multiple drives), and **mirroring** (duplicating data onto a second drive).
+
+**Spanning Tree Protocol (STP).** Provides Layer-2 switch redundancy without Layer-2 loops by intentionally blocking redundant physical switch links so only one logical path stays active between destinations at a time.
+
+**First-hop router redundancy.** Eliminates a single default-gateway router as a single point of failure by pairing an active forwarding router with a standby router sharing a virtual gateway IP.
+
+<FigurePlaceholder
+  kind="diagram"
+  title="First-hop router redundancy"
+  shows="A LAN connected through a virtual router gateway backed by a forwarding router and a standby router so traffic fails over dynamically if one router drops."
+  caption="First-hop redundancy lets a standby router take over the virtual gateway seamlessly when the active forwarding router fails."
+  wide
+/>
+
+<DataTable caption="Three first-hop router redundancy protocols covered in Module 7.">
+
+| Protocol | How it operates |
+| --- | --- |
+| Hot Standby Router Protocol (HSRP) | Cisco protocol providing active/standby first-hop routing failover. |
+| Virtual Router Redundancy Protocol (VRRP) | Elects one virtual router master while backup routers stand ready to take over on failure. |
+| Gateway Load Balancing Protocol (GLBP) | Protects traffic against router or circuit failure while also load-sharing (load-balancing) across redundant routers. |
+
+</DataTable>
+
+**Location redundancy.** Protects against site-wide outages by replicating data across locations using **synchronous replication** (real-time sync requiring high bandwidth and close sites for low latency), **asynchronous replication** (near-real-time sync needing less bandwidth and tolerating greater distance), or **point-in-time replication** (periodic updates without a constant link, conserving the most bandwidth).
+
+### System resiliency
+
+The set of architectural choices and routing configurations that make a network or system tolerant of failure. Resiliency goes beyond bolting on spare hardware: it aligns redundancy directly to the organization’s business needs so operations recover smoothly when components fail.
+
+## Incident response
+
+Even well-engineered environments experience abnormal events, so organizations establish an incident response plan and a **Computer Security Incident Response Team (CSIRT)** to execute four phases: **1. Preparation** (planning for potential incidents), **2. Detection and Analysis** (discovering and assessing the event), **3. Containment, Eradication, and Recovery** (halting spread, removing the threat, and restoring service), and **4. Post-Incident Follow-Up** (investigating root cause and lessons learned).
+
+<DataTable caption="Five technologies used to support incident detection and response.">
+
+| Technology | Role in incident response |
+| --- | --- |
+| Network Admission Control (NAC) | Grants network access only to authorized users running policy-compliant systems. |
+| Intrusion Detection System (IDS) | Passively monitors network traffic and alerts on suspicious activity. |
+| Intrusion Prevention System (IPS) | Operates inline to detect and immediately block malicious traffic. |
+| NetFlow and IPFIX | Cisco IOS packet-flow statistics (NetFlow v9 was standardized by the IETF as IPFIX). |
+| Advanced Threat Intelligence | Helps defenders spot attacks during active stages — or beforehand with timely indicators. |
+
+</DataTable>
+
+## Disaster recovery and business continuity
+
+A **disaster** is any natural or human-caused event that damages assets or property and impairs an organization’s ability to operate.
+
+<DataTable caption="Natural and human-caused disaster categories covered in disaster recovery planning.">
+
+| Category | Subtypes and examples |
+| --- | --- |
+| Natural disasters | Geological (earthquakes, landslides, volcanoes, tsunamis), meteorological (hurricanes, tornadoes, snowstorms, lightning, hail), health (illnesses, quarantines, pandemics), and miscellaneous (fires, floods, solar storms, avalanches). |
+| Human-caused disasters | Labor events (strikes, walkouts, slowdowns), socio-political events (vandalism, blockades, protests, sabotage, terrorism, war), materials events (hazardous spills, fires), and utility disruptions (power failures, communication outages, fuel shortages, radioactive fallout). |
+
+</DataTable>
+
+### Business continuity planning
+
+**Business continuity** ensures critical functions keep running during and after disruption, going well beyond data backups and spare servers to include documenting system configurations, establishing alternate communication channels, providing backup power, mapping application and process dependencies, and training staff to execute automated tasks manually.
+
+Eight best practices govern continuity planning:
+
+1. Write a business-continuity policy and assign task roles.
+2. Identify critical systems and processes and prioritize them by necessity.
+3. Identify vulnerabilities and threats and calculate risks.
+4. Select and implement controls and countermeasures to reduce risk.
+5. Devise methods to restore critical systems rapidly.
+6. Write procedures for operating when the organization is in a chaotic state.
+7. Test the plan.
+8. Update the plan regularly.
+
+<Callout title="When you review">
+Convert five nines into annual downtime, contrast HSRP, VRRP, and GLBP, compare synchronous, asynchronous, and point-in-time replication, list the five defense-in-depth principles, and recite the four incident-response phases in order.
+</Callout>

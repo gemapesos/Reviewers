@@ -7,20 +7,6 @@ import { Figure } from "@/components/article/Figure";
 import { FigurePlaceholder } from "@/components/article/FigurePlaceholder";
 import { FigurePair, Photo } from "@/components/article/Photo";
 import { Footnotes } from "@/components/article/Footnotes";
-import { BiodiversityGrid } from "@/components/figures/BiodiversityGrid";
-import { CarbonCycle } from "@/components/figures/CarbonCycle";
-import { CiaTriad } from "@/components/figures/CiaTriad";
-import { DecompositionCycle } from "@/components/figures/DecompositionCycle";
-import { FlowerReproduction } from "@/components/figures/FlowerReproduction";
-import { MoonPhases } from "@/components/figures/MoonPhases";
-import { Photosynthesis } from "@/components/figures/Photosynthesis";
-import { Pollination } from "@/components/figures/Pollination";
-import { RockCycle } from "@/components/figures/RockCycle";
-import { SedimentTransport } from "@/components/figures/SedimentTransport";
-import { SoilFormation } from "@/components/figures/SoilFormation";
-import { SunLayers } from "@/components/figures/SunLayers";
-import { SustainabilityCircles } from "@/components/figures/SustainabilityCircles";
-import { WaterCycle } from "@/components/figures/WaterCycle";
 
 function slugify(value: string): string {
   return value
@@ -37,25 +23,11 @@ function headingText(children: ReactNode): string {
 }
 
 export const mdxComponents = {
-  BiodiversityGrid,
   Callout,
-  CarbonCycle,
-  CiaTriad,
   DataTable,
-  DecompositionCycle,
   FigurePair,
   FigurePlaceholder,
-  FlowerReproduction,
-  MoonPhases,
   Photo,
-  Photosynthesis,
-  Pollination,
-  RockCycle,
-  SedimentTransport,
-  SoilFormation,
-  SunLayers,
-  SustainabilityCircles,
-  WaterCycle,
   Figure,
   Footnotes,
   h2: ({ children, ...props }) => {

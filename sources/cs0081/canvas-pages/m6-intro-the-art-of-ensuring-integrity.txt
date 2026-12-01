@@ -1,0 +1,163 @@
+IT0201 • Module 6
+
+## ✅ The Art of Ensuring Integrity
+
+ Protecting digital information from unauthorized changes and ensuring that data remains accurate, consistent, and trustworthy.
+
+### 👋 Welcome to Module 6!
+
+ Imagine submitting an important file, record, or transaction and later discovering that some of the information was changed without your knowledge.
+
+ Even if the data was not stolen, the fact that it was altered can make it unreliable.
+
+ This is why integrity is such an important part of cybersecurity.
+
+ In Module 6: The Art of Ensuring Integrity , you will explore the tools and techniques used to protect data from unauthorized modification and to verify that digital information remains accurate, consistent, authentic, and trustworthy .
+
+### 🧠 What Does Integrity Mean in Cybersecurity?
+
+ In cybersecurity, integrity means protecting information from unauthorized or unintended changes.
+
+ It also means being able to determine whether information is still complete, accurate, and reliable.
+
+ A simple way to think about integrity:
+The information you receive should be the same trusted information that was originally created or sent , unless an authorized change has been made.
+
+### 🎯 What Will You Explore?
+
+ This module introduces several mechanisms used to verify information, detect unauthorized changes, and preserve the reliability of digital systems.
+
+ 🔢 Hashing
+Learn how a hash function creates a fixed-length digital value that can help detect whether information has been changed.
+
+ ✍️ Digital Signatures
+Explore how digital signatures can help verify the authenticity and integrity of electronic information.
+
+ 📜 Digital Certificates
+Understand how certificates help establish trust between users, devices, websites, and digital services.
+
+ 🗄️ Database Integrity
+Learn how databases enforce rules and controls to help ensure that stored information remains accurate and consistent.
+
+ 🛡️ Protecting Trust
+Examine how technical controls, policies, and authorized processes work together to prevent and detect unauthorized changes.
+
+### 🔢 Hashing: A Digital Fingerprint
+
+ A hash function takes input data and produces a fixed-length output known as a hash value or message digest .
+
+ Even a small change in the original data can produce a very different hash value.
+
+ Original Data   ➜   Hash Function   ➜   Hash Value
+
+ By comparing hash values, cybersecurity professionals can determine whether a file or message may have been modified.
+
+### 🔍 A Simple Integrity Check
+
+ Imagine that you download a software installer from a trusted website. The website provides an official hash value for the file.
+
+ You calculate the hash of the file you downloaded.
+
+ If the hash values match:
+The file is likely unchanged from the expected version.
+
+ If the hash values are different:
+The file may have been modified, corrupted, or replaced.
+
+### ✍️ Digital Signatures: More Than a Name
+
+ A digital signature helps verify that digital information came from the expected sender and has not been altered after it was signed.
+
+ Digital signatures can support:
+
+- Authentication – Helping verify who sent or signed the information.
+
+- Integrity – Helping detect unauthorized changes.
+
+- Nonrepudiation – Providing evidence that can help prevent a sender from denying an authorized digital action.
+
+### 📜 Digital Certificates: Establishing Trust
+
+ Digital certificates help connect an identity with cryptographic information.
+
+ They are commonly used to help verify websites, users, devices, and digital services.
+
+ When you visit a secure website using HTTPS, certificates are part of the process that helps establish a trusted encrypted connection.
+
+### 🗄️ Protecting Integrity Inside Databases
+
+ Integrity is also essential in databases.
+
+ A database may contain student grades, financial records, employee information, inventory records, or customer transactions.
+
+ Database systems can use different controls to help maintain accurate and consistent information, such as:
+
+- Primary keys
+
+- Foreign keys
+
+- Validation rules
+
+- Constraints
+
+- User permissions
+
+- Transaction controls
+
+- Audit logs
+
+### 🧠 Real-World Example
+
+ Imagine a university's online grading system.
+
+ A professor enters a student's final grade as 92 . Later, an unauthorized user changes the grade to 72 .
+
+ The confidentiality of the grade may not have been violated if nobody unauthorized viewed it, but its integrity has definitely been compromised .
+
+ Controls such as authentication, authorization, audit logs, database restrictions, and integrity checks can help prevent or detect this type of unauthorized modification.
+
+### 💭 Think About This
+
+ Suppose a confidential document is encrypted so unauthorized users cannot read it.
+
+ However, an attacker manages to modify parts of the encrypted file.
+
+ Is confidentiality alone enough to protect the information?
+
+ This is why cybersecurity must protect more than secrecy. Information must also remain accurate, authentic, and trustworthy .
+
+### 🔗 The Big Idea: Trust Depends on Integrity
+
+ Digital systems are useful only when users can trust the information they contain.
+
+ Accurate Data   +   Authorized Changes   +   Verification   +   Accountability   =   Trusted Information
+
+ Integrity controls help ensure that information can be trusted throughout its lifecycle.
+
+### 🚀 Your Goal for This Module
+
+ By the end of this module, you should be able to:
+
+- Explain the meaning and importance of integrity in cybersecurity.
+
+- Describe how hashing can help detect unauthorized changes to information.
+
+- Explain how digital signatures support integrity and authenticity.
+
+- Describe the purpose of digital certificates.
+
+- Identify techniques used to maintain database integrity.
+
+- Analyze simple scenarios in which data integrity may be compromised.
+
+ ✅
+
+### Remember
+
+ Information is valuable only when it can be trusted. Integrity helps ensure that data remains accurate, complete, authentic, and protected from unauthorized modification.
+
+### Ready to Protect the Truth in Data? ✅
+
+ As you continue through this module, think about the systems you use every day and how important it is to know that the information they provide has not been improperly altered.
+
+ Verify the data. Protect every change. Preserve trust. ✅🛡️

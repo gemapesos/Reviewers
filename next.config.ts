@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
         destination: "/ged0065/module-01",
         permanent: true,
       },
+      {
+        source: "/cs0081/cia-triad",
+        destination: "/cs0081/module-03",
+        permanent: true,
+      },
     ];
   },
 };

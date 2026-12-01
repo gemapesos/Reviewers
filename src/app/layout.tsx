@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s · Reviewers",
   },
   description:
-    "Public study notes for CS0039, CS0081, GED0065, GED0049, and GED0047. Faithful cleaned editions of lecture materials.",
+    "Public study notes for CS0037, CS0039, CS0081, GED0065, GED0049, and GED0047. Faithful cleaned editions of lecture materials.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

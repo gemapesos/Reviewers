@@ -1,7 +1,27 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 
 const photos = {
+  "it-worker-relationships": {
+    src: "/figures/cs0037/it-worker-relationships.png",
+    width: 1152,
+    height: 800,
+  },
+  "acceptable-use-policy": {
+    src: "/figures/cs0037/acceptable-use-policy.png",
+    width: 1280,
+    height: 670,
+  },
+  "mitm-interception": {
+    src: "/figures/cs0081/mitm-interception.png",
+    width: 1376,
+    height: 768,
+  },
+  "digital-signature": {
+    src: "/figures/cs0081/digital-signature.png",
+    width: 1200,
+    height: 896,
+  },
   "kalanchoe-pinnata-plantlets": {
     src: "/figures/ged0065/kalanchoe-pinnata-plantlets.jpg",
     width: 1200,
@@ -47,6 +67,86 @@ const photos = {
     width: 4928,
     height: 3280,
   },
+  photosynthesis: {
+    src: "/figures/ged0065/photosynthesis.png",
+    width: 1920,
+    height: 1921,
+  },
+  decomposition: {
+    src: "/figures/ged0065/decomposition.jpg",
+    width: 2560,
+    height: 948,
+  },
+  "decomposition-litter": {
+    src: "/figures/ged0065/decomposition-litter.jpg",
+    width: 3269,
+    height: 2204,
+  },
+  "decomposition-mycelium": {
+    src: "/figures/ged0065/decomposition-mycelium.jpg",
+    width: 1080,
+    height: 1080,
+  },
+  "flower-reproduction": {
+    src: "/figures/ged0065/flower-reproduction.png",
+    width: 1920,
+    height: 1109,
+  },
+  "soil-formation": {
+    src: "/figures/ged0065/soil-formation.png",
+    width: 1280,
+    height: 1852,
+  },
+  pollination: {
+    src: "/figures/ged0065/pollination.jpg",
+    width: 1024,
+    height: 767,
+  },
+  "pollination-honeybee": {
+    src: "/figures/ged0065/pollination-honeybee.jpg",
+    width: 3872,
+    height: 2592,
+  },
+  biodiversity: {
+    src: "/figures/ged0065/biodiversity.jpg",
+    width: 1600,
+    height: 1064,
+  },
+  "sun-layers": {
+    src: "/figures/ged0065/sun-layers.png",
+    width: 3840,
+    height: 1932,
+  },
+  "water-cycle": {
+    src: "/figures/ged0065/water-cycle.png",
+    width: 1920,
+    height: 982,
+  },
+  "carbon-cycle": {
+    src: "/figures/ged0065/carbon-cycle.jpg",
+    width: 2600,
+    height: 2192,
+  },
+  "rock-cycle": {
+    src: "/figures/ged0065/rock-cycle.png",
+    width: 798,
+    height: 622,
+  },
+  "moon-phases": {
+    src: "/figures/ged0065/moon-phases.png",
+    width: 1350,
+    height: 408,
+  },
+  "moon-phases-orbit": {
+    src: "/figures/ged0065/moon-phases-orbit.png",
+    width: 1920,
+    height: 1761,
+  },
+  "sdg-poster": {
+    src: "/figures/ged0065/sdg-poster.jpg",
+    width: 4962,
+    height: 3508,
+  },
 } as const;
 
 type PhotoId = keyof typeof photos;
@@ -57,13 +157,22 @@ type PhotoProps = {
   pair?: boolean;
 };
 
-const MEASURE_SIZES =
-  "(max-width: 80ch) calc(100vw - 2 * var(--page-gutter)), 80ch";
-const PAIR_SIZES =
-  "(max-width: 40rem) calc(100vw - 2 * var(--page-gutter)), 40ch";
-
 export function Photo({ id, alt, pair = false }: PhotoProps) {
   const photo = photos[id];
+
+  if (pair) {
+    return (
+      <div className="figure-tile">
+        <Image
+          src={photo.src}
+          alt={alt}
+          fill
+          unoptimized
+          className="figure-photo"
+        />
+      </div>
+    );
+  }
 
   return (
     <Image
@@ -71,10 +180,8 @@ export function Photo({ id, alt, pair = false }: PhotoProps) {
       alt={alt}
       width={photo.width}
       height={photo.height}
-      sizes={pair ? PAIR_SIZES : MEASURE_SIZES}
-      quality={85}
+      unoptimized
       className="figure-photo"
-      style={{ width: "100%", height: "auto" }}
     />
   );
 }
@@ -84,5 +191,11 @@ type FigurePairProps = {
 };
 
 export function FigurePair({ children }: FigurePairProps) {
-  return <div className="figure-pair">{children}</div>;
+  const items = Children.toArray(children).filter(Boolean);
+
+  return (
+    <div className="figure-set" data-count={items.length}>
+      {items}
+    </div>
+  );
 }

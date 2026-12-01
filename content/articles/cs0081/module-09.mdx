@@ -1,0 +1,204 @@
+---
+title: Module 9
+dek: "Threats and countermeasures across the seven IT domains, professional ethics and cyber laws, vulnerability and packet-analysis tools, and ISO 27000 security roles."
+subject: CS0081
+status: notes
+type: article
+updated: "2026-11-29"
+order: 9
+sources:
+  - file: sources/cs0081/module-09/IT201 Module 9 - Becoming a Cybersecurity Specialist.pdf
+    pages: "pp. 1–21"
+---
+
+This closing module maps threats and countermeasures across all seven domains of an organization’s IT infrastructure, examines the ethics, cybercrime classifications, and statutes governing security work, and introduces the threat repositories, assessment tools, and ISO 27000 roles that define a cybersecurity specialist’s career.
+
+## Cybersecurity domains
+
+Organizational infrastructure can be divided into seven operational domains, each carrying distinct threats and requiring targeted countermeasures.
+
+### User domain
+
+The employees, customers, business contractors, and other people who access an organization’s information systems. Users are frequently the weakest link in security and pose a direct threat to confidentiality, integrity, and availability.
+
+Four practices contain user-domain risk: conduct ongoing security-awareness training and user education; enable automated content filtering and antivirus scanning; disable internal CD drives and USB ports; and minimize permissions while tracking user activity and running intrusion detection.
+
+### Device domain
+
+Workstations, laptops, and endpoint hardware exposed to local software and physical risks.
+
+<DataTable caption="Device domain threats and their corresponding countermeasures.">
+
+| Threat | Countermeasure |
+| --- | --- |
+| Unattended workstations | Establish user account policies for passwords and threshold lockouts. |
+| User downloads | Establish access control policies, standards, procedures, and guidelines. |
+| Unpatched software | Update and apply security patches according to defined policies, standards, procedures, and guidelines. |
+| Malware | Enable an automated antivirus solution to scan systems and update antivirus software. |
+| Unauthorized media | Disable internal CD drives and USB ports. |
+| Acceptable Use Policy violation | Use content filtering, run antivirus scanning on downloaded files, and disable internal CD drives and USB ports. |
+
+</DataTable>
+
+### Local area network domain
+
+The internal wired and wireless network linking users, servers, and applications inside a site.
+
+<DataTable caption="Local area network (LAN) domain threats and countermeasures.">
+
+| Threat | Countermeasure |
+| --- | --- |
+| Unauthorized LAN access | Secure wiring closets, data centers, and computer rooms; define strict access control policies, procedures, and guidelines. |
+| Unauthorized access to systems, applications, and data | Define strict access control policies, procedures, and guidelines; restrict folder and file privileges based on need. |
+| Network operating system software vulnerabilities | Implement a policy to patch and update operating systems. |
+| Unpatched network operating system | Implement a policy to patch and update operating systems. |
+| Unauthorized access by rogue users | Require passphrases or authentication for wireless networks. |
+| Exploits of data in transit | Implement encryption between devices and wireless networks. |
+| LAN servers with mixed hardware or operating systems | Implement LAN server configuration standards. |
+| Unauthorized network probing and port scanning | Conduct post-configuration penetration tests. |
+| Firewall misconfiguration | Conduct post-configuration penetration tests. |
+
+</DataTable>
+
+### Private cloud (WAN) domain
+
+Wide-area links, firewalls, and routers connecting remote sites and teleworkers to internal infrastructure.
+
+<DataTable caption="Private cloud (WAN) domain threats and countermeasures.">
+
+| Threat | Countermeasure |
+| --- | --- |
+| Unauthorized network probing and port scanning | Disable ping, probing, and port scanning. |
+| Unauthorized access to resources | Implement intrusion detection and prevention systems (IDS/IPS). |
+| Router, firewall, or network device OS vulnerability | Update devices with security fixes and patches. |
+| Router, firewall, or network device configuration error | Conduct post-configuration penetration tests; test inbound and outbound traffic. |
+| Remote users downloading sensitive data | Implement a data classification standard; implement file-transfer monitoring and scanning. |
+
+</DataTable>
+
+### Public cloud domain
+
+External cloud-hosted platforms where shared infrastructure, identity systems, and provider agreements shape security.
+
+<DataTable caption="Public cloud domain threats and countermeasures.">
+
+| Threat | Countermeasure |
+| --- | --- |
+| Data breaches | Multifactor authentication, encryption, one-time passwords, phone-based authentication, and smartcards. |
+| Loss or theft of intellectual property | Due diligence, encryption, and data backups. |
+| Compromised credentials | Multifactor authentication, encryption, one-time passwords, phone-based authentication, and smartcards. |
+| Attacks on federated identity repositories | Multifactor authentication, one-time passwords, phone-based authentication, and smartcards. |
+| Account hijacking | Multifactor authentication, one-time passwords, phone-based authentication, and smartcards. |
+| Lack of organizational understanding | Due diligence on service-agreement responsibilities. |
+| Social engineering attacks that lure the victim | Security awareness programs. |
+| Compliance violations | Due diligence and formal security policies. |
+
+</DataTable>
+
+### Physical facilities domain
+
+Buildings, data centers, and perimeter defenses exposed to both environmental hazards and physical intrusion.
+
+<DataTable caption="Physical facilities domain threats and countermeasures.">
+
+| Threat | Countermeasure |
+| --- | --- |
+| Natural threats (weather and geological hazards) | Develop a disaster recovery plan and a business continuity plan. |
+| Power interruptions | Develop a disaster recovery plan. |
+| Unauthorized access to facilities | Implement badge encryption for entry access. |
+| Social engineering | Implement badge encryption for entry access; conduct security awareness training regularly. |
+| Breach of electronic perimeter defenses | Test building security using both cyber and physical means to covertly gain access. |
+| Theft | Implement an asset tagging system; establish policies and procedures for visitors. |
+| Open lobby | Implement badge encryption for entry access. |
+| Lack of surveillance | Implement CCTV coverage of all entrances; test building security using cyber and physical covert tests. |
+| Unlocked data center | Implement badge encryption for entry access. |
+
+</DataTable>
+
+### Application domain
+
+Business applications, supporting servers, and software development lifecycles.
+
+<DataTable caption="Application domain threats and countermeasures.">
+
+| Threat | Countermeasure |
+| --- | --- |
+| Unauthorized access to data centers, computer rooms, and wiring closets | Enforce policies, standards, and procedures for staff and visitors. |
+| Server downtime for maintenance | Maintain a disaster recovery plan and a business continuity plan. |
+| Network operating system software vulnerability | Complete patches and updates regularly. |
+| Unauthorized access to systems | Enforce multifactor authentication and monitor log files. |
+| Data loss | Implement data classification standards and backup procedures. |
+| Extended IT system downtime | Maintain a disaster recovery plan and a business continuity plan. |
+| Software development vulnerabilities | Conduct software testing prior to launch. |
+
+</DataTable>
+
+## Ethics, cyber laws, and security tools
+
+### Ethics and guiding principles
+
+**Professional ethics.** The internal standard guiding a cybersecurity specialist on what ought or ought not to be done regardless of strict legality. Because organizations entrust specialists with their most sensitive systems and data, ethical judgment must weigh both applicable law and organizational interests.
+
+**Computer Ethics Institute (CEI).** One of the earliest organizations to recognize ethical and public-policy questions raised by rapid IT growth, serving as a resource for identifying, assessing, and responding to ethical issues across the computing industry.
+
+### Cybercrime and legal frameworks
+
+Technology advances faster than statutes can adapt, yet a broad body of law governs cyberspace. Computers enter criminal cases in three distinct roles: **computer-assisted crime**, **computer-targeted crime**, and **computer-incidental crime** (where the computer serves merely as storage rather than the instrument of the offense, as in storing contraband).
+
+In the United States, cybersecurity regulations draw from **statutory law**, **administrative law**, and **common law**, empowering federal agencies to impose both civil and criminal penalties.
+
+<DataTable caption="Industry, breach-notification, privacy, and international laws governing cybersecurity and data protection.">
+
+| Category | Laws and standards |
+| --- | --- |
+| Industry-specific laws and rules | Gramm-Leach-Bliley Act (GLBA), Sarbanes-Oxley Act (SOX), Payment Card Industry Data Security Standard (PCI DSS), Import/Export Encryption Restrictions |
+| Security breach and computer crime laws | Electronic Communications Privacy Act (ECPA), Computer Fraud and Abuse Act (CFAA, 1986), California Senate Bill 1386 (SB 1386) |
+| Privacy protection statutes | Privacy Act of 1974, Freedom of Information Act (FOIA), Family Education Records and Privacy Act (FERPA), Children’s Online Privacy Protection Act (COPPA), Children’s Internet Protection Act (CIPA), Video Privacy Protection Act (VPPA), Health Insurance Portability and Accountability Act (HIPAA) |
+| International instruments and advocacy | Convention on Cybercrime, Electronic Privacy Information Center (EPIC) |
+
+</DataTable>
+
+Mapped directly to the CIA triad, statutes such as **FISMA**, **GLBA**, and **FERPA** focus on protecting **confidentiality**; **FISMA**, **SOX**, and **FERPA** safeguard **integrity**; and **FISMA**, **GLBA**, **SOX**, and **CIPA** govern **availability**.
+
+### Cybersecurity information websites
+
+Specialists rely on vetted public repositories and monitoring centers to track vulnerabilities and active attacks.
+
+<DataTable caption="Four authoritative cybersecurity information resources and what each provides.">
+
+| Resource | Organization | Function |
+| --- | --- | --- |
+| National Vulnerability Database (NVD) | U.S. government | Repository of standards-based vulnerability management data built on the Security Content Automation Protocol (SCAP). |
+| CERT | Software Engineering Institute (SEI), Carnegie Mellon University | DoD-sponsored Federally Funded Research and Development Center helping government and industry build and maintain trustworthy software systems. |
+| Internet Storm Center | SANS / ISP partners | Free analysis and warning service gathering millions of daily IDS log entries from sensors covering 500,000 IP addresses across more than 50 countries. |
+| Advanced Cyber Security Center (ACSC) | Non-profit coalition | Brings industry, academia, and government together to share cyber threat intelligence, advance R&D, and promote cybersecurity education. |
+
+</DataTable>
+
+### Cybersecurity assessment tools
+
+No single tool fits every engagement; choice depends on the environment, objective, and explicit authorization.
+
+<DataTable caption="Three core cybersecurity assessment tools and how vulnerability scanning differs from penetration testing.">
+
+| Tool | Purpose and distinction |
+| --- | --- |
+| Vulnerability scanners | Automated tools that audit computers, systems, networks, and applications for weaknesses and output a prioritized remediation list. |
+| Penetration testing (pen testing) | Authorized simulated hacking of a website, network, or server without prior credentials to verify whether weaknesses can actually be exploited (distinct from vulnerability scanning, which only flags potential issues). |
+| Packet analyzers (packet sniffers) | Tools that intercept, log, and decode individual packet header fields and payloads across wired or wireless networks. |
+
+</DataTable>
+
+## Next steps in the profession
+
+### ISO 27000 security roles
+
+Implementing information security across an enterprise requires coordinated roles defined within the **ISO/IEC 27000** framework: a **senior manager** responsible for IT and ISM (typically the audit sponsor); **information security professionals** and **security administrators**; a **site or physical security manager** and **facilities contacts**; a **human resources (HR) contact** handling training and disciplinary action; and **systems managers**, **network managers**, **security architects**, and supporting IT staff.
+
+### Job search tools
+
+Students and candidates exploring entry-level or specialist openings commonly search national and public-sector job boards including **Indeed.com**, **CareerBuilder.com**, and **USAJobs.gov**.
+
+<Callout title="When you review">
+Contrast vulnerability scanning with penetration testing, distinguish computer-assisted, computer-targeted, and computer-incidental crime, recall which statutes map to confidentiality, integrity, and availability (FISMA, GLBA, FERPA, SOX, CIPA), and identify the matching countermeasure for any threat across the seven domains.
+</Callout>

@@ -2,6 +2,7 @@
 @import "../styles/tokens.css";
 @import "../styles/prose.css";
 @import "../styles/hero.css";
+@import "../styles/review.css";
 
 html {
   background: var(--paper);

@@ -1,0 +1,406 @@
+IT0201 • Module 3
+
+ 🧊 The Cybersecurity Cube
+
+ Security Principles, States of Data, Countermeasures, and the ISO Security Framework
+
+## 👋 Hey! Welcome to Module 3!
+
+ Welcome to Module 3: The Cybersecurity Cube! 🎉 In the previous modules, you explored the cybersecurity world, cybercriminals, threats, cybersecurity professionals, and the importance of protecting information. Now it is time to organize those ideas into a structured cybersecurity model.
+
+ In this module, you will explore the Cybersecurity Cube , also known as the McCumber Cube . This model helps cybersecurity professionals think about security from several perspectives at the same time: what security principle must be protected, what state the data is currently in, and what type of safeguard should be applied.
+
+ Think of the Cybersecurity Cube as a security checklist in three dimensions. Instead of asking only, “Is the data protected?” , cybersecurity professionals also ask: What are we protecting? When are we protecting it? And how are we protecting it?
+
+## 🔍 Key Concepts You’ll Explore
+
+- The Cybersecurity Cube – understanding the three-dimensional model used to organize cybersecurity principles, data states, and safeguards.
+
+- The CIA Triad – confidentiality, integrity, and availability as the foundational principles of information security.
+
+- Confidentiality – preventing unauthorized disclosure of information and protecting privacy.
+
+- Integrity – maintaining the accuracy, consistency, and trustworthiness of data throughout its life cycle.
+
+- Availability – ensuring that information systems and services remain accessible when authorized users need them.
+
+- AAA Security Services – Authentication, Authorization, and Accounting as important components of access control.
+
+- States of Data – understanding data at rest, data in transit, and data in process.
+
+- Storage Technologies – including direct-attached storage, RAID, network-attached storage, and storage area networks.
+
+- Cybersecurity Countermeasures – comparing technological, policy-based, and people-oriented security safeguards.
+
+- Software and Hardware Safeguards – examining security technologies such as firewalls, IDS, IPS, and content filtering.
+
+- Network Security Technologies – including VPN, Network Access Control, authentication, and wireless encryption.
+
+- Cloud-Based Security – exploring SaaS, IaaS, and virtual security appliances.
+
+- Cybersecurity Education and Training – understanding why security awareness must be an ongoing organizational process.
+
+- Policies, Standards, Guidelines, and Procedures – examining the administrative foundations of cybersecurity.
+
+- ISO Security Management Framework – understanding how ISO/IEC standards guide information security management.
+
+## 🧊 What Is the Cybersecurity Cube?
+
+ The Cybersecurity Cube organizes cybersecurity into three dimensions . Each dimension asks a different question about protecting information.
+
+ Dimension 1 – Security Principles
+
+- Confidentiality
+
+- Integrity
+
+- Availability
+
+ Dimension 2 – States of Data
+
+- Data at Rest / Storage
+
+- Data in Transit / Transmission
+
+- Data in Process
+
+ Dimension 3 – Cybersecurity Safeguards
+
+- Technologies
+
+- Policies and Practices
+
+- People
+
+ The uploaded module presents these three dimensions as the foundation of the Cybersecurity Cube. The first focuses on confidentiality, integrity, and availability; the second focuses on data at rest, in transit, and in process. :contentReference[oaicite:1]{index=1}
+
+ The third dimension identifies the safeguards used to protect information: technologies, policies and practices, and people . :contentReference[oaicite:2]{index=2}
+
+## 🔺 The CIA Triad
+
+ One of the most important concepts in cybersecurity is the CIA Triad . No, this CIA is not a secret government agency. In cybersecurity, CIA stands for:
+
+ 🔒 Confidentiality
+Information should only be accessible to authorized people, systems, resources, and processes.
+
+ ✅ Integrity
+Information should remain accurate, consistent, and trustworthy.
+
+ ⚡ Availability
+Information systems and services should remain accessible when authorized users need them.
+
+## 🔒 Confidentiality: Who Should See the Data?
+
+ Confidentiality is about preventing information from being disclosed to unauthorized people, resources, or processes. The module also identifies privacy as closely related to confidentiality.
+
+ Methods used to protect confidentiality include:
+
+- Data encryption
+
+- Authentication
+
+- Access control
+
+- Employee security training
+
+ The module explains that sensitive information must be protected from unauthorized access and identifies encryption, authentication, and access controls as methods for maintaining confidentiality. :contentReference[oaicite:3]{index=3}
+
+## 🔑 AAA: Authentication, Authorization, and Accounting
+
+ Authentication
+Verifies the identity of the user.
+
+ Authorization
+Determines which resources a user may access and what operations the user is allowed to perform.
+
+ Accounting
+Tracks user activities, including resources accessed, access time, and changes made.
+
+ These three services form the AAA approach to controlling access to computers, networks, databases, and other data resources. :contentReference[oaicite:4]{index=4}
+
+## ✅ Integrity: Can We Trust the Data?
+
+ Data integrity means maintaining the accuracy, consistency, and trustworthiness of information throughout its life cycle.
+
+ Common methods for maintaining integrity include:
+
+- Hashing
+
+- Data validation checks
+
+- Data consistency checks
+
+- Access controls
+
+ Integrity is especially important in situations where incorrect or altered information can have serious consequences. Financial transactions, for example, must remain accurate and trustworthy. :contentReference[oaicite:5]{index=5}
+
+## ⚡ Availability: Can We Access the System?
+
+ Availability ensures that systems, services, and information remain accessible when authorized users need them.
+
+ Ways organizations improve availability:
+
+- Equipment maintenance
+
+- Operating system and software updates
+
+- System redundancy
+
+- Regular backups
+
+- Disaster recovery planning
+
+- Monitoring unusual activity
+
+- Testing systems and backups
+
+ The module also explains that high-availability systems are designed to eliminate single points of failure, provide reliable crossover, and detect failures when they occur. :contentReference[oaicite:6]{index=6}
+
+## 💾 The Three States of Data
+
+ Data does not stay in one place. Throughout its life cycle, it moves through three primary states:
+
+ 💽 Data at Rest
+Data stored on devices such as hard drives, USB drives, network storage, servers, or storage systems.
+
+ 🌐 Data in Transit
+Data being transmitted from one device or location to another.
+
+ ⚙️ Data in Process
+Data that is currently being entered, modified, calculated, transformed, or output by a computer system.
+
+## 💽 Data at Rest
+
+ Data at rest refers to information stored on a device when no user or process is actively using it.
+
+ The module introduces several forms of data storage:
+
+- DAS – Direct-Attached Storage
+
+- RAID – Redundant Array of Independent Disks
+
+- NAS – Network-Attached Storage
+
+- SAN – Storage Area Network
+
+ Direct-attached storage includes devices such as hard drives and USB flash drives, while RAID, NAS, and SAN provide different approaches to performance, centralized storage, scalability, and fault tolerance. :contentReference[oaicite:7]{index=7}
+
+## 🌐 Data in Transit
+
+ Data in transit is information being moved from one device to another. The module identifies several methods of transmitting information:
+
+- Removable media or “sneaker net”
+
+- Wired networks
+
+- Wireless networks
+
+ Why is data in transit challenging to protect?
+
+Attackers may attempt to:
+
+- Capture or steal transmitted data
+
+- Intercept and modify information
+
+- Use unauthorized devices to disrupt communication
+
+ Protecting confidentiality, integrity, and availability while information is being transmitted is identified as one of the challenging responsibilities of cybersecurity professionals. :contentReference[oaicite:8]{index=8}
+
+## ⚙️ Data in Process
+
+ Data in process refers to information during input, modification, computation, or output.
+
+ Examples include:
+
+- Manual data entry
+
+- Scanning forms
+
+- Uploading files
+
+- Collecting information from sensors
+
+- Encoding and decoding
+
+- Compression and decompression
+
+- Encryption and decryption
+
+ Each stage creates potential risks to data integrity because information may be changed accidentally, intentionally, through software processing, equipment failure, or malicious code. :contentReference[oaicite:9]{index=9}
+
+## 🛡️ Cybersecurity Countermeasures
+
+ Protecting information requires more than one security tool. Cybersecurity countermeasures can involve technology, policies, procedures, training, and people.
+
+ Technology safeguards may include:
+
+- Security software
+
+- Firewall appliances
+
+- Intrusion Detection Systems (IDS)
+
+- Intrusion Prevention Systems (IPS)
+
+- Content filtering systems
+
+- VPN technologies
+
+- Network Access Control
+
+- Wireless authentication and encryption
+
+ The module categorizes technological safeguards into software-based, hardware-based, network-based, and cloud-based technologies. :contentReference[oaicite:10]{index=10}
+
+## 🌐 Network-Based Security Safeguards
+
+ Several network-based technologies help organizations protect communication and control access.
+
+- Virtual Private Network (VPN) – creates a secure virtual network across a public network and protects packet contents through encryption.
+
+- Network Access Control (NAC) – performs security checks before allowing a device to connect to the network.
+
+- Wireless Security – uses authentication and encryption to protect wireless access.
+
+ These network-based safeguards are specifically identified in the module as important cybersecurity countermeasures. :contentReference[oaicite:11]{index=11}
+
+## ☁️ Cloud-Based Security
+
+ Cybersecurity countermeasures also extend into cloud environments, where some technological responsibilities shift from the organization to a cloud provider.
+
+ SaaS – Software as a Service
+Provides access to software applications and databases while the cloud provider manages the underlying infrastructure.
+
+ IaaS – Infrastructure as a Service
+Provides virtualized computing resources over the Internet.
+
+ Virtual Security Appliances
+Security systems that run within virtual environments using hardened operating systems and virtualized hardware.
+
+ These cloud-based safeguards are included in the module as part of modern cybersecurity countermeasures. :contentReference[oaicite:12]{index=12}
+
+## 👥 People Are Part of Cybersecurity Too
+
+ Technology cannot protect an organization by itself. Employees must also understand security procedures and recognize cybersecurity risks.
+
+ Security awareness training may include:
+
+- Security training during employee onboarding
+
+- Connecting security awareness with job requirements
+
+- In-person training sessions
+
+- Online cybersecurity courses
+
+ The module emphasizes that cybersecurity awareness should be continuous because new threats and attack techniques constantly emerge. :contentReference[oaicite:13]{index=13}
+
+## 📋 Policies, Standards, Guidelines, and Procedures
+
+ Cybersecurity also depends on clear organizational rules.
+
+ Security Policy
+Defines security objectives, rules of behavior, and system requirements.
+
+ Standards
+Help organizations maintain consistency in technologies and operations.
+
+ Guidelines
+Provide recommended ways of performing tasks securely and efficiently.
+
+ Procedures
+Provide detailed, step-by-step instructions for implementing security requirements.
+
+ These administrative safeguards help ensure that cybersecurity is implemented consistently throughout an organization. :contentReference[oaicite:14]{index=14}
+
+## 🌍 IT Security Management Framework: The ISO Model
+
+ Protecting information across an entire organization is a complex responsibility. To provide a structured approach, the International Organization for Standardization (ISO) and the International Electrotechnical Commission (IEC) developed information security frameworks.
+
+ The module compares the ISO cybersecurity model to the OSI networking model: both provide professionals with a structured way of understanding and approaching complex technical responsibilities. :contentReference[oaicite:15]{index=15}
+
+## 📘 ISO/IEC 27000
+
+ ISO/IEC 27000 provides a framework that organizations can use when developing and managing information security.
+
+Organizations determine which security domains, control objectives, and controls are appropriate for their specific environment and operations.
+
+ The module describes ISO/IEC 27000 as a widely used information-security framework and explains that ISO 27001 control objectives can serve as a checklist when determining applicable controls. :contentReference[oaicite:16]{index=16}
+
+## 💭 Before We Continue: Reflection Question
+
+ Imagine that your school stores student grades in an online information system.
+
+ How would you protect the confidentiality, integrity, and availability of those grades while they are stored, transmitted, and processed?
+
+## ✅ What You’ll Do in This Module
+
+- Watch and review the asynchronous lecture for Module 3.
+
+- Explore the three dimensions of the Cybersecurity Cube.
+
+- Differentiate confidentiality, integrity, and availability.
+
+- Apply Authentication, Authorization, and Accounting concepts to access-control situations.
+
+- Differentiate data at rest, data in transit, and data in process.
+
+- Identify appropriate safeguards for different states of data.
+
+- Compare software, hardware, network-based, and cloud-based security technologies.
+
+- Analyze the importance of security awareness and employee training.
+
+- Differentiate policies, standards, guidelines, and procedures.
+
+- Explore the ISO cybersecurity model and ISO/IEC 27000 framework.
+
+- Complete the formative assessment to check your understanding.
+
+## 🎯 By the End of This Module
+
+ By the end of this module, you should be able to:
+
+- Describe the three dimensions of the McCumber Cybersecurity Cube.
+
+- Explain confidentiality, integrity, and availability.
+
+- Differentiate the three states of data.
+
+- Compare different cybersecurity countermeasures.
+
+- Explain the importance of technologies, policies, practices, and people in cybersecurity.
+
+- Describe software, hardware, network, and cloud-based safeguards.
+
+- Explain the importance of security awareness training.
+
+- Differentiate policies, standards, guidelines, and procedures.
+
+- Describe the ISO cybersecurity model and its role in information security management.
+
+## 🛡️ Quick Cybersecurity Reminder
+
+ Good cybersecurity is never just one technology.
+
+Effective protection happens when the right technology , policies and practices , and people work together to protect confidentiality, integrity, and availability across every state of data.
+
+## ⏱️ Estimated Time to Complete
+
+ Approximately 2–3 hours , depending on the assigned discussions, activities, lecture review, and formative assessment.
+
+## 📚 Main Learning Material
+
+ Module 3: The Cybersecurity Cube
+Use the PDF learning material provided in this Canvas module as your primary reference while studying the Cybersecurity Cube, CIA Triad, states of data, cybersecurity countermeasures, and the ISO security framework.
+
+ 🧊 Think in Three Dimensions!
+
+ Cybersecurity is not simply about installing security software. A strong defense protects the right security principle, during every state of data, using the appropriate safeguard.
+
+ 📄 Module 3 PDF Learning Material
+
+ Ready to study the Cybersecurity Cube in detail? Open the complete Module 3 PDF below and use it as your primary reference while reviewing the concepts, examples, diagrams, and cybersecurity frameworks covered in this lesson.
+
+ IT201 Module 3 - The Cybersecurity Cube.pdf

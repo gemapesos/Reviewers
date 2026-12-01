@@ -1,0 +1,138 @@
+---
+title: Module 5
+dek: "Symmetric and asymmetric cryptography, physical, logical, and administrative access controls, and obscuring sensitive data through masking, steganography, and watermarking."
+subject: CS0081
+status: notes
+type: article
+updated: "2026-11-29"
+order: 5
+sources:
+  - file: sources/cs0081/module-05/IT201 Module 5 - The Art of Protecting Secrets.pdf
+    pages: "pp. 1–26"
+---
+
+This module covers the three main pillars for protecting secrets: **cryptography** to make messages unreadable without a key, **access control** to govern who enters facilities or uses resources and what actions they may take, and **obscuring data** through masking, steganography, and obfuscation.
+
+## Cryptography
+
+**Cryptology** is the science of making and breaking secret codes. **Cryptography** is the practice of storing and transmitting data so only the intended recipient can read or process it. Tracing back thousands of years to diplomatic messengers and military commanders, modern cryptography relies on computationally secure algorithms rather than obscurity.
+
+Each method uses a **cipher** — a well-defined sequence of steps to encrypt plaintext into ciphertext and decrypt it back — built from three classical techniques: **transposition** (rearranging characters), **substitution** (replacing characters), and the **one-time pad**.
+
+### Symmetric and asymmetric encryption
+
+Modern encryption splits into two algorithm classes based on how keys are shared and used.
+
+<FigurePlaceholder
+  kind="diagram"
+  title="Asymmetric encryption"
+  shows="Plaintext encrypted with the recipient’s public key into ciphertext across an untrusted link, then decrypted exclusively with the recipient’s private key."
+  caption="Public-key (asymmetric) encryption separates the public encryption key from the private decryption key, removing the need for a pre-shared secret."
+  wide
+/>
+
+<DataTable caption="Comparison of symmetric (private-key) and asymmetric (public-key) encryption.">
+
+| Property | Symmetric encryption | Asymmetric encryption |
+| --- | --- | --- |
+| Key structure | Single pre-shared secret key used for both encryption and decryption. | Mathematically linked public key (to encrypt) and private key (to decrypt). |
+| Key distribution | Both parties must share the secret key securely beforehand; key management is harder at scale. | No pre-shared key needed; anyone may encrypt with the recipient’s public key. |
+| Speed and data size | Fast and computationally efficient; suited to bulk data and file systems. | Complex, resource-intensive, and slower; suited to small payloads like key exchange and signatures. |
+
+</DataTable>
+
+### Symmetric algorithms
+
+**3DES (Triple DES).** Built on the **Data Encryption Standard (DES)** — a 64-bit block cipher with a 56-bit key — Triple DES encrypts data three times using a different key on at least one pass for a cumulative key size of **112–168 bits**. The electronic payment industry uses 3DES, while legacy operating systems used DES to protect user files with passwords.
+
+**IDEA (International Data Encryption Algorithm).** Uses **64-bit blocks** and **128-bit keys**, performing eight transformation rounds across sixteen sub-blocks. Created to replace DES, IDEA is used by **Pretty Good Privacy (PGP)**.
+
+**AES (Advanced Encryption Standard).** Approved by NIST in December 2001 with a fixed **128-bit block size** and key lengths of **128, 192, or 256 bits**. The U.S. government uses AES to protect classified information, and encrypting file systems such as **NTFS** rely on AES.
+
+### Asymmetric algorithms
+
+**RSA (Rivest–Shamir–Adleman).** Derives keys from the product of two very large prime numbers (100–200 digits each); web browsers use RSA to establish secure connections.
+
+**Diffie–Hellman.** Provides an electronic key-exchange method for agreeing on a shared secret key over an untrusted link, used by **SSL**, **TLS**, **SSH**, and **IPsec**.
+
+**ElGamal.** Forms the basis of the U.S. government digital signature standard and carries no patent restrictions.
+
+**Elliptic Curve Cryptography (ECC).** Uses elliptic-curve mathematics to deliver strong security with smaller keys; the U.S. National Security Agency (NSA) uses ECC for digital signature generation and key exchange.
+
+### Cryptographic applications and data in use
+
+Hardware **one-time password (OTP) tokens** generate single-session numeric or alphanumeric codes that refresh roughly every 30 seconds. Four major protocols rely on asymmetric cryptography: **Internet Key Exchange (IKE)** inside IPsec VPNs, **Secure Socket Layer (SSL)** for browsers, **Secure Shell (SSH)** for encrypted remote device management, and **Pretty Good Privacy (PGP)** for email privacy and authentication.
+
+A **Virtual Private Network (VPN)** builds an encrypted tunnel across a public network such as the Internet using the **IPsec** suite to deliver **authentication**, **integrity**, **access control**, and **confidentiality** between remote offices or users. However, **data in use** held in system RAM poses a growing hazard: once opened for editing or computation, plaintext and active encryption keys sit unencrypted in memory, so compromising data in use exposes both data at rest and data in motion.
+
+## Access control
+
+### Types of access control
+
+**Physical access controls.** Tangible barriers — gates, locks, guards — that govern who can enter or exit facilities, where, and when.
+
+**Logical access controls.** Hardware and software mechanisms enforcing identification, authentication, authorization, and accountability.
+
+**Administrative access controls.** Organizational policies, procedures, and personnel practices governing how access is granted, reviewed, and revoked.
+
+### Access control strategies
+
+Organizations enforce logical access rules using four principal models.
+
+<DataTable caption="Four access control strategies and how each decides whether a subject may access an object.">
+
+| Strategy | Rule authority | How access is decided |
+| --- | --- | --- |
+| Mandatory Access Control (MAC) | System-enforced authorization rules | Restricts actions a subject (user or process) can perform on an object (file, port, I/O device) according to strict policy rules. |
+| Discretionary Access Control (DAC) | Object owner | Grants or restricts access at the discretion of the object’s owner, who can pass permissions to other subjects. |
+| Role-Based Access Control (RBAC) | Organizational job function | Assigns permissions to job roles rather than individuals; can enforce policies alongside MAC or DAC. |
+| Rule-Based Access Control | Access Control Lists (ACLs) | Evaluates ordered rules — such as blocking payroll-file access after hours or on weekends — before granting access. |
+
+</DataTable>
+
+### Identification, authentication, authorization, and accountability
+
+Access control executes as a four-step chain whenever a subject requests a resource.
+
+**Identification.** Enforces the authorization policy each time a subject requests a resource, scaling strictness with information sensitivity as data breaches rise.
+
+**Authentication.** Verifies claimed identity through three factor categories: **what you know** (passwords, passphrases, PINs — the most common method), **what you have** (smart cards, security key fobs), and **who you are** (biometrics such as fingerprint, retina, or voice). **Multi-factor authentication (MFA)** requires at least two distinct factors, such as a password paired with a hardware key fob.
+
+**Authorization.** Determines what an authenticated user can access and do on the network by comparing user attributes against an authentication database and pushing access restrictions to the local router.
+
+**Accountability.** Traces every action or change back to a specific user or process using **log files** (recording login timestamps, successes, failures, and accessed resources) for auditing, billing, and incident investigation, supported by policies, procedures, and training.
+
+### Types of security controls
+
+Controls are classified by when they act relative to a threat or policy violation.
+
+<DataTable caption="Six categories of security controls classified by timing and function.">
+
+| Control type | Purpose and examples |
+| --- | --- |
+| Preventative | Stops unwanted or unauthorized activity before it occurs. |
+| Deterrent | Discourages undesirable behavior (opposite of a reward), though it may not stop every attempt. |
+| Detective | Notices and identifies unauthorized activity, from motion sensors and guards to an IDS. |
+| Corrective | Counteracts an undesirable event after a threat strikes, restoring systems to CIA and normal operation. |
+| Recovery | Repairs damage, stops further harm, and restores resources and capabilities after a policy violation (more advanced than corrective controls). |
+| Compensative | Bolsters enforcement or substitutes for another required control that cannot be implemented under current conditions. |
+
+</DataTable>
+
+## Obscuring data
+
+### Data masking
+
+Replacing sensitive production values with realistic, non-sensitive surrogate data so testing and analysis teams can run existing applications without exposing real customer or financial records. Two core masking techniques keep datasets realistic: **substitution** replaces values with authentic-looking anonymous stand-ins, whereas **shuffling** rearranges values drawn from the same column (well suited to financial test tables).
+
+### Steganography
+
+Concealing a secret message inside another carrier file — such as an image, audio track, or text document — so the transmission attracts no attention. Unlike encryption, which hides content behind visibly scrambled ciphertext, steganography hides the very existence of a secret message. Its components are the **embedded data** (the secret message), the **cover-text / cover-image / cover-audio** that yields the **stego-text / stego-image / stego-audio**, and a **stego-key** controlling the hiding process.
+
+### Data obfuscation
+
+The practice of using data masking, steganography, and deliberate message scrambling in cybersecurity and cyber intelligence to make information confusing, ambiguous, or hard to interpret. In code protection, **software watermarking** embeds a secret ownership message inside a program so that attempting to strip out the watermark renders the code nonfunctional.
+
+<Callout title="When you review">
+Compare symmetric and asymmetric algorithms (including key sizes for DES, 3DES, IDEA, and AES), distinguish MAC, DAC, RBAC, and rule-based access control, separate the six security control types, and contrast encryption, data masking, and steganography.
+</Callout>

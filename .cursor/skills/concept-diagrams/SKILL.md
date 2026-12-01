@@ -1,72 +1,42 @@
 ---
 name: concept-diagrams
 description: >-
-  Generate flat, minimal educational SVG visuals for science, biology, chemistry,
-  physical objects, cross-sections, and lifecycles. Use when drawing textbook-style
-  diagrams, process cycles, anatomy, or narrative journeys. In this project, adapt
-  composition from this skill and paint with the site figure language (ink on paper-deep).
-version: 0.1.0
+  Generate raster style-frame figures for science, biology, chemistry, cycles,
+  cutaways, and narrative journeys. Use when a note needs a diagram. In this
+  project, generate an image — never React SVG — in the header graphic-design
+  language (sky, gold, olive, ink).
+version: 0.3.0
 author: v1k22 (original PR), ported into hermes-agent
 license: MIT
 ---
 
 # Concept Diagrams
 
-Generate production-quality SVG diagrams with a unified flat, minimal design system.
+Figures on this site are **generated style frames**: finished posters with atmospheric gradients, sculpted silhouettes, and a limited header palette. Not worksheets. Not ink-line SVGs. Not flat clip-art.
 
-In this Reviewers project, do **not** emit standalone HTML or the skill’s color ramps. Write a zero-prop React SVG in `src/components/figures/`, register it in `src/lib/mdx-map.tsx`, and wrap it in `<Figure caption wide>`. Match existing figures: background `#ebe6db`, ink `#1a1814`, stroke `1.25` (emphasis `2.25`, leaders `1`), serif labels, optional sans kickers.
-
-## Scope
-
-**Best suited for:**
-
-- Physics setups, chemistry mechanisms, math curves, biology
-- Physical objects, anatomy, cross-sections, exploded layer views
-- Narrative journeys (lifecycle of X, process of Y)
-- Educational / textbook-style visuals
+Do **not** write React SVG, standalone HTML, or the skill’s upstream color ramps. Generate a raster with Cursor `GenerateImage`, save it under `public/figures/{subject}/`, register the id in `src/components/article/Photo.tsx`, and wrap it in `<Figure caption wide><Photo id="…" alt="…" /></Figure>`. Wide measure stays `--measure-wide`. Photographs stay photographs.
 
 ## Workflow
 
-1. Decide on the diagram type (see Diagram Types below).
-2. Extract only the nodes, labels, and directed relationships in the art brief.
-3. Draw physical forms with paths, polygons, and ellipses — not boxes for everything. See [physical-shape-cookbook.md](physical-shape-cookbook.md).
-4. Keep labels short. Prefer 5–9 main elements. Wrap long phrases instead of overflowing.
-5. Unique `id`s for `<title>` and arrow markers — several figures share a page.
+1. Extract only the nodes, labels, and directed relationships. Same science as the note; do not invent claims.
+2. Write an art brief from [physical-shape-cookbook.md](physical-shape-cookbook.md): scene, layers, palette hex, exact label list, aspect ratio.
+3. Call `GenerateImage` with that brief. Pass the project style-frame references when they exist. Scenic cycles are `16:9`; stacks and cutaways are `4:3`.
+4. Inspect the file. Regenerate if labels are wrong, misspelled, or missing, or if forms look like primitive circles, box trees, or stroke-only diagrams.
+5. Copy the file to `public/figures/{subject}/{id}.png`. Add a “generated style frame” note in that folder’s `CREDITS.md`.
+6. Register `{ src, width, height }` on the `photos` catalog in `Photo.tsx`. Use the image’s real pixel size.
 
-## Composition rules to keep
+## Composition
 
-- **Flat**: no gradients, drop shadows, blur, glow, or neon.
-- **Minimal**: show the essential. No decorative icons inside boxes.
-- Connectors have `fill="none"`. Directed paths get an arrow marker.
-- Color encodes meaning, not sequence. This site uses ink and paper only; solid fill is for a small emphasis (core, grain, pollen).
-- Layout first: left-to-right, top-down, hub-spoke, layered stack, cycle, four-panel stages, physical cross-section.
-
-## Diagram types
-
-1. **Flowchart** — single-direction process. Max 4–5 nodes per row.
-2. **Physical / Structural** — shapes that match the form. Cookbook first.
-3. **Narrative journey** — winding path, progressive state changes.
-4. **Exploded / stages** — vertical or left-to-right panels, alternating labels.
-5. **Data flow / cycle** — sources through process to sinks, or a closed loop.
-6. **Cross-section** — underground/above-ground separation, leader lines.
-
-## Arrow marker
-
-Use a unique `id` per figure:
-
-```xml
-<defs>
-  <marker id="arrow-unique" viewBox="0 0 10 10" refX="8" refY="5"
-          markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M2 1L8 5L2 9" fill="none" stroke="#1a1814"
-          strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-  </marker>
-</defs>
-```
+- Finished poster, edge to edge. Sky, water, ground, and night are painted environments with **real gradients**.
+- Sculpted forms: cooling-tower tapers, billowing plumes, leaf masses, shorelines. Never a circle-with-rays sun, a box tree, or an empty triangle.
+- Palette from the site header. See the cookbook.
+- Depth from overlap and lighting. Soft atmosphere at the horizon is allowed. Subject edges stay sharp.
+- Short teaching labels in the picture (serif names, small sans kickers). The MDX caption is the sentence under the figure.
+- No stock-vector tropics, neon, beige worksheet, or heavy photocopy grain as the whole look.
 
 ## Validation
 
-- No arrow crosses an unrelated box.
-- Text stays inside the viewBox with padding.
-- No gradients, shadows, blur, or glow.
-- Accessible: `role="img"`, `aria-labelledby`, `<title>`.
+- The image teaches the same claims as the note.
+- Labels are spelled correctly and readable.
+- No React/SVG figure component.
+- `Photo` has an accurate `alt`. The caption is unchanged unless the lesson changed.

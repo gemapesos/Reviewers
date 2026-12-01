@@ -1,0 +1,606 @@
+{
+  "figures": [
+    {
+      "id": "photosynthesis",
+      "course": "ged0065",
+      "file": "photosynthesis.png",
+      "caption": "Photosynthesis turns light energy into chemical energy stored in sugar.",
+      "options": [
+        {
+          "id": "photosynthesis-1",
+          "title": "Overall process — sunflower",
+          "why": "One plant, four arrows: sunlight, CO₂, and water in; oxygen and carbohydrate out.",
+          "file": "Photosynthesis_en.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Photosynthesis_en.svg"
+        },
+        {
+          "id": "photosynthesis-2",
+          "title": "Classic labeled plant",
+          "why": "The long-running classroom GIF: roots, leaf, sun, and the worded reaction.",
+          "file": "Photosynthesis.gif",
+          "source": "https://commons.wikimedia.org/wiki/File:Photosynthesis.gif"
+        },
+        {
+          "id": "photosynthesis-3",
+          "title": "Light reaction and Calvin cycle",
+          "why": "Shows where the sugar is actually made — chloroplast, not just the whole plant.",
+          "file": "Photosynthesis_overview.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Photosynthesis_overview.png"
+        },
+        {
+          "id": "photosynthesis-4",
+          "title": "Day versus night metabolism",
+          "why": "Editorial split of photosynthesis by day and respiration after dark.",
+          "file": "Plant_metabolism_during_daytime_vs._at_night.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Plant_metabolism_during_daytime_vs._at_night.png"
+        },
+        {
+          "id": "photosynthesis-5",
+          "title": "Animated chloroplast",
+          "why": "Walks light capture, water-splitting, and glucose in the organelle.",
+          "file": "Photosynthesis_(animated).gif",
+          "source": "https://commons.wikimedia.org/wiki/File:Photosynthesis_(animated).gif"
+        }
+      ]
+    },
+    {
+      "id": "decomposition",
+      "course": "ged0065",
+      "file": "decomposition.png",
+      "caption": "Decomposition closes the nutrient cycle that photosynthesis starts.",
+      "options": [
+        {
+          "id": "decomposition-1",
+          "title": "Nutrient cycle",
+          "why": "The loop the caption names: producers, consumers, decomposers, soil.",
+          "file": "Nutrient_cycle.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Nutrient_cycle.svg"
+        },
+        {
+          "id": "decomposition-2",
+          "title": "Compost close-up",
+          "why": "Documentary still of organic matter mid-breakdown.",
+          "file": "Compost.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Compost.jpg"
+        },
+        {
+          "id": "decomposition-3",
+          "title": "Compost heap",
+          "why": "Wide pile of leaves and waste returning to soil.",
+          "file": "Compost_heap.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Compost_heap.jpg"
+        },
+        {
+          "id": "decomposition-4",
+          "title": "Forest leaf litter",
+          "why": "The forest-floor version of the same claim — fallen leaves becoming soil.",
+          "file": "Leaf_litter.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Leaf_litter.jpg"
+        },
+        {
+          "id": "decomposition-5",
+          "title": "Mycelium",
+          "why": "The decomposer itself: fungal threads that unlock nutrients in dead matter.",
+          "file": "Mycelium.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Mycelium.jpg"
+        }
+      ]
+    },
+    {
+      "id": "flower-reproduction",
+      "course": "ged0065",
+      "file": "flower-reproduction.png",
+      "caption": "Sexual reproduction in a flowering plant, from flower parts to seedling.",
+      "options": [
+        {
+          "id": "flower-reproduction-1",
+          "title": "Mature flower cutaway",
+          "why": "Pistil and stamen labeled — the organs the note names.",
+          "file": "Mature_flower_diagram.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Mature_flower_diagram.svg"
+        },
+        {
+          "id": "flower-reproduction-2",
+          "title": "Fertilization cycle",
+          "why": "Anther to ovule to seed: pollination and double fertilization in one plate.",
+          "file": "Plant_Fertilization_Cycle.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Plant_Fertilization_Cycle.svg"
+        },
+        {
+          "id": "flower-reproduction-3",
+          "title": "Angiosperm life cycle",
+          "why": "LadyofHats plate from flower through seed and seedling.",
+          "file": "Angiosperm_life_cycle_diagram-en.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Angiosperm_life_cycle_diagram-en.svg"
+        },
+        {
+          "id": "flower-reproduction-4",
+          "title": "Disk-floret parts",
+          "why": "A botanical plate of anther, stigma, ovary — the organs the note names.",
+          "file": "Asteraceae_flower_parts_disk_floret.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Asteraceae_flower_parts_disk_floret.svg"
+        },
+        {
+          "id": "flower-reproduction-5",
+          "title": "Passionfruit flower",
+          "why": "A featured photograph where stigma and anthers read without a key.",
+          "file": "Passionfruit_flower07.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Passionfruit_flower07.jpg"
+        }
+      ]
+    },
+    {
+      "id": "soil-formation",
+      "course": "ged0065",
+      "file": "soil-formation.png",
+      "caption": "Soil horizons thicken and separate as rock weathers and organic matter accumulates.",
+      "options": [
+        {
+          "id": "soil-formation-1",
+          "title": "Generic soil profile",
+          "why": "A–B–C–R block that matches the note’s horizon language.",
+          "file": "Soil_profile.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Soil_profile.svg"
+        },
+        {
+          "id": "soil-formation-2",
+          "title": "Painted O–A–E–B–C–R",
+          "why": "Artist cutaway with every horizon the module later names.",
+          "file": "Soil_Horizons_Diagram.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Soil_Horizons_Diagram.jpg"
+        },
+        {
+          "id": "soil-formation-3",
+          "title": "Photographic soil pit",
+          "why": "A real profile — weathered rock to organic top — not a schematic.",
+          "file": "Soil_profile.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Soil_profile.png"
+        },
+        {
+          "id": "soil-formation-4",
+          "title": "Soil horizons diagram",
+          "why": "Clean vector of the same layered claim.",
+          "file": "Soil_Horizons.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Soil_Horizons.svg"
+        },
+        {
+          "id": "soil-formation-5",
+          "title": "Field soil profile",
+          "why": "Documentary pit photograph from the Wikipedia soil-horizon article.",
+          "file": "Soil_profile.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Soil_profile.jpg"
+        }
+      ]
+    },
+    {
+      "id": "sediment-transport",
+      "course": "ged0065",
+      "file": "sediment-transport.png",
+      "caption": "The four loads of sediment transport in flowing water.",
+      "options": [
+        {
+          "id": "sediment-transport-1",
+          "title": "Stream load (dissolved, suspended, bed)",
+          "why": "The Wikipedia diagram for exactly this caption — loads in the water column and on the bed.",
+          "file": "Stream_Load.gif",
+          "source": "https://commons.wikimedia.org/wiki/File:Stream_Load.gif"
+        },
+        {
+          "id": "sediment-transport-2",
+          "title": "Hjulström–Sundborg diagram",
+          "why": "When grains erode, travel, or settle — the physics behind the four loads.",
+          "file": "Hjulströms_diagram_en.PNG",
+          "source": "https://commons.wikimedia.org/wiki/File:Hjulstr%C3%B6ms_diagram_en.PNG"
+        },
+        {
+          "id": "sediment-transport-3",
+          "title": "Sediment transport schematic",
+          "why": "Another stream-load plate from the sediment-transport article.",
+          "file": "Sediment1.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Sediment1.png"
+        },
+        {
+          "id": "sediment-transport-4",
+          "title": "Braided Matanuska River",
+          "why": "A river actually carrying its load — bars, channels, and brown water.",
+          "file": "Matanuska_River_8727.JPG",
+          "source": "https://commons.wikimedia.org/wiki/File:Matanuska_River_8727.JPG"
+        },
+        {
+          "id": "sediment-transport-5",
+          "title": "West Africa sediment plume",
+          "why": "NASA still of suspended load leaving a river mouth at continental scale.",
+          "file": "Wafrica_amo_2007209_lrg.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Wafrica_amo_2007209_lrg.jpg"
+        }
+      ]
+    },
+    {
+      "id": "pollination",
+      "course": "ged0065",
+      "file": "pollination.png",
+      "caption": "Pollination: pollen moves from anther to stigma, often on an animal.",
+      "options": [
+        {
+          "id": "pollination-1",
+          "title": "Pollination diagram",
+          "why": "Anther to stigma drawn as a transfer, which is the definition.",
+          "file": "Pollination_Diagram.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Pollination_Diagram.svg"
+        },
+        {
+          "id": "pollination-2",
+          "title": "Swallowtail on milkweed",
+          "why": "A biotic vector mid-visit — pollen moving on an animal.",
+          "file": "Biotic_pollination_vector.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Biotic_pollination_vector.jpg"
+        },
+        {
+          "id": "pollination-3",
+          "title": "Bee on a flower",
+          "why": "The note’s example animal, dusted and working the bloom.",
+          "file": "Bee_pollinating_a_flower.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Bee_pollinating_a_flower.jpg"
+        },
+        {
+          "id": "pollination-4",
+          "title": "Honey bee, pollen visible",
+          "why": "Close honey-bee still with pollen on the body.",
+          "file": "Apis_mellifera_-_honey_bee.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_-_honey_bee.jpg"
+        },
+        {
+          "id": "pollination-5",
+          "title": "Hummingbird at nectar",
+          "why": "A vertebrate pollinator — same transfer, different animal.",
+          "file": "Hummingbird_feeding.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Hummingbird_feeding.jpg"
+        }
+      ]
+    },
+    {
+      "id": "biodiversity",
+      "course": "ged0065",
+      "file": "biodiversity.png",
+      "caption": "Biodiversity is the variety of genes, species, and ecosystems.",
+      "options": [
+        {
+          "id": "biodiversity-1",
+          "title": "Mixed forest floor",
+          "why": "Many species in one frame — the everyday meaning of variety.",
+          "file": "Biodiversity.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Biodiversity.jpg"
+        },
+        {
+          "id": "biodiversity-2",
+          "title": "Biodiversity by Dano",
+          "why": "The Wikipedia lead photograph: stacked life in one habitat.",
+          "file": "Biodiversity_by_Dano.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Biodiversity_by_Dano.jpg"
+        },
+        {
+          "id": "biodiversity-3",
+          "title": "Coral reef",
+          "why": "An ecosystem famous for species packing.",
+          "file": "Coral_reef.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Coral_reef.jpg"
+        },
+        {
+          "id": "biodiversity-4",
+          "title": "Barro Colorado forest fruits",
+          "why": "One forest, many fruits — species variety you can count.",
+          "file": "Forest_fruits_from_Barro_Colorado.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Forest_fruits_from_Barro_Colorado.png"
+        },
+        {
+          "id": "biodiversity-5",
+          "title": "Latitudinal diversity gradient",
+          "why": "A map of where species richness actually sits on Earth.",
+          "file": "Map_latitudinal_gradient_of_biodiversity_mannion_2014.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Map_latitudinal_gradient_of_biodiversity_mannion_2014.png"
+        }
+      ]
+    },
+    {
+      "id": "sustainability",
+      "course": "ged0065",
+      "file": "sustainability.png",
+      "caption": "Sustainability as the overlap of economy, society, and environment.",
+      "options": [
+        {
+          "id": "sustainability-1",
+          "title": "Three-circle Venn",
+          "why": "The caption, drawn: economy ∩ society ∩ environment.",
+          "file": "Sustainability_venn_diagram.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Sustainability_venn_diagram.svg"
+        },
+        {
+          "id": "sustainability-2",
+          "title": "Sustainable development Venn",
+          "why": "The older three-pillar overlap used in most textbooks.",
+          "file": "Sustainable_development.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Sustainable_development.svg"
+        },
+        {
+          "id": "sustainability-3",
+          "title": "Nested sustainability",
+          "why": "Economy inside society inside environment — a stricter reading of the same three.",
+          "file": "Nested_sustainability-v2.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Nested_sustainability-v2.svg"
+        },
+        {
+          "id": "sustainability-4",
+          "title": "French Venn (développement durable)",
+          "why": "Same three circles, different type — useful if you want a less English-classroom look.",
+          "file": "Diagramme_de_Venn_du_développement_durable.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Diagramme_de_Venn_du_d%C3%A9veloppement_durable.svg"
+        },
+        {
+          "id": "sustainability-5",
+          "title": "UN Sustainable Development Goals",
+          "why": "The policy poster that sits on top of those three circles.",
+          "file": "Sustainable_Development_Goals.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Sustainable_Development_Goals.svg"
+        }
+      ]
+    },
+    {
+      "id": "sun-layers",
+      "course": "ged0065",
+      "file": "sun-layers.png",
+      "caption": "Interior layers of the Sun: core, radiative zone, convective zone, and photosphere.",
+      "options": [
+        {
+          "id": "sun-layers-1",
+          "title": "Numbered cutaway",
+          "why": "Core, radiative zone, convective zone, photosphere, plus atmosphere.",
+          "file": "Sun_diagram.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Sun_diagram.svg"
+        },
+        {
+          "id": "sun-layers-2",
+          "title": "Layers with temperatures",
+          "why": "NASA disk plus labeled zones and temperature ranges.",
+          "file": "Layers_of_the_Sun.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Layers_of_the_Sun.png"
+        },
+        {
+          "id": "sun-layers-3",
+          "title": "Interior structure",
+          "why": "Clean hemisphere: core / radiative / convective only.",
+          "file": "Solar_internal_structure.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Solar_internal_structure.svg"
+        },
+        {
+          "id": "sun-layers-4",
+          "title": "SOHO EIT cutaway",
+          "why": "Finished SOHO still: fusion core, radiative walk, convection cells.",
+          "image": "https://soho.nascom.nasa.gov/gallery/images/large/cutaway00.jpg",
+          "source": "https://soho.nascom.nasa.gov/gallery/images/cutaway00.html"
+        },
+        {
+          "id": "sun-layers-5",
+          "title": "SOHO composite sun structure",
+          "why": "A finished cutaway of core, radiative zone, convective zone, and photosphere.",
+          "file": "02_Sun_Structure_(2819311727).jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:02_Sun_Structure_(2819311727).jpg"
+        }
+      ]
+    },
+    {
+      "id": "water-cycle",
+      "course": "ged0065",
+      "file": "water-cycle.png",
+      "caption": "Water moves among ocean, air, land, and living things.",
+      "options": [
+        {
+          "id": "water-cycle-1",
+          "title": "USGS 2022 water cycle",
+          "why": "The current federal poster: ocean, air, land, life, and human use.",
+          "file": "USGS_WaterCycle_English_ONLINE_20221013.png",
+          "source": "https://commons.wikimedia.org/wiki/File:USGS_WaterCycle_English_ONLINE_20221013.png"
+        },
+        {
+          "id": "water-cycle-2",
+          "title": "Vector water cycle",
+          "why": "A simpler evaporation–condensation–precipitation loop.",
+          "file": "Water_cycle.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Water_cycle.svg"
+        },
+        {
+          "id": "water-cycle-3",
+          "title": "Classic water-cycle plate",
+          "why": "Older classroom landscape with labeled fluxes.",
+          "file": "Water_cycle.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Water_cycle.png"
+        },
+        {
+          "id": "water-cycle-4",
+          "title": "Human-integrated water cycle",
+          "why": "Same reservoirs, with people drawn into the fluxes.",
+          "file": "HumanIntegratedWaterCycle_(2).jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:HumanIntegratedWaterCycle_(2).jpg"
+        },
+        {
+          "id": "water-cycle-5",
+          "title": "Hydrological cycle",
+          "why": "Another finished landscape cycle from the Wikipedia article.",
+          "file": "HydrologicalCycle1.png",
+          "source": "https://commons.wikimedia.org/wiki/File:HydrologicalCycle1.png"
+        }
+      ]
+    },
+    {
+      "id": "carbon-cycle",
+      "course": "ged0065",
+      "file": "carbon-cycle.png",
+      "caption": "Carbon moves among air, water, rock, soil, and living things.",
+      "options": [
+        {
+          "id": "carbon-cycle-1",
+          "title": "NASA / DOE carbon cycle",
+          "why": "The Earth Observatory plate: plants, ocean, fossil fuels, fluxes in GtC.",
+          "file": "Carbon_cycle.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Carbon_cycle.jpg"
+        },
+        {
+          "id": "carbon-cycle-2",
+          "title": "NASA “cute” carbon cycle",
+          "why": "The older Earth Observatory still with factories, forest, and ocean.",
+          "file": "Carbon_cycle-cute_diagram.jpeg",
+          "source": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram.jpeg"
+        },
+        {
+          "id": "carbon-cycle-3",
+          "title": "Vector of the NASA plate",
+          "why": "Same picture, cleaner type.",
+          "file": "Carbon_cycle-cute_diagram.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram.svg"
+        },
+        {
+          "id": "carbon-cycle-4",
+          "title": "Simplified global cycle",
+          "why": "Atmosphere, land, ocean, and the human arrow in one landscape.",
+          "file": "Simplified_diagram_of_the_global_carbon_cycle.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Simplified_diagram_of_the_global_carbon_cycle.jpg"
+        },
+        {
+          "id": "carbon-cycle-5",
+          "title": "Simple carbon cycle",
+          "why": "Bare reservoirs and arrows — photosynthesis, respiration, combustion.",
+          "file": "Carbon_cycle-simple_diagram.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-simple_diagram.svg"
+        }
+      ]
+    },
+    {
+      "id": "rock-cycle",
+      "course": "ged0065",
+      "file": "rock-cycle.png",
+      "caption": "Rock changes form through weathering, burial, melting, and uplift.",
+      "options": [
+        {
+          "id": "rock-cycle-1",
+          "title": "NPS rock cycle",
+          "why": "The National Park Service classroom loop: igneous, sedimentary, metamorphic.",
+          "file": "Rock_cycle_nps.PNG",
+          "source": "https://commons.wikimedia.org/wiki/File:Rock_cycle_nps.PNG"
+        },
+        {
+          "id": "rock-cycle-2",
+          "title": "NPS rock cycle (alt)",
+          "why": "Second NPS plate with the same three rocks and the connecting processes.",
+          "file": "Rock_cycle_nps_2.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Rock_cycle_nps_2.png"
+        },
+        {
+          "id": "rock-cycle-3",
+          "title": "Rock cycle stages",
+          "why": "Weathering, burial, melting, and uplift named on the arrows.",
+          "file": "Rock_Cycle_Stages.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Rock_Cycle_Stages.png"
+        },
+        {
+          "id": "rock-cycle-4",
+          "title": "Rock cycle diagram",
+          "why": "Another finished three-rock loop from the Wikipedia article.",
+          "file": "Rock_cycle_diagram.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Rock_cycle_diagram.png"
+        },
+        {
+          "id": "rock-cycle-5",
+          "title": "USGS-style rockcyc",
+          "why": "The long-running USGS-derived classroom graphic.",
+          "file": "Rockcyc.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Rockcyc.jpg"
+        }
+      ]
+    },
+    {
+      "id": "moon-phases",
+      "course": "ged0065",
+      "file": "moon-phases.png",
+      "caption": "The eight major phases come from where the Moon sits relative to the Sun and Earth.",
+      "options": [
+        {
+          "id": "moon-phases-1",
+          "title": "Moon phases (English plate)",
+          "why": "Eight phases around Earth with sunlight from one side.",
+          "file": "Moon_phases_en.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Moon_phases_en.jpg"
+        },
+        {
+          "id": "moon-phases-2",
+          "title": "Phases of the Moon (photo moons)",
+          "why": "Orbit diagram using real Moon photographs for each phase.",
+          "file": "Phases_of_the_Moon.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Phases_of_the_Moon.png"
+        },
+        {
+          "id": "moon-phases-3",
+          "title": "Lunar-phase diagram",
+          "why": "Inner orbit + outer “what we see” ring — the NASA-style layout.",
+          "file": "Lunar-Phase-Diagram.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Lunar-Phase-Diagram.png"
+        },
+        {
+          "id": "moon-phases-4",
+          "title": "Phases around Earth",
+          "why": "Compact SVG of the eight positions.",
+          "file": "Phases-of-the-moon-diagram.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Phases-of-the-moon-diagram.svg"
+        },
+        {
+          "id": "moon-phases-5",
+          "title": "Simple-English phase GIF",
+          "why": "Orbit animation that makes the Sun–Earth–Moon geometry move.",
+          "file": "Moon_Phase_Diagram_for_Simple_English_Wikipedia.GIF",
+          "source": "https://commons.wikimedia.org/wiki/File:Moon_Phase_Diagram_for_Simple_English_Wikipedia.GIF"
+        }
+      ]
+    },
+    {
+      "id": "cia-triad",
+      "course": "cs0081",
+      "file": "cia-triad.png",
+      "caption": "The CIA triad. Each vertex is a security property; a complete program has to hold all three.",
+      "options": [
+        {
+          "id": "cia-triad-1",
+          "title": "Wikipedia triangle",
+          "why": "The article’s own graphic: three vertices, three properties.",
+          "file": "Confidentiality_Integrity_Availability_triangle.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Confidentiality_Integrity_Availability_triangle.png"
+        },
+        {
+          "id": "cia-triad-2",
+          "title": "Kennedy 3-D triad",
+          "why": "The classic classroom tetrahedron used in most security notes.",
+          "file": "CIAJMK1209-en.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:CIAJMK1209-en.svg"
+        },
+        {
+          "id": "cia-triad-3",
+          "title": "CIA³ relation model",
+          "why": "How the three properties lean on each other, not just a triangle.",
+          "image": "https://raw.githubusercontent.com/bkimminich/it-security-lecture/master/slides/images/01-02-security_goals/CIA-cubed-relation.png",
+          "source": "https://github.com/bkimminich/it-security-lecture/blob/master/slides/01-02-security_goals.md"
+        },
+        {
+          "id": "cia-triad-4",
+          "title": "Kennedy PNG (lecture slide)",
+          "why": "Same 2009 triad as a raster, larger type.",
+          "image": "https://raw.githubusercontent.com/bkimminich/it-security-lecture/master/slides/images/01-02-security_goals/CIAJMK1209.png",
+          "source": "https://github.com/bkimminich/it-security-lecture/blob/master/slides/01-02-security_goals.md"
+        },
+        {
+          "id": "cia-triad-5",
+          "title": "Padlock on a hasp",
+          "why": "A dusk security still if you want atmosphere instead of a diagram.",
+          "image": "https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=1400&q=80",
+          "source": "https://unsplash.com/photos/silver-padlock-in-close-up-photography-e7284fece509"
+        }
+      ]
+    }
+  ]
+}

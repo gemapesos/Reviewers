@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Figure picker — 14 diagrams, 5 options each</title>
+  <style>
+    :root {
+      --paper: #f3efe6;
+      --paper-deep: #ebe6db;
+      --ink: #1a1814;
+      --ink-muted: #6a645a;
+      --ink-faint: #9a9388;
+      --rule: #d4cec3;
+      --sky: #5d92b8;
+      --gold: #c4a23a;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); }
+    body {
+      margin: 0 auto;
+      max-width: 72rem;
+      padding: 1.5rem 1.25rem 8rem;
+      color: var(--ink);
+      font: 16px/1.5 ui-sans-serif, system-ui, sans-serif;
+      background: var(--paper);
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      font-weight: 600;
+      margin: 0 0 0.4rem;
+    }
+    .lede { color: var(--ink-muted); max-width: 62ch; margin: 0 0 1.5rem; }
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      margin-bottom: 1.5rem;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .count { font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+    .count strong { color: var(--ink); }
+    .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    button {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--paper-deep);
+      color: var(--ink);
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--sky); }
+    button.primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    section {
+      margin: 0 0 2.5rem;
+      padding-top: 0.5rem;
+    }
+    section header h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 1rem;
+      max-width: 46ch;
+    }
+    .kicker {
+      margin: 0 0 0.25rem;
+      color: var(--ink-faint);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .picked {
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--gold);
+    }
+    .picked:empty { display: none; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.45rem;
+      border: 1px solid var(--rule);
+      border-radius: 0.7rem;
+      background: var(--paper-deep);
+      cursor: pointer;
+    }
+    .card:has(input:checked) {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 55%, transparent);
+    }
+    .card input { position: absolute; opacity: 0; pointer-events: none; }
+    .card .mark {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: transparent;
+      font-size: 0.75rem;
+      line-height: 1.25rem;
+      text-align: center;
+      z-index: 1;
+    }
+    .card:has(input:checked) .mark {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+    .frame {
+      display: block;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 0.45rem;
+      background: #cfd8c4;
+    }
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .meta { display: flex; flex-direction: column; gap: 0.2rem; min-height: 7.5rem; }
+    .meta strong { font-size: 0.9rem; line-height: 1.25; }
+    .meta em {
+      font-style: normal;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+    .meta a { color: var(--sky); font-size: 0.75rem; }
+    #out {
+      white-space: pre-wrap;
+      background: var(--paper-deep);
+      border: 1px solid var(--rule);
+      border-radius: 0.6rem;
+      padding: 0.85rem 1rem;
+      font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <h1>Pick images for each figure</h1>
+  <p class="lede">Five live candidates for each of the fourteen diagrams. Choose one or several per figure. Download the JSON (or copy it) and I will install the winners into <code>public/figures</code>.</p>
+  <div class="bar">
+    <p class="count"><strong id="done">0</strong> / 14 figures · <strong id="images">0</strong> images</p>
+    <div class="actions">
+      <button type="button" id="copy">Copy JSON</button>
+      <button type="button" class="primary" id="download">Download figure-picks.json</button>
+    </div>
+  </div>
+  
+    <section id="photosynthesis" data-figure="photosynthesis" data-course="ged0065" data-file="photosynthesis.png">
+      <header>
+        <p class="kicker">ged0065 · photosynthesis <span class="picked" data-for="photosynthesis"></span></p>
+        <h2>Photosynthesis turns light energy into chemical energy stored in sugar.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="photosynthesis" value="photosynthesis-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Photosynthesis_en.svg?width=960" alt="Overall process — sunflower" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Overall process — sunflower</strong>
+            <em>One plant, four arrows: sunlight, CO₂, and water in; oxygen and carbohydrate out.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Photosynthesis_en.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="photosynthesis" value="photosynthesis-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Photosynthesis.gif?width=960" alt="Classic labeled plant" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Classic labeled plant</strong>
+            <em>The long-running classroom GIF: roots, leaf, sun, and the worded reaction.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Photosynthesis.gif" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="photosynthesis" value="photosynthesis-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Photosynthesis_overview.png?width=960" alt="Light reaction and Calvin cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Light reaction and Calvin cycle</strong>
+            <em>Shows where the sugar is actually made — chloroplast, not just the whole plant.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Photosynthesis_overview.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="photosynthesis" value="photosynthesis-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Plant_metabolism_during_daytime_vs._at_night.png?width=960" alt="Day versus night metabolism" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Day versus night metabolism</strong>
+            <em>Editorial split of photosynthesis by day and respiration after dark.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Plant_metabolism_during_daytime_vs._at_night.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="photosynthesis" value="photosynthesis-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Photosynthesis_(animated).gif?width=960" alt="Animated chloroplast" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Animated chloroplast</strong>
+            <em>Walks light capture, water-splitting, and glucose in the organelle.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Photosynthesis_(animated).gif" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="decomposition" data-figure="decomposition" data-course="ged0065" data-file="decomposition.png">
+      <header>
+        <p class="kicker">ged0065 · decomposition <span class="picked" data-for="decomposition"></span></p>
+        <h2>Decomposition closes the nutrient cycle that photosynthesis starts.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="decomposition" value="decomposition-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nutrient_cycle.svg?width=960" alt="Nutrient cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Nutrient cycle</strong>
+            <em>The loop the caption names: producers, consumers, decomposers, soil.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Nutrient_cycle.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="decomposition" value="decomposition-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Compost.jpg?width=960" alt="Compost close-up" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Compost close-up</strong>
+            <em>Documentary still of organic matter mid-breakdown.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Compost.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="decomposition" value="decomposition-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Compost_heap.jpg?width=960" alt="Compost heap" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Compost heap</strong>
+            <em>Wide pile of leaves and waste returning to soil.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Compost_heap.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="decomposition" value="decomposition-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Leaf_litter.jpg?width=960" alt="Forest leaf litter" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Forest leaf litter</strong>
+            <em>The forest-floor version of the same claim — fallen leaves becoming soil.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Leaf_litter.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="decomposition" value="decomposition-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mycelium.jpg?width=960" alt="Mycelium" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Mycelium</strong>
+            <em>The decomposer itself: fungal threads that unlock nutrients in dead matter.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Mycelium.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="flower-reproduction" data-figure="flower-reproduction" data-course="ged0065" data-file="flower-reproduction.png">
+      <header>
+        <p class="kicker">ged0065 · flower-reproduction <span class="picked" data-for="flower-reproduction"></span></p>
+        <h2>Sexual reproduction in a flowering plant, from flower parts to seedling.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="flower-reproduction" value="flower-reproduction-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mature_flower_diagram.svg?width=960" alt="Mature flower cutaway" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Mature flower cutaway</strong>
+            <em>Pistil and stamen labeled — the organs the note names.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Mature_flower_diagram.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="flower-reproduction" value="flower-reproduction-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Plant_Fertilization_Cycle.svg?width=960" alt="Fertilization cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Fertilization cycle</strong>
+            <em>Anther to ovule to seed: pollination and double fertilization in one plate.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Plant_Fertilization_Cycle.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="flower-reproduction" value="flower-reproduction-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Angiosperm_life_cycle_diagram-en.svg?width=960" alt="Angiosperm life cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Angiosperm life cycle</strong>
+            <em>LadyofHats plate from flower through seed and seedling.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Angiosperm_life_cycle_diagram-en.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="flower-reproduction" value="flower-reproduction-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Asteraceae_flower_parts_disk_floret.svg?width=960" alt="Disk-floret parts" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Disk-floret parts</strong>
+            <em>A botanical plate of anther, stigma, ovary — the organs the note names.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Asteraceae_flower_parts_disk_floret.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="flower-reproduction" value="flower-reproduction-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Passionfruit_flower07.jpg?width=960" alt="Passionfruit flower" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Passionfruit flower</strong>
+            <em>A featured photograph where stigma and anthers read without a key.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Passionfruit_flower07.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="soil-formation" data-figure="soil-formation" data-course="ged0065" data-file="soil-formation.png">
+      <header>
+        <p class="kicker">ged0065 · soil-formation <span class="picked" data-for="soil-formation"></span></p>
+        <h2>Soil horizons thicken and separate as rock weathers and organic matter accumulates.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="soil-formation" value="soil-formation-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Soil_profile.svg?width=960" alt="Generic soil profile" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Generic soil profile</strong>
+            <em>A–B–C–R block that matches the note’s horizon language.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Soil_profile.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="soil-formation" value="soil-formation-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Soil_Horizons_Diagram.jpg?width=960" alt="Painted O–A–E–B–C–R" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Painted O–A–E–B–C–R</strong>
+            <em>Artist cutaway with every horizon the module later names.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Soil_Horizons_Diagram.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="soil-formation" value="soil-formation-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Soil_profile.png?width=960" alt="Photographic soil pit" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Photographic soil pit</strong>
+            <em>A real profile — weathered rock to organic top — not a schematic.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Soil_profile.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="soil-formation" value="soil-formation-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Soil_Horizons.svg?width=960" alt="Soil horizons diagram" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Soil horizons diagram</strong>
+            <em>Clean vector of the same layered claim.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Soil_Horizons.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="soil-formation" value="soil-formation-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Soil_profile.jpg?width=960" alt="Field soil profile" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Field soil profile</strong>
+            <em>Documentary pit photograph from the Wikipedia soil-horizon article.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Soil_profile.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="sediment-transport" data-figure="sediment-transport" data-course="ged0065" data-file="sediment-transport.png">
+      <header>
+        <p class="kicker">ged0065 · sediment-transport <span class="picked" data-for="sediment-transport"></span></p>
+        <h2>The four loads of sediment transport in flowing water.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="sediment-transport" value="sediment-transport-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Stream_Load.gif?width=960" alt="Stream load (dissolved, suspended, bed)" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Stream load (dissolved, suspended, bed)</strong>
+            <em>The Wikipedia diagram for exactly this caption — loads in the water column and on the bed.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Stream_Load.gif" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="sediment-transport" value="sediment-transport-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hjulstr%C3%B6ms_diagram_en.PNG?width=960" alt="Hjulström–Sundborg diagram" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Hjulström–Sundborg diagram</strong>
+            <em>When grains erode, travel, or settle — the physics behind the four loads.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Hjulstr%C3%B6ms_diagram_en.PNG" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="sediment-transport" value="sediment-transport-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sediment1.png?width=960" alt="Sediment transport schematic" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Sediment transport schematic</strong>
+            <em>Another stream-load plate from the sediment-transport article.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Sediment1.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="sediment-transport" value="sediment-transport-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Matanuska_River_8727.JPG?width=960" alt="Braided Matanuska River" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Braided Matanuska River</strong>
+            <em>A river actually carrying its load — bars, channels, and brown water.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Matanuska_River_8727.JPG" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="sediment-transport" value="sediment-transport-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wafrica_amo_2007209_lrg.jpg?width=960" alt="West Africa sediment plume" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>West Africa sediment plume</strong>
+            <em>NASA still of suspended load leaving a river mouth at continental scale.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Wafrica_amo_2007209_lrg.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="pollination" data-figure="pollination" data-course="ged0065" data-file="pollination.png">
+      <header>
+        <p class="kicker">ged0065 · pollination <span class="picked" data-for="pollination"></span></p>
+        <h2>Pollination: pollen moves from anther to stigma, often on an animal.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="pollination" value="pollination-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pollination_Diagram.svg?width=960" alt="Pollination diagram" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Pollination diagram</strong>
+            <em>Anther to stigma drawn as a transfer, which is the definition.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Pollination_Diagram.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="pollination" value="pollination-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Biotic_pollination_vector.jpg?width=960" alt="Swallowtail on milkweed" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Swallowtail on milkweed</strong>
+            <em>A biotic vector mid-visit — pollen moving on an animal.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Biotic_pollination_vector.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="pollination" value="pollination-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bee_pollinating_a_flower.jpg?width=960" alt="Bee on a flower" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Bee on a flower</strong>
+            <em>The note’s example animal, dusted and working the bloom.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Bee_pollinating_a_flower.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="pollination" value="pollination-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Apis_mellifera_-_honey_bee.jpg?width=960" alt="Honey bee, pollen visible" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Honey bee, pollen visible</strong>
+            <em>Close honey-bee still with pollen on the body.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Apis_mellifera_-_honey_bee.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="pollination" value="pollination-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hummingbird_feeding.jpg?width=960" alt="Hummingbird at nectar" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Hummingbird at nectar</strong>
+            <em>A vertebrate pollinator — same transfer, different animal.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Hummingbird_feeding.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="biodiversity" data-figure="biodiversity" data-course="ged0065" data-file="biodiversity.png">
+      <header>
+        <p class="kicker">ged0065 · biodiversity <span class="picked" data-for="biodiversity"></span></p>
+        <h2>Biodiversity is the variety of genes, species, and ecosystems.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="biodiversity" value="biodiversity-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Biodiversity.jpg?width=960" alt="Mixed forest floor" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Mixed forest floor</strong>
+            <em>Many species in one frame — the everyday meaning of variety.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Biodiversity.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="biodiversity" value="biodiversity-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Biodiversity_by_Dano.jpg?width=960" alt="Biodiversity by Dano" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Biodiversity by Dano</strong>
+            <em>The Wikipedia lead photograph: stacked life in one habitat.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Biodiversity_by_Dano.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="biodiversity" value="biodiversity-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coral_reef.jpg?width=960" alt="Coral reef" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Coral reef</strong>
+            <em>An ecosystem famous for species packing.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Coral_reef.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="biodiversity" value="biodiversity-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Forest_fruits_from_Barro_Colorado.png?width=960" alt="Barro Colorado forest fruits" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Barro Colorado forest fruits</strong>
+            <em>One forest, many fruits — species variety you can count.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Forest_fruits_from_Barro_Colorado.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="biodiversity" value="biodiversity-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Map_latitudinal_gradient_of_biodiversity_mannion_2014.png?width=960" alt="Latitudinal diversity gradient" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Latitudinal diversity gradient</strong>
+            <em>A map of where species richness actually sits on Earth.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Map_latitudinal_gradient_of_biodiversity_mannion_2014.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="sustainability" data-figure="sustainability" data-course="ged0065" data-file="sustainability.png">
+      <header>
+        <p class="kicker">ged0065 · sustainability <span class="picked" data-for="sustainability"></span></p>
+        <h2>Sustainability as the overlap of economy, society, and environment.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="sustainability" value="sustainability-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sustainability_venn_diagram.svg?width=960" alt="Three-circle Venn" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Three-circle Venn</strong>
+            <em>The caption, drawn: economy ∩ society ∩ environment.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Sustainability_venn_diagram.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="sustainability" value="sustainability-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sustainable_development.svg?width=960" alt="Sustainable development Venn" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Sustainable development Venn</strong>
+            <em>The older three-pillar overlap used in most textbooks.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Sustainable_development.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="sustainability" value="sustainability-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nested_sustainability-v2.svg?width=960" alt="Nested sustainability" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Nested sustainability</strong>
+            <em>Economy inside society inside environment — a stricter reading of the same three.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Nested_sustainability-v2.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="sustainability" value="sustainability-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Diagramme_de_Venn_du_d%C3%A9veloppement_durable.svg?width=960" alt="French Venn (développement durable)" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>French Venn (développement durable)</strong>
+            <em>Same three circles, different type — useful if you want a less English-classroom look.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Diagramme_de_Venn_du_d%C3%A9veloppement_durable.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="sustainability" value="sustainability-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sustainable_Development_Goals.svg?width=960" alt="UN Sustainable Development Goals" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>UN Sustainable Development Goals</strong>
+            <em>The policy poster that sits on top of those three circles.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Sustainable_Development_Goals.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="sun-layers" data-figure="sun-layers" data-course="ged0065" data-file="sun-layers.png">
+      <header>
+        <p class="kicker">ged0065 · sun-layers <span class="picked" data-for="sun-layers"></span></p>
+        <h2>Interior layers of the Sun: core, radiative zone, convective zone, and photosphere.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="sun-layers" value="sun-layers-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sun_diagram.svg?width=960" alt="Numbered cutaway" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Numbered cutaway</strong>
+            <em>Core, radiative zone, convective zone, photosphere, plus atmosphere.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Sun_diagram.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="sun-layers" value="sun-layers-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Layers_of_the_Sun.png?width=960" alt="Layers with temperatures" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Layers with temperatures</strong>
+            <em>NASA disk plus labeled zones and temperature ranges.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Layers_of_the_Sun.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="sun-layers" value="sun-layers-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Solar_internal_structure.svg?width=960" alt="Interior structure" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Interior structure</strong>
+            <em>Clean hemisphere: core / radiative / convective only.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Solar_internal_structure.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="sun-layers" value="sun-layers-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://soho.nascom.nasa.gov/gallery/images/large/cutaway00.jpg" alt="SOHO EIT cutaway" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>SOHO EIT cutaway</strong>
+            <em>Finished SOHO still: fusion core, radiative walk, convection cells.</em>
+            <a href="https://soho.nascom.nasa.gov/gallery/images/cutaway00.html" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="sun-layers" value="sun-layers-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/02_Sun_Structure_(2819311727).jpg?width=960" alt="SOHO composite sun structure" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>SOHO composite sun structure</strong>
+            <em>A finished cutaway of core, radiative zone, convective zone, and photosphere.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:02_Sun_Structure_(2819311727).jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="water-cycle" data-figure="water-cycle" data-course="ged0065" data-file="water-cycle.png">
+      <header>
+        <p class="kicker">ged0065 · water-cycle <span class="picked" data-for="water-cycle"></span></p>
+        <h2>Water moves among ocean, air, land, and living things.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="water-cycle" value="water-cycle-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/USGS_WaterCycle_English_ONLINE_20221013.png?width=960" alt="USGS 2022 water cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>USGS 2022 water cycle</strong>
+            <em>The current federal poster: ocean, air, land, life, and human use.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:USGS_WaterCycle_English_ONLINE_20221013.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="water-cycle" value="water-cycle-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Water_cycle.svg?width=960" alt="Vector water cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Vector water cycle</strong>
+            <em>A simpler evaporation–condensation–precipitation loop.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Water_cycle.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="water-cycle" value="water-cycle-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Water_cycle.png?width=960" alt="Classic water-cycle plate" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Classic water-cycle plate</strong>
+            <em>Older classroom landscape with labeled fluxes.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Water_cycle.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="water-cycle" value="water-cycle-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/HumanIntegratedWaterCycle_(2).jpg?width=960" alt="Human-integrated water cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Human-integrated water cycle</strong>
+            <em>Same reservoirs, with people drawn into the fluxes.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:HumanIntegratedWaterCycle_(2).jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="water-cycle" value="water-cycle-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/HydrologicalCycle1.png?width=960" alt="Hydrological cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Hydrological cycle</strong>
+            <em>Another finished landscape cycle from the Wikipedia article.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:HydrologicalCycle1.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="carbon-cycle" data-figure="carbon-cycle" data-course="ged0065" data-file="carbon-cycle.png">
+      <header>
+        <p class="kicker">ged0065 · carbon-cycle <span class="picked" data-for="carbon-cycle"></span></p>
+        <h2>Carbon moves among air, water, rock, soil, and living things.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="carbon-cycle" value="carbon-cycle-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Carbon_cycle.jpg?width=960" alt="NASA / DOE carbon cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>NASA / DOE carbon cycle</strong>
+            <em>The Earth Observatory plate: plants, ocean, fossil fuels, fluxes in GtC.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Carbon_cycle.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="carbon-cycle" value="carbon-cycle-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Carbon_cycle-cute_diagram.jpeg?width=960" alt="NASA “cute” carbon cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>NASA “cute” carbon cycle</strong>
+            <em>The older Earth Observatory still with factories, forest, and ocean.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram.jpeg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="carbon-cycle" value="carbon-cycle-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Carbon_cycle-cute_diagram.svg?width=960" alt="Vector of the NASA plate" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Vector of the NASA plate</strong>
+            <em>Same picture, cleaner type.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="carbon-cycle" value="carbon-cycle-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Simplified_diagram_of_the_global_carbon_cycle.jpg?width=960" alt="Simplified global cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Simplified global cycle</strong>
+            <em>Atmosphere, land, ocean, and the human arrow in one landscape.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Simplified_diagram_of_the_global_carbon_cycle.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="carbon-cycle" value="carbon-cycle-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Carbon_cycle-simple_diagram.svg?width=960" alt="Simple carbon cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Simple carbon cycle</strong>
+            <em>Bare reservoirs and arrows — photosynthesis, respiration, combustion.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Carbon_cycle-simple_diagram.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="rock-cycle" data-figure="rock-cycle" data-course="ged0065" data-file="rock-cycle.png">
+      <header>
+        <p class="kicker">ged0065 · rock-cycle <span class="picked" data-for="rock-cycle"></span></p>
+        <h2>Rock changes form through weathering, burial, melting, and uplift.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="rock-cycle" value="rock-cycle-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rock_cycle_nps.PNG?width=960" alt="NPS rock cycle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>NPS rock cycle</strong>
+            <em>The National Park Service classroom loop: igneous, sedimentary, metamorphic.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Rock_cycle_nps.PNG" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="rock-cycle" value="rock-cycle-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rock_cycle_nps_2.png?width=960" alt="NPS rock cycle (alt)" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>NPS rock cycle (alt)</strong>
+            <em>Second NPS plate with the same three rocks and the connecting processes.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Rock_cycle_nps_2.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="rock-cycle" value="rock-cycle-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rock_Cycle_Stages.png?width=960" alt="Rock cycle stages" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Rock cycle stages</strong>
+            <em>Weathering, burial, melting, and uplift named on the arrows.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Rock_Cycle_Stages.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="rock-cycle" value="rock-cycle-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rock_cycle_diagram.png?width=960" alt="Rock cycle diagram" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Rock cycle diagram</strong>
+            <em>Another finished three-rock loop from the Wikipedia article.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Rock_cycle_diagram.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="rock-cycle" value="rock-cycle-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rockcyc.jpg?width=960" alt="USGS-style rockcyc" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>USGS-style rockcyc</strong>
+            <em>The long-running USGS-derived classroom graphic.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Rockcyc.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="moon-phases" data-figure="moon-phases" data-course="ged0065" data-file="moon-phases.png">
+      <header>
+        <p class="kicker">ged0065 · moon-phases <span class="picked" data-for="moon-phases"></span></p>
+        <h2>The eight major phases come from where the Moon sits relative to the Sun and Earth.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="moon-phases" value="moon-phases-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moon_phases_en.jpg?width=960" alt="Moon phases (English plate)" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Moon phases (English plate)</strong>
+            <em>Eight phases around Earth with sunlight from one side.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Moon_phases_en.jpg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="moon-phases" value="moon-phases-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Phases_of_the_Moon.png?width=960" alt="Phases of the Moon (photo moons)" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Phases of the Moon (photo moons)</strong>
+            <em>Orbit diagram using real Moon photographs for each phase.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Phases_of_the_Moon.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="moon-phases" value="moon-phases-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lunar-Phase-Diagram.png?width=960" alt="Lunar-phase diagram" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Lunar-phase diagram</strong>
+            <em>Inner orbit + outer “what we see” ring — the NASA-style layout.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Lunar-Phase-Diagram.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="moon-phases" value="moon-phases-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Phases-of-the-moon-diagram.svg?width=960" alt="Phases around Earth" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Phases around Earth</strong>
+            <em>Compact SVG of the eight positions.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Phases-of-the-moon-diagram.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="moon-phases" value="moon-phases-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moon_Phase_Diagram_for_Simple_English_Wikipedia.GIF?width=960" alt="Simple-English phase GIF" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Simple-English phase GIF</strong>
+            <em>Orbit animation that makes the Sun–Earth–Moon geometry move.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Moon_Phase_Diagram_for_Simple_English_Wikipedia.GIF" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+    <section id="cia-triad" data-figure="cia-triad" data-course="cs0081" data-file="cia-triad.png">
+      <header>
+        <p class="kicker">cs0081 · cia-triad <span class="picked" data-for="cia-triad"></span></p>
+        <h2>The CIA triad. Each vertex is a security property; a complete program has to hold all three.</h2>
+      </header>
+      <div class="grid">
+        <label class="card">
+          <input type="checkbox" name="cia-triad" value="cia-triad-1">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Confidentiality_Integrity_Availability_triangle.png?width=960" alt="Wikipedia triangle" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Wikipedia triangle</strong>
+            <em>The article’s own graphic: three vertices, three properties.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:Confidentiality_Integrity_Availability_triangle.png" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="cia-triad" value="cia-triad-2">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/CIAJMK1209-en.svg?width=960" alt="Kennedy 3-D triad" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Kennedy 3-D triad</strong>
+            <em>The classic classroom tetrahedron used in most security notes.</em>
+            <a href="https://commons.wikimedia.org/wiki/File:CIAJMK1209-en.svg" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="cia-triad" value="cia-triad-3">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://raw.githubusercontent.com/bkimminich/it-security-lecture/master/slides/images/01-02-security_goals/CIA-cubed-relation.png" alt="CIA³ relation model" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>CIA³ relation model</strong>
+            <em>How the three properties lean on each other, not just a triangle.</em>
+            <a href="https://github.com/bkimminich/it-security-lecture/blob/master/slides/01-02-security_goals.md" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="cia-triad" value="cia-triad-4">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://raw.githubusercontent.com/bkimminich/it-security-lecture/master/slides/images/01-02-security_goals/CIAJMK1209.png" alt="Kennedy PNG (lecture slide)" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Kennedy PNG (lecture slide)</strong>
+            <em>Same 2009 triad as a raster, larger type.</em>
+            <a href="https://github.com/bkimminich/it-security-lecture/blob/master/slides/01-02-security_goals.md" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+        <label class="card">
+          <input type="checkbox" name="cia-triad" value="cia-triad-5">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span class="frame">
+            <img src="https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=1400&q=80" alt="Padlock on a hasp" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="meta">
+            <strong>Padlock on a hasp</strong>
+            <em>A dusk security still if you want atmosphere instead of a diagram.</em>
+            <a href="https://unsplash.com/photos/silver-padlock-in-close-up-photography-e7284fece509" target="_blank" rel="noreferrer">Source</a>
+          </span>
+        </label>
+      </div>
+    </section>
+  <h2>Selection</h2>
+  <pre id="out">No picks yet.</pre>
+  <script>
+    const FIGURES = [{"id": "photosynthesis", "course": "ged0065", "file": "photosynthesis.png", "caption": "Photosynthesis turns light energy into chemical energy stored in sugar.", "options": [{"id": "photosynthesis-1", "title": "Overall process \u2014 sunflower", "why": "One plant, four arrows: sunlight, CO\u2082, and water in; oxygen and carbohydrate out.", "file": "Photosynthesis_en.svg", "source": "https://commons.wikimedia.org/wiki/File:Photosynthesis_en.svg"}, {"id": "photosynthesis-2", "title": "Classic labeled plant", "why": "The long-running classroom GIF: roots, leaf, sun, and the worded reaction.", "file": "Photosynthesis.gif", "source": "https://commons.wikimedia.org/wiki/File:Photosynthesis.gif"}, {"id": "photosynthesis-3", "title": "Light reaction and Calvin cycle", "why": "Shows where the sugar is actually made \u2014 chloroplast, not just the whole plant.", "file": "Photosynthesis_overview.png", "source": "https://commons.wikimedia.org/wiki/File:Photosynthesis_overview.png"}, {"id": "photosynthesis-4", "title": "Day versus night metabolism", "why": "Editorial split of photosynthesis by day and respiration after dark.", "file": "Plant_metabolism_during_daytime_vs._at_night.png", "source": "https://commons.wikimedia.org/wiki/File:Plant_metabolism_during_daytime_vs._at_night.png"}, {"id": "photosynthesis-5", "title": "Animated chloroplast", "why": "Walks light capture, water-splitting, and glucose in the organelle.", "file": "Photosynthesis_(animated).gif", "source": "https://commons.wikimedia.org/wiki/File:Photosynthesis_(animated).gif"}]}, {"id": "decomposition", "course": "ged0065", "file": "decomposition.png", "caption": "Decomposition closes the nutrient cycle that photosynthesis starts.", "options": [{"id": "decomposition-1", "title": "Nutrient cycle", "why": "The loop the caption names: producers, consumers, decomposers, soil.", "file": "Nutrient_cycle.svg", "source": "https://commons.wikimedia.org/wiki/File:Nutrient_cycle.svg"}, {"id": "decomposition-2", "title": "Compost close-up", "why": "Documentary still of organic matter mid-breakdown.", "file": "Compost.jpg", "source": "https://commons.wikimedia.org/wiki/File:Compost.jpg"}, {"id": "decomposition-3", "title": "Compost heap", "why": "Wide pile of leaves and waste returning to soil.", "file": "Compost_heap.jpg", "source": "https://commons.wikimedia.org/wiki/File:Compost_heap.jpg"}, {"id": "decomposition-4", "title": "Forest leaf litter", "why": "The forest-floor version of the same claim \u2014 fallen leaves becoming soil.", "file": "Leaf_litter.jpg", "source": "https://commons.wikimedia.org/wiki/File:Leaf_litter.jpg"}, {"id": "decomposition-5", "title": "Mycelium", "why": "The decomposer itself: fungal threads that unlock nutrients in dead matter.", "file": "Mycelium.jpg", "source": "https://commons.wikimedia.org/wiki/File:Mycelium.jpg"}]}, {"id": "flower-reproduction", "course": "ged0065", "file": "flower-reproduction.png", "caption": "Sexual reproduction in a flowering plant, from flower parts to seedling.", "options": [{"id": "flower-reproduction-1", "title": "Mature flower cutaway", "why": "Pistil and stamen labeled \u2014 the organs the note names.", "file": "Mature_flower_diagram.svg", "source": "https://commons.wikimedia.org/wiki/File:Mature_flower_diagram.svg"}, {"id": "flower-reproduction-2", "title": "Fertilization cycle", "why": "Anther to ovule to seed: pollination and double fertilization in one plate.", "file": "Plant_Fertilization_Cycle.svg", "source": "https://commons.wikimedia.org/wiki/File:Plant_Fertilization_Cycle.svg"}, {"id": "flower-reproduction-3", "title": "Angiosperm life cycle", "why": "LadyofHats plate from flower through seed and seedling.", "file": "Angiosperm_life_cycle_diagram-en.svg", "source": "https://commons.wikimedia.org/wiki/File:Angiosperm_life_cycle_diagram-en.svg"}, {"id": "flower-reproduction-4", "title": "Disk-floret parts", "why": "A botanical plate of anther, stigma, ovary \u2014 the organs the note names.", "file": "Asteraceae_flower_parts_disk_floret.svg", "source": "https://commons.wikimedia.org/wiki/File:Asteraceae_flower_parts_disk_floret.svg"}, {"id": "flower-reproduction-5", "title": "Passionfruit flower", "why": "A featured photograph where stigma and anthers read without a key.", "file": "Passionfruit_flower07.jpg", "source": "https://commons.wikimedia.org/wiki/File:Passionfruit_flower07.jpg"}]}, {"id": "soil-formation", "course": "ged0065", "file": "soil-formation.png", "caption": "Soil horizons thicken and separate as rock weathers and organic matter accumulates.", "options": [{"id": "soil-formation-1", "title": "Generic soil profile", "why": "A\u2013B\u2013C\u2013R block that matches the note\u2019s horizon language.", "file": "Soil_profile.svg", "source": "https://commons.wikimedia.org/wiki/File:Soil_profile.svg"}, {"id": "soil-formation-2", "title": "Painted O\u2013A\u2013E\u2013B\u2013C\u2013R", "why": "Artist cutaway with every horizon the module later names.", "file": "Soil_Horizons_Diagram.jpg", "source": "https://commons.wikimedia.org/wiki/File:Soil_Horizons_Diagram.jpg"}, {"id": "soil-formation-3", "title": "Photographic soil pit", "why": "A real profile \u2014 weathered rock to organic top \u2014 not a schematic.", "file": "Soil_profile.png", "source": "https://commons.wikimedia.org/wiki/File:Soil_profile.png"}, {"id": "soil-formation-4", "title": "Soil horizons diagram", "why": "Clean vector of the same layered claim.", "file": "Soil_Horizons.svg", "source": "https://commons.wikimedia.org/wiki/File:Soil_Horizons.svg"}, {"id": "soil-formation-5", "title": "Field soil profile", "why": "Documentary pit photograph from the Wikipedia soil-horizon article.", "file": "Soil_profile.jpg", "source": "https://commons.wikimedia.org/wiki/File:Soil_profile.jpg"}]}, {"id": "sediment-transport", "course": "ged0065", "file": "sediment-transport.png", "caption": "The four loads of sediment transport in flowing water.", "options": [{"id": "sediment-transport-1", "title": "Stream load (dissolved, suspended, bed)", "why": "The Wikipedia diagram for exactly this caption \u2014 loads in the water column and on the bed.", "file": "Stream_Load.gif", "source": "https://commons.wikimedia.org/wiki/File:Stream_Load.gif"}, {"id": "sediment-transport-2", "title": "Hjulstr\u00f6m\u2013Sundborg diagram", "why": "When grains erode, travel, or settle \u2014 the physics behind the four loads.", "file": "Hjulstr\u00f6ms_diagram_en.PNG", "source": "https://commons.wikimedia.org/wiki/File:Hjulstr%C3%B6ms_diagram_en.PNG"}, {"id": "sediment-transport-3", "title": "Sediment transport schematic", "why": "Another stream-load plate from the sediment-transport article.", "file": "Sediment1.png", "source": "https://commons.wikimedia.org/wiki/File:Sediment1.png"}, {"id": "sediment-transport-4", "title": "Braided Matanuska River", "why": "A river actually carrying its load \u2014 bars, channels, and brown water.", "file": "Matanuska_River_8727.JPG", "source": "https://commons.wikimedia.org/wiki/File:Matanuska_River_8727.JPG"}, {"id": "sediment-transport-5", "title": "West Africa sediment plume", "why": "NASA still of suspended load leaving a river mouth at continental scale.", "file": "Wafrica_amo_2007209_lrg.jpg", "source": "https://commons.wikimedia.org/wiki/File:Wafrica_amo_2007209_lrg.jpg"}]}, {"id": "pollination", "course": "ged0065", "file": "pollination.png", "caption": "Pollination: pollen moves from anther to stigma, often on an animal.", "options": [{"id": "pollination-1", "title": "Pollination diagram", "why": "Anther to stigma drawn as a transfer, which is the definition.", "file": "Pollination_Diagram.svg", "source": "https://commons.wikimedia.org/wiki/File:Pollination_Diagram.svg"}, {"id": "pollination-2", "title": "Swallowtail on milkweed", "why": "A biotic vector mid-visit \u2014 pollen moving on an animal.", "file": "Biotic_pollination_vector.jpg", "source": "https://commons.wikimedia.org/wiki/File:Biotic_pollination_vector.jpg"}, {"id": "pollination-3", "title": "Bee on a flower", "why": "The note\u2019s example animal, dusted and working the bloom.", "file": "Bee_pollinating_a_flower.jpg", "source": "https://commons.wikimedia.org/wiki/File:Bee_pollinating_a_flower.jpg"}, {"id": "pollination-4", "title": "Honey bee, pollen visible", "why": "Close honey-bee still with pollen on the body.", "file": "Apis_mellifera_-_honey_bee.jpg", "source": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_-_honey_bee.jpg"}, {"id": "pollination-5", "title": "Hummingbird at nectar", "why": "A vertebrate pollinator \u2014 same transfer, different animal.", "file": "Hummingbird_feeding.jpg", "source": "https://commons.wikimedia.org/wiki/File:Hummingbird_feeding.jpg"}]}, {"id": "biodiversity", "course": "ged0065", "file": "biodiversity.png", "caption": "Biodiversity is the variety of genes, species, and ecosystems.", "options": [{"id": "biodiversity-1", "title": "Mixed forest floor", "why": "Many species in one frame \u2014 the everyday meaning of variety.", "file": "Biodiversity.jpg", "source": "https://commons.wikimedia.org/wiki/File:Biodiversity.jpg"}, {"id": "biodiversity-2", "title": "Biodiversity by Dano", "why": "The Wikipedia lead photograph: stacked life in one habitat.", "file": "Biodiversity_by_Dano.jpg", "source": "https://commons.wikimedia.org/wiki/File:Biodiversity_by_Dano.jpg"}, {"id": "biodiversity-3", "title": "Coral reef", "why": "An ecosystem famous for species packing.", "file": "Coral_reef.jpg", "source": "https://commons.wikimedia.org/wiki/File:Coral_reef.jpg"}, {"id": "biodiversity-4", "title": "Barro Colorado forest fruits", "why": "One forest, many fruits \u2014 species variety you can count.", "file": "Forest_fruits_from_Barro_Colorado.png", "source": "https://commons.wikimedia.org/wiki/File:Forest_fruits_from_Barro_Colorado.png"}, {"id": "biodiversity-5", "title": "Latitudinal diversity gradient", "why": "A map of where species richness actually sits on Earth.", "file": "Map_latitudinal_gradient_of_biodiversity_mannion_2014.png", "source": "https://commons.wikimedia.org/wiki/File:Map_latitudinal_gradient_of_biodiversity_mannion_2014.png"}]}, {"id": "sustainability", "course": "ged0065", "file": "sustainability.png", "caption": "Sustainability as the overlap of economy, society, and environment.", "options": [{"id": "sustainability-1", "title": "Three-circle Venn", "why": "The caption, drawn: economy \u2229 society \u2229 environment.", "file": "Sustainability_venn_diagram.svg", "source": "https://commons.wikimedia.org/wiki/File:Sustainability_venn_diagram.svg"}, {"id": "sustainability-2", "title": "Sustainable development Venn", "why": "The older three-pillar overlap used in most textbooks.", "file": "Sustainable_development.svg", "source": "https://commons.wikimedia.org/wiki/File:Sustainable_development.svg"}, {"id": "sustainability-3", "title": "Nested sustainability", "why": "Economy inside society inside environment \u2014 a stricter reading of the same three.", "file": "Nested_sustainability-v2.svg", "source": "https://commons.wikimedia.org/wiki/File:Nested_sustainability-v2.svg"}, {"id": "sustainability-4", "title": "French Venn (d\u00e9veloppement durable)", "why": "Same three circles, different type \u2014 useful if you want a less English-classroom look.", "file": "Diagramme_de_Venn_du_d\u00e9veloppement_durable.svg", "source": "https://commons.wikimedia.org/wiki/File:Diagramme_de_Venn_du_d%C3%A9veloppement_durable.svg"}, {"id": "sustainability-5", "title": "UN Sustainable Development Goals", "why": "The policy poster that sits on top of those three circles.", "file": "Sustainable_Development_Goals.svg", "source": "https://commons.wikimedia.org/wiki/File:Sustainable_Development_Goals.svg"}]}, {"id": "sun-layers", "course": "ged0065", "file": "sun-layers.png", "caption": "Interior layers of the Sun: core, radiative zone, convective zone, and photosphere.", "options": [{"id": "sun-layers-1", "title": "Numbered cutaway", "why": "Core, radiative zone, convective zone, photosphere, plus atmosphere.", "file": "Sun_diagram.svg", "source": "https://commons.wikimedia.org/wiki/File:Sun_diagram.svg"}, {"id": "sun-layers-2", "title": "Layers with temperatures", "why": "NASA disk plus labeled zones and temperature ranges.", "file": "Layers_of_the_Sun.png", "source": "https://commons.wikimedia.org/wiki/File:Layers_of_the_Sun.png"}, {"id": "sun-layers-3", "title": "Interior structure", "why": "Clean hemisphere: core / radiative / convective only.", "file": "Solar_internal_structure.svg", "source": "https://commons.wikimedia.org/wiki/File:Solar_internal_structure.svg"}, {"id": "sun-layers-4", "title": "SOHO EIT cutaway", "why": "Finished SOHO still: fusion core, radiative walk, convection cells.", "image": "https://soho.nascom.nasa.gov/gallery/images/large/cutaway00.jpg", "source": "https://soho.nascom.nasa.gov/gallery/images/cutaway00.html"}, {"id": "sun-layers-5", "title": "SOHO composite sun structure", "why": "A finished cutaway of core, radiative zone, convective zone, and photosphere.", "file": "02_Sun_Structure_(2819311727).jpg", "source": "https://commons.wikimedia.org/wiki/File:02_Sun_Structure_(2819311727).jpg"}]}, {"id": "water-cycle", "course": "ged0065", "file": "water-cycle.png", "caption": "Water moves among ocean, air, land, and living things.", "options": [{"id": "water-cycle-1", "title": "USGS 2022 water cycle", "why": "The current federal poster: ocean, air, land, life, and human use.", "file": "USGS_WaterCycle_English_ONLINE_20221013.png", "source": "https://commons.wikimedia.org/wiki/File:USGS_WaterCycle_English_ONLINE_20221013.png"}, {"id": "water-cycle-2", "title": "Vector water cycle", "why": "A simpler evaporation\u2013condensation\u2013precipitation loop.", "file": "Water_cycle.svg", "source": "https://commons.wikimedia.org/wiki/File:Water_cycle.svg"}, {"id": "water-cycle-3", "title": "Classic water-cycle plate", "why": "Older classroom landscape with labeled fluxes.", "file": "Water_cycle.png", "source": "https://commons.wikimedia.org/wiki/File:Water_cycle.png"}, {"id": "water-cycle-4", "title": "Human-integrated water cycle", "why": "Same reservoirs, with people drawn into the fluxes.", "file": "HumanIntegratedWaterCycle_(2).jpg", "source": "https://commons.wikimedia.org/wiki/File:HumanIntegratedWaterCycle_(2).jpg"}, {"id": "water-cycle-5", "title": "Hydrological cycle", "why": "Another finished landscape cycle from the Wikipedia article.", "file": "HydrologicalCycle1.png", "source": "https://commons.wikimedia.org/wiki/File:HydrologicalCycle1.png"}]}, {"id": "carbon-cycle", "course": "ged0065", "file": "carbon-cycle.png", "caption": "Carbon moves among air, water, rock, soil, and living things.", "options": [{"id": "carbon-cycle-1", "title": "NASA / DOE carbon cycle", "why": "The Earth Observatory plate: plants, ocean, fossil fuels, fluxes in GtC.", "file": "Carbon_cycle.jpg", "source": "https://commons.wikimedia.org/wiki/File:Carbon_cycle.jpg"}, {"id": "carbon-cycle-2", "title": "NASA \u201ccute\u201d carbon cycle", "why": "The older Earth Observatory still with factories, forest, and ocean.", "file": "Carbon_cycle-cute_diagram.jpeg", "source": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram.jpeg"}, {"id": "carbon-cycle-3", "title": "Vector of the NASA plate", "why": "Same picture, cleaner type.", "file": "Carbon_cycle-cute_diagram.svg", "source": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram.svg"}, {"id": "carbon-cycle-4", "title": "Simplified global cycle", "why": "Atmosphere, land, ocean, and the human arrow in one landscape.", "file": "Simplified_diagram_of_the_global_carbon_cycle.jpg", "source": "https://commons.wikimedia.org/wiki/File:Simplified_diagram_of_the_global_carbon_cycle.jpg"}, {"id": "carbon-cycle-5", "title": "Simple carbon cycle", "why": "Bare reservoirs and arrows \u2014 photosynthesis, respiration, combustion.", "file": "Carbon_cycle-simple_diagram.svg", "source": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-simple_diagram.svg"}]}, {"id": "rock-cycle", "course": "ged0065", "file": "rock-cycle.png", "caption": "Rock changes form through weathering, burial, melting, and uplift.", "options": [{"id": "rock-cycle-1", "title": "NPS rock cycle", "why": "The National Park Service classroom loop: igneous, sedimentary, metamorphic.", "file": "Rock_cycle_nps.PNG", "source": "https://commons.wikimedia.org/wiki/File:Rock_cycle_nps.PNG"}, {"id": "rock-cycle-2", "title": "NPS rock cycle (alt)", "why": "Second NPS plate with the same three rocks and the connecting processes.", "file": "Rock_cycle_nps_2.png", "source": "https://commons.wikimedia.org/wiki/File:Rock_cycle_nps_2.png"}, {"id": "rock-cycle-3", "title": "Rock cycle stages", "why": "Weathering, burial, melting, and uplift named on the arrows.", "file": "Rock_Cycle_Stages.png", "source": "https://commons.wikimedia.org/wiki/File:Rock_Cycle_Stages.png"}, {"id": "rock-cycle-4", "title": "Rock cycle diagram", "why": "Another finished three-rock loop from the Wikipedia article.", "file": "Rock_cycle_diagram.png", "source": "https://commons.wikimedia.org/wiki/File:Rock_cycle_diagram.png"}, {"id": "rock-cycle-5", "title": "USGS-style rockcyc", "why": "The long-running USGS-derived classroom graphic.", "file": "Rockcyc.jpg", "source": "https://commons.wikimedia.org/wiki/File:Rockcyc.jpg"}]}, {"id": "moon-phases", "course": "ged0065", "file": "moon-phases.png", "caption": "The eight major phases come from where the Moon sits relative to the Sun and Earth.", "options": [{"id": "moon-phases-1", "title": "Moon phases (English plate)", "why": "Eight phases around Earth with sunlight from one side.", "file": "Moon_phases_en.jpg", "source": "https://commons.wikimedia.org/wiki/File:Moon_phases_en.jpg"}, {"id": "moon-phases-2", "title": "Phases of the Moon (photo moons)", "why": "Orbit diagram using real Moon photographs for each phase.", "file": "Phases_of_the_Moon.png", "source": "https://commons.wikimedia.org/wiki/File:Phases_of_the_Moon.png"}, {"id": "moon-phases-3", "title": "Lunar-phase diagram", "why": "Inner orbit + outer \u201cwhat we see\u201d ring \u2014 the NASA-style layout.", "file": "Lunar-Phase-Diagram.png", "source": "https://commons.wikimedia.org/wiki/File:Lunar-Phase-Diagram.png"}, {"id": "moon-phases-4", "title": "Phases around Earth", "why": "Compact SVG of the eight positions.", "file": "Phases-of-the-moon-diagram.svg", "source": "https://commons.wikimedia.org/wiki/File:Phases-of-the-moon-diagram.svg"}, {"id": "moon-phases-5", "title": "Simple-English phase GIF", "why": "Orbit animation that makes the Sun\u2013Earth\u2013Moon geometry move.", "file": "Moon_Phase_Diagram_for_Simple_English_Wikipedia.GIF", "source": "https://commons.wikimedia.org/wiki/File:Moon_Phase_Diagram_for_Simple_English_Wikipedia.GIF"}]}, {"id": "cia-triad", "course": "cs0081", "file": "cia-triad.png", "caption": "The CIA triad. Each vertex is a security property; a complete program has to hold all three.", "options": [{"id": "cia-triad-1", "title": "Wikipedia triangle", "why": "The article\u2019s own graphic: three vertices, three properties.", "file": "Confidentiality_Integrity_Availability_triangle.png", "source": "https://commons.wikimedia.org/wiki/File:Confidentiality_Integrity_Availability_triangle.png"}, {"id": "cia-triad-2", "title": "Kennedy 3-D triad", "why": "The classic classroom tetrahedron used in most security notes.", "file": "CIAJMK1209-en.svg", "source": "https://commons.wikimedia.org/wiki/File:CIAJMK1209-en.svg"}, {"id": "cia-triad-3", "title": "CIA\u00b3 relation model", "why": "How the three properties lean on each other, not just a triangle.", "image": "https://raw.githubusercontent.com/bkimminich/it-security-lecture/master/slides/images/01-02-security_goals/CIA-cubed-relation.png", "source": "https://github.com/bkimminich/it-security-lecture/blob/master/slides/01-02-security_goals.md"}, {"id": "cia-triad-4", "title": "Kennedy PNG (lecture slide)", "why": "Same 2009 triad as a raster, larger type.", "image": "https://raw.githubusercontent.com/bkimminich/it-security-lecture/master/slides/images/01-02-security_goals/CIAJMK1209.png", "source": "https://github.com/bkimminich/it-security-lecture/blob/master/slides/01-02-security_goals.md"}, {"id": "cia-triad-5", "title": "Padlock on a hasp", "why": "A dusk security still if you want atmosphere instead of a diagram.", "image": "https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=1400&q=80", "source": "https://unsplash.com/photos/silver-padlock-in-close-up-photography-e7284fece509"}]}];
+    const STORAGE = "figure-picks-v2";
+
+    function commonsThumb(file) {
+      return "https://commons.wikimedia.org/wiki/Special:FilePath/" +
+        encodeURIComponent(file.replace(/ /g, "_")) + "?width=1600";
+    }
+
+    function optionRecord(fig, option) {
+      return {
+        optionId: option.id,
+        title: option.title,
+        why: option.why,
+        source: option.source,
+        image: option.image || commonsThumb(option.file),
+        file: option.file || null,
+      };
+    }
+
+    function currentPicks() {
+      const picks = {};
+      for (const fig of FIGURES) {
+        const selected = [...document.querySelectorAll(`input[name="${fig.id}"]:checked`)]
+          .map((input) => fig.options.find((o) => o.id === input.value))
+          .filter(Boolean)
+          .map((option) => optionRecord(fig, option));
+        if (!selected.length) continue;
+        picks[fig.id] = {
+          course: fig.course,
+          destFile: fig.file,
+          dest: `/figures/${fig.course}/${fig.file}`,
+          picks: selected,
+        };
+      }
+      return picks;
+    }
+
+    function render() {
+      const picks = currentPicks();
+      const figures = Object.keys(picks).length;
+      const images = Object.values(picks).reduce((n, fig) => n + fig.picks.length, 0);
+      document.getElementById("done").textContent = String(figures);
+      document.getElementById("images").textContent = String(images);
+      document.getElementById("out").textContent = figures
+        ? JSON.stringify(picks, null, 2)
+        : "No picks yet.";
+      for (const fig of FIGURES) {
+        const el = document.querySelector(`.picked[data-for="${fig.id}"]`);
+        if (!el) continue;
+        const n = picks[fig.id]?.picks.length || 0;
+        el.textContent = n ? `· ${n} selected` : "";
+      }
+      localStorage.setItem(STORAGE, JSON.stringify(picks));
+    }
+
+    function selectedIds(entry) {
+      if (!entry) return [];
+      if (Array.isArray(entry.picks)) return entry.picks.map((p) => p.optionId);
+      if (entry.optionId) return [entry.optionId];
+      return [];
+    }
+
+    function restore() {
+      try {
+        const raw = localStorage.getItem(STORAGE) || localStorage.getItem("figure-picks-v1") || "{}";
+        const saved = JSON.parse(raw);
+        for (const [figureId, entry] of Object.entries(saved)) {
+          for (const optionId of selectedIds(entry)) {
+            const input = document.querySelector(`input[name="${figureId}"][value="${optionId}"]`);
+            if (input) input.checked = true;
+          }
+        }
+      } catch (err) {}
+      render();
+    }
+
+    document.addEventListener("change", render);
+    document.getElementById("copy").addEventListener("click", async () => {
+      const text = JSON.stringify(currentPicks(), null, 2);
+      await navigator.clipboard.writeText(text);
+      document.getElementById("copy").textContent = "Copied";
+      setTimeout(() => { document.getElementById("copy").textContent = "Copy JSON"; }, 1200);
+    });
+    document.getElementById("download").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(currentPicks(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "figure-picks.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    restore();
+  </script>
+</body>
+</html>

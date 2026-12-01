@@ -1,0 +1,135 @@
+IT0201 • Module 4
+
+## ⚠️ Cybersecurity Threats, Vulnerabilities, and Attacks
+
+ Understanding how cyber threats emerge, how vulnerabilities are exploited, and how attacks can impact people, systems, and organizations.
+
+### 👋 Welcome to Module 4!
+
+ By now, you already know why cybersecurity matters, who the major players are, and how frameworks such as the Cybersecurity Cube help organize protection strategies.
+
+ Now we move into one of the most important parts of cybersecurity: understanding what can go wrong .
+
+ In this module, you will examine the relationship between threats, vulnerabilities, and attacks , and learn how attackers take advantage of weaknesses in systems, applications, networks, and even people.
+
+### 🧠 Threat, Vulnerability, or Attack?
+
+ These three terms are closely related, but they are not the same.
+
+ ⚠️ Threat
+Anything that has the potential to cause harm to a system, network, organization, user, or information asset.
+
+ 🔓 Vulnerability
+A weakness or flaw that could be exploited by a threat.
+
+ 💥 Attack
+An intentional action that attempts to exploit a vulnerability and compromise a system, service, user, or organization.
+
+### 🎯 What Will You Explore?
+
+ This module introduces the common threats and attacks that cybersecurity professionals need to recognize, analyze, and respond to.
+
+ 🦠 Malware
+Learn about malicious software such as viruses, worms, Trojans, ransomware, spyware, and other forms of malware.
+
+ 🎭 Social Engineering
+Explore how attackers manipulate people through deception, impersonation, phishing, pretexting, and other techniques.
+
+ 🌐 Network-Based Attacks
+Examine attacks that target communication channels, devices, services, and network infrastructure.
+
+ 🔑 Credential and Password Attacks
+Understand how attackers may attempt to steal, guess, reuse, or exploit account credentials.
+
+ 🧩 Vulnerabilities and Exploitation
+Learn how weaknesses in software, configurations, systems, processes, and human behavior can create security risks.
+
+### 🔗 How an Attack Can Develop
+
+ A cyberattack often develops through a sequence of events rather than a single action.
+
+ Threat   ➜   Vulnerability   ➜   Exploitation   ➜   Attack   ➜   Impact
+
+ Understanding this relationship helps cybersecurity professionals identify where defenses can be placed to reduce risk.
+
+### 🧠 Real-World Example
+
+ Imagine an employee receives an email that appears to come from the company's IT department. The message claims that the employee's account will be disabled unless they log in immediately.
+
+ The employee clicks the link and enters their username and password into a fake website.
+
+- Threat: A malicious attacker attempting to steal credentials.
+
+- Vulnerability: The user's trust and lack of awareness.
+
+- Attack: Phishing and credential theft.
+
+- Possible Impact: Unauthorized access, data theft, malware installation, or further compromise.
+
+### 🦠 Malware: More Than Just a Virus
+
+ Malware is a general term for software intentionally designed to damage, disrupt, spy on, or gain unauthorized access to systems.
+
+- Virus – Attaches itself to files or programs and spreads when executed.
+
+- Worm – Can spread automatically across networks.
+
+- Trojan – Appears legitimate but contains malicious functionality.
+
+- Ransomware – Restricts access to data or systems and demands payment.
+
+- Spyware – Secretly monitors users or collects information.
+
+### 🎭 The Human Side of Cybersecurity
+
+ Attackers do not always need to break through complicated technical defenses. Sometimes it is easier to convince a person to provide access voluntarily.
+
+ Social engineering attacks often take advantage of:
+
+- Trust
+
+- Fear
+
+- Urgency
+
+- Curiosity
+
+- Authority
+
+- Helpful behavior
+
+### 💭 Think About This
+
+ Imagine an organization has excellent firewalls, updated antivirus software, and strong encryption.
+
+ Could an attacker still succeed by convincing an employee to reveal their password?
+
+ This is why cybersecurity must protect both technology and people .
+
+### 🚀 Your Goal for This Module
+
+ By the end of this module, you should be able to:
+
+- Differentiate between cybersecurity threats, vulnerabilities, and attacks.
+
+- Identify common types of malware and explain how they can affect systems.
+
+- Describe common social engineering techniques.
+
+- Recognize common network, credential, and system-based attacks.
+
+- Explain how vulnerabilities can be exploited by attackers.
+
+- Analyze simple cybersecurity scenarios and identify the threat, vulnerability, attack method, and possible impact.
+
+ ⚠️
+
+### Remember
+
+ A threat becomes more dangerous when it finds a vulnerability to exploit. Recognizing weaknesses early gives defenders a chance to reduce risk before an attack succeeds.
+
+### Ready to Think Like a Defender? 🛡️
+
+ As you continue through the module, pay attention to how attacks begin, which weaknesses make them possible, and what could have been done to prevent or reduce their impact.
+
+ Identify the threat. Find the weakness. Understand the attack. Reduce the risk. ⚠️🛡️

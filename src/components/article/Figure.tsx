@@ -9,7 +9,7 @@ type FigureProps = {
 export function Figure({ children, caption, wide }: FigureProps) {
   return (
     <figure className={wide ? "wide" : undefined}>
-      <div className="overflow-hidden bg-paper-deep">{children}</div>
+      <div className="figure-media">{children}</div>
       {caption ? <figcaption className="figure-caption">{caption}</figcaption> : null}
     </figure>
   );

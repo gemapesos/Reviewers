@@ -1,0 +1,368 @@
+IT0201 • Module 6
+
+ ✅ The Art of Ensuring Integrity
+
+ Hashing, Digital Signatures, Certificates, and Database Integrity
+
+## 👋 Hey! Welcome to Module 6!
+
+ Welcome to Module 6: The Art of Ensuring Integrity! 🎉 In cybersecurity, protecting information does not stop with keeping it secret. We also need to make sure that data remains accurate, consistent, reliable, and unchanged unless an authorized modification is made.
+
+ In this module, you will explore how cybersecurity professionals verify whether data has been altered, how digital signatures prove authenticity, how digital certificates support trusted communication, and how databases enforce rules that help maintain accurate and reliable information.
+
+ Think of integrity as asking one very important question: “Can we trust that this information is still exactly what it is supposed to be?”
+
+## 🔍 Key Concepts You’ll Explore
+
+- Data Integrity – ensuring that information remains accurate, consistent, trustworthy, and unchanged throughout its life cycle.
+
+- Hashing – transforming data into a fixed-length representation called a hash value or message digest.
+
+- One-Way Hash Functions – understanding why hashing is easy to perform but difficult to reverse.
+
+- MD5 and SHA – examining common hashing algorithms and different SHA strengths.
+
+- Salting – adding random information before hashing to make password hashes more secure.
+
+- HMAC – combining a cryptographic hash function with a secret key to provide integrity and authentication.
+
+- Digital Signatures – verifying the authenticity and integrity of electronic documents, messages, and software.
+
+- Asymmetric Cryptography – using public and private keys as the foundation of digital signatures.
+
+- Digital Certificates – electronic credentials used to verify identity and support trusted communication.
+
+- X.509 and PKI – standards and infrastructure used to create, manage, distribute, store, and revoke digital certificates.
+
+- Database Integrity – maintaining the accuracy, consistency, and reliability of information stored in databases.
+
+- Entity Integrity – ensuring each row has a unique primary key.
+
+- Domain Integrity – ensuring data values follow the required format and definition.
+
+- Referential Integrity – maintaining consistent relationships between related database tables.
+
+- User-Defined Integrity – applying business-specific rules that do not belong to the other integrity categories.
+
+- Database Validation – checking size, format, consistency, range, and check digits to improve data quality.
+
+## 🎯 Module Objectives
+
+ By the end of this module, you should be able to:
+
+- Explain the processes used to ensure data integrity.
+
+- Explain the purpose of digital signatures.
+
+- Explain the purpose of digital certificates.
+
+- Explain the need for database integrity enforcement.
+
+- Differentiate common hashing and integrity-control techniques.
+
+- Explain the role of PKI and X.509 certificates.
+
+- Apply database integrity rules and validation concepts.
+
+ These objectives directly follow the module’s four major sections: Types of Data Integrity Controls, Digital Signatures, Certificates, and Database Integrity Enforcement . :contentReference[oaicite:1]{index=1}
+
+## ✅ What Is Data Integrity?
+
+ Data integrity is about keeping information accurate and trustworthy. If a file, message, database record, or software package changes unexpectedly, cybersecurity professionals need a way to detect that change.
+
+ Integrity answers questions such as:
+
+- Has this file been modified?
+
+- Is this message still authentic?
+
+- Can we verify who created or signed this document?
+
+- Are the records in this database still accurate and consistent?
+
+## #️⃣ Hashing: Creating a Digital Fingerprint
+
+ Hashing takes input data and produces a fixed-length result known as a hash value or message digest .
+
+ A cryptographic hash function has several important properties:
+
+- The input may be any length.
+
+- The output has a fixed length.
+
+- The function is one-way and not intended to be reversed.
+
+- Different inputs should produce different hash values.
+
+ The module uses the analogy of grinding coffee beans to illustrate a one-way function: grinding is easy, but reconstructing the original beans from the ground pieces is extremely difficult. :contentReference[oaicite:2]{index=2}
+
+## 🔢 Common Hashing Algorithms
+
+ MD5 – Message Digest 5
+Produces a 128-bit hash value.
+
+ SHA – Secure Hash Algorithm
+Available in several strengths:
+
+- SHA-224
+
+- SHA-256
+
+- SHA-384
+
+- SHA-512
+
+ The module identifies MD5 and SHA as widely used hashing approaches and distinguishes SHA variants by output length. :contentReference[oaicite:3]{index=3}
+
+## 🧂 Salting: Making Password Hashes Stronger
+
+ If two users have the same password, hashing that password directly could produce the same hash. Salting helps solve this problem.
+
+ A salt is a random string added to the password before hashing.
+
+Even when two people use the same password, different salts can produce different hash values.
+
+ The module explains that databases store both the salt and resulting hash so identical passwords can still produce different stored hash values. :contentReference[oaicite:4]{index=4}
+
+## 🔐 HMAC: Integrity Plus Authentication
+
+ HMAC strengthens hashing by adding a secret key as an additional input to the hash function.
+
+ HMAC provides:
+
+- Integrity assurance
+
+- Authentication
+
+- A cryptographic hash combined with a secret key
+
+ The module specifically notes that HMAC goes beyond simple integrity checking by also adding authentication. :contentReference[oaicite:5]{index=5}
+
+## ✍️ Digital Signatures
+
+ A digital signature provides functionality similar to a handwritten signature, but for electronic documents and digital communications.
+
+ A digital signature can help verify:
+
+- The authenticity of a message or document
+
+- The integrity of the information
+
+- Whether a document was modified after signing
+
+- The identity associated with the signature
+
+ The uploaded module describes digital signatures as a mathematical method for checking authenticity and integrity and notes that they may carry legal significance similar to handwritten signatures in many countries. :contentReference[oaicite:6]{index=6}
+
+## 🔑 How Digital Signatures Work
+
+ Digital signatures are based on asymmetric cryptography .
+
+ A public-key algorithm such as RSA creates two mathematically related keys:
+
+- A private key
+
+- A public key
+
+ A message digest is created from the original document. The signer then uses the private key as part of the digital-signature process, while the corresponding public key can be used during verification.
+
+ The module explicitly identifies asymmetric cryptography as the basis of digital-signature technology. :contentReference[oaicite:7]{index=7}
+
+## 📜 Digital Certificates
+
+ A digital certificate can be thought of as an electronic passport .
+
+ Digital certificates help:
+
+- Authenticate users, hosts, and organizations
+
+- Verify that senders are who they claim to be
+
+- Support secure information exchange over the Internet
+
+- Support confidentiality through encryption
+
+ The module directly compares a digital certificate to an electronic passport and explains its role in secure communication and identity verification. :contentReference[oaicite:8]{index=8}
+
+## 🌐 X.509 and Public Key Infrastructure
+
+ Digital certificates must use standardized structures so that different systems can understand and trust them.
+
+ X.509
+A standard used for the construction of digital certificates.
+
+ PKI – Public Key Infrastructure
+Policies, roles, and procedures used to create, manage, distribute, use, store, and revoke digital certificates.
+
+ The module identifies X.509 as the certificate standard and PKI as the framework used to manage digital certificates throughout their life cycle. :contentReference[oaicite:9]{index=9}
+
+## 🗄️ Database Integrity
+
+ Databases store, retrieve, and analyze large amounts of information. As organizations collect more data, maintaining the accuracy and reliability of that information becomes increasingly important.
+
+ Database integrity means maintaining the:
+
+- Accuracy of data
+
+- Consistency of data
+
+- Reliability of data
+
+ The module defines database integrity in terms of the accuracy, consistency, and reliability of stored information. :contentReference[oaicite:10]{index=10}
+
+## 🧩 Four Database Integrity Rules
+
+ 1. Entity Integrity
+Every row must have a unique identifier called a primary key.
+
+ 2. Domain Integrity
+Data stored in a column must follow the correct format and definition.
+
+ 3. Referential Integrity
+Relationships between tables must remain consistent.
+
+ 4. User-Defined Integrity
+Additional rules created to meet specific organizational or business needs.
+
+ These four integrity constraints are explicitly identified in the module as essential database-integrity rules. :contentReference[oaicite:11]{index=11}
+
+## 🧪 Database Validation
+
+ Validation rules help ensure that information entered into a database falls within parameters established by the database designer.
+
+ Common validation criteria include:
+
+- Size – checks the number of characters.
+
+- Format – checks whether data follows a required structure.
+
+- Consistency – checks related data for consistency.
+
+- Range – checks minimum and maximum values.
+
+- Check Digit – uses an additional calculation for error detection.
+
+ According to the module, database validation helps maintain completeness, accuracy, and consistency. :contentReference[oaicite:12]{index=12}
+
+## 🔑 Entity Integrity and Primary Keys
+
+ Entity integrity requires every database table to have a primary key. The primary-key value must uniquely identify each record.
+
+ A primary key should be:
+
+- Unique
+
+- Not NULL
+
+- Capable of identifying one specific row
+
+ The module explains that entity integrity helps properly organize records and prevents missing or duplicate identifiers. :contentReference[oaicite:13]{index=13}
+
+## 🔗 Referential Integrity and Foreign Keys
+
+ Referential integrity protects relationships between tables.
+
+ A foreign key in one table references a primary key in another table.
+
+ Referential integrity helps prevent relationships from becoming invalid when records are updated or deleted.
+
+ The module specifically explains that referential integrity maintains the validity of foreign-key relationships. :contentReference[oaicite:14]{index=14}
+
+## 📏 Domain Integrity
+
+ Domain integrity ensures that values stored in a column belong to a valid set of allowed values.
+
+ It may be enforced using:
+
+- Correct data types
+
+- Required length
+
+- Required format
+
+- Defined valid values
+
+ The module illustrates this with fields such as social-security numbers, credit-card numbers, and email addresses, where format and length must follow defined rules. :contentReference[oaicite:15]{index=15}
+
+## 💭 Before We Continue: Reflection Question
+
+ Imagine that a student submits a digital research paper through an online system. Several days later, the student claims that the submitted file was changed after submission.
+
+ What integrity mechanisms could the system use to verify whether the original file had actually been modified?
+
+## ✅ What You’ll Do in This Module
+
+- Watch and review the asynchronous lecture for Module 6.
+
+- Explain how cryptographic hashing supports data integrity.
+
+- Compare MD5 and SHA hashing approaches introduced in the module.
+
+- Explain how salting strengthens password hashing.
+
+- Describe how HMAC combines integrity and authentication.
+
+- Explain the purpose and operation of digital signatures.
+
+- Explore digital certificates, X.509, and PKI.
+
+- Identify the four major database-integrity rules.
+
+- Apply database-validation concepts to sample data.
+
+- Differentiate primary keys and foreign keys.
+
+- Explain entity, referential, domain, and user-defined integrity.
+
+- Complete the formative assessment to check your understanding.
+
+## 🎯 By the End of This Module
+
+ By the end of this module, you should be able to:
+
+- Explain how hashing helps verify data integrity.
+
+- Recognize common hashing algorithms.
+
+- Explain salting and HMAC.
+
+- Describe the purpose of digital signatures.
+
+- Explain how asymmetric cryptography supports digital signatures.
+
+- Describe the purpose of digital certificates.
+
+- Explain X.509 and PKI.
+
+- Define database integrity.
+
+- Differentiate entity, domain, referential, and user-defined integrity.
+
+- Apply common database-validation criteria.
+
+- Explain how primary and foreign keys help preserve database relationships.
+
+## 🛡️ Quick Cybersecurity Reminder
+
+ Information is only useful when you can trust it.
+
+Integrity controls help cybersecurity professionals determine whether information has changed, verify authenticity, protect database relationships, and maintain reliable data throughout its life cycle.
+
+## ⏱️ Estimated Time to Complete
+
+ Approximately 2–3 hours , depending on the assigned lecture review, discussions, guided activities, and formative assessment.
+
+## 📚 Main Learning Material
+
+ Module 6: The Art of Ensuring Integrity
+Use the PDF learning material provided in this Canvas module as your primary reference while reviewing hashing, salting, HMAC, digital signatures, certificates, PKI, and database integrity.
+
+ ✅ Trust, But Verify
+
+ In cybersecurity, information should not simply look correct. We need mechanisms that allow us to verify its integrity, authenticity, and reliability.
+
+ 📄 Module 6 PDF Learning Material
+
+ Ready to explore data integrity in greater detail? Open the complete Module 6 PDF below and use it as your primary reference while reviewing hashing, digital signatures, certificates, database-integrity rules, and validation techniques.
+
+ IT201 Module 6 - The Art of Ensuring Integrity.pdf

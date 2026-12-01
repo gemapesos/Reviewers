@@ -64,3 +64,114 @@ Originals stored here. Captions on the note also name the author and license.
 - Author: NASA / ISS Expedition 51 (ISS051-E-039977)
 - License: Public domain (NASA)
 - 4,928 × 3,280 — 8 May 2017
+
+## photosynthesis.png
+
+- File: [Photosynthesis en.svg](https://commons.wikimedia.org/wiki/File:Photosynthesis_en.svg)
+- Author: At09kg, Wattcle, Nefronus
+- License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- 1,920 × 1,921
+
+## decomposition.jpg
+
+- File: [Compost heap.jpg](https://commons.wikimedia.org/wiki/File:Compost_heap.jpg)
+- Author: Gossipguy
+- License: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- 2,560 × 948
+
+## decomposition-litter.jpg
+
+- File: [Leaf litter.jpg](https://commons.wikimedia.org/wiki/File:Leaf_litter.jpg)
+- Author: Mokkie
+- License: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- 3,269 × 2,204
+
+## decomposition-mycelium.jpg
+
+- File: [Mycelium.jpg](https://commons.wikimedia.org/wiki/File:Mycelium.jpg)
+- Author: Sneha Jayaraman
+- License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- 1,080 × 1,080
+
+## flower-reproduction.png
+
+- File: [Mature flower diagram.svg](https://commons.wikimedia.org/wiki/File:Mature_flower_diagram.svg)
+- Author: Mariana Ruiz (LadyofHats)
+- License: Public domain
+- 1,920 × 1,109
+
+## soil-formation.png
+
+- File: [Soil profile.svg](https://commons.wikimedia.org/wiki/File:Soil_profile.svg)
+- Author: Tomáš Kebert and umimeto.org
+- License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- 1,280 × 1,852
+
+## pollination.jpg
+
+- File: [Bee pollinating a flower.jpg](https://commons.wikimedia.org/wiki/File:Bee_pollinating_a_flower.jpg)
+- Author: Y6y6y6 (original uploader)
+- License: Public domain
+- 1,024 × 767
+
+## pollination-honeybee.jpg
+
+- File: [Apis mellifera - honey bee.jpg](https://commons.wikimedia.org/wiki/File:Apis_mellifera_-_honey_bee.jpg)
+- Author: Sam Fraser-Smith
+- License: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- 3,872 × 2,592
+
+## biodiversity.jpg
+
+- File: [Biodiversity by Dano.jpg](https://commons.wikimedia.org/wiki/File:Biodiversity_by_Dano.jpg)
+- Author: Dano
+- License: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- 1,600 × 1,064
+
+## sun-layers.png
+
+- File: [Layers of the Sun.png](https://commons.wikimedia.org/wiki/File:Layers_of_the_Sun.png)
+- Author: NASA
+- License: Public domain (NASA)
+- 3,840 × 1,932
+
+## water-cycle.png
+
+- File: [Water cycle.svg](https://commons.wikimedia.org/wiki/File:Water_cycle.svg)
+- Author: j4p4n (NASA Precipitation Measurement Missions)
+- License: Public domain
+- 1,920 × 982
+
+## carbon-cycle.jpg
+
+- File: [Carbon cycle.jpg](https://commons.wikimedia.org/wiki/File:Carbon_cycle.jpg)
+- Author: Diagram adapted from U.S. DOE, Biological and Environmental Research Information System
+- License: Public domain
+- 2,600 × 2,192
+
+## rock-cycle.png
+
+- File: [Rock cycle nps.PNG](https://commons.wikimedia.org/wiki/File:Rock_cycle_nps.PNG)
+- Author: National Park Service
+- License: Public domain
+- 798 × 622
+
+## moon-phases.png
+
+- File: [Phases of the Moon.png](https://commons.wikimedia.org/wiki/File:Phases_of_the_Moon.png)
+- Author: Fresheneesz
+- License: [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)
+- 1,350 × 408
+
+## moon-phases-orbit.png
+
+- File: [Phases-of-the-moon-diagram.svg](https://commons.wikimedia.org/wiki/File:Phases-of-the-moon-diagram.svg)
+- License: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- 1,920 × 1,761
+
+## sdg-poster.jpg
+
+- File: `E_SDG_poster_PRINT.jpg` from [United Nations communications materials](https://www.un.org/sustainabledevelopment/news/communications-material/) (“SDG Poster without UN emblem”)
+- Author: United Nations
+- License: Public information material. See the [SDG logo guidelines](https://www.un.org/sustainabledevelopment/wp-content/uploads/2019/01/SDG_Guidelines_AUG_2019_Final.pdf). Link: [https://www.un.org/sustainabledevelopment](https://www.un.org/sustainabledevelopment). The content of this publication has not been approved by the United Nations and does not reflect the views of the United Nations or its officials or Member States.
+- 4,962 × 3,508

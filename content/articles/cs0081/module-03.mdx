@@ -1,0 +1,131 @@
+---
+title: Module 3
+dek: "The McCumber Cube’s three dimensions — security principles, data states, and safeguards — paired with the ISO/IEC 27000 management framework."
+subject: CS0081
+status: notes
+type: article
+updated: "2026-11-29"
+order: 3
+sources:
+  - file: sources/cs0081/module-03/IT201 Module 3 - The Cybersecurity Cube.pdf
+    pages: "pp. 1–30"
+---
+
+This module introduces the **Cybersecurity Cube** (also known as the **McCumber Cube**), organizing every defense decision along three orthogonal dimensions: the security principle to uphold, the current state of the data, and the safeguard applied. It then examines the CIA triad and AAA access services, storage and transmission states, technical and administrative countermeasures, and the **ISO/IEC 27000** security management framework.
+
+## The three dimensions of the Cybersecurity Cube
+
+The McCumber Cube acts as a three-dimensional model for protecting the cyber world. Rather than asking only whether data is protected, a specialist asks what principle is at stake, what state the data occupies, and which safeguard enforces protection.
+
+<FigurePlaceholder
+  kind="diagram"
+  title="The McCumber Cybersecurity Cube"
+  shows="Three orthogonal axes: security principles (confidentiality, integrity, availability), states of data (data at rest/storage, data in transit/transmission, data in process), and cybersecurity safeguards (technologies, policies and practices, people)."
+  caption="The three dimensions of the Cybersecurity Cube. Each cell pairs one security principle, one state of data, and one safeguard."
+  wide
+/>
+
+<DataTable caption="The three dimensions of the McCumber Cybersecurity Cube.">
+
+| Dimension | Elements | Question answered |
+| --- | --- | --- |
+| 1. Security principles | Confidentiality, integrity, availability | What foundational goal are we protecting? |
+| 2. States of data | Data at rest (storage), data in transit (transmission), data in process | Where and in what form does the data currently exist? |
+| 3. Cybersecurity safeguards | Technologies, policies and practices, people | What tools, rules, or human awareness protect it? |
+
+</DataTable>
+
+## The CIA triad
+
+### Confidentiality
+
+The security principle that prevents disclosure of information to unauthorized people, resources, or processes. Organizations collect large amounts of public data — such as names and telephone numbers — alongside **sensitive information** that must be shielded from unauthorized access. Protecting confidentiality relies on data encryption, authentication, access control, and employee security training.
+
+**AAA security services.** Access control frameworks prevent unauthorized entry to computers, networks, and databases through three services: **Authentication** verifies user identity (for example, via a username or ID); **Authorization** governs which resources an authenticated user may reach, which operations they may perform, and when access is allowed; and **Accounting** tracks user activity, recording resources accessed, duration, and changes made.
+
+**Confidentiality versus privacy.** Although often used interchangeably, the two carry distinct legal meanings. Most private data is confidential, yet not all confidential data is private. **Confidentiality** applies to non-public records — held by financial institutions, hospitals, medical staff, law firms, and businesses — accessed only after authorization, and maintaining it is primarily an ethical duty. **Privacy** concerns the appropriate use of personal data: organizations collecting information from customers or employees must use it only for its intended purpose. In the United States, statutes and rules governing confidentiality and privacy include the *Privacy Act of 1974*, *Freedom of Information Act (FOIA)*, *FERPA*, *CFAA*, *COPPA*, *VPPA*, *HIPAA*, *GLBA*, *California SB 1386*, *U.S. Banking Rules and Regulations*, *PCI DSS*, and the *Fair Credit Reporting Act (FCRA)*.
+
+### Integrity
+
+The accuracy, consistency, and trustworthiness of data throughout its entire life cycle, sometimes summarized simply as **quality**. Organizations weigh integrity according to how data is used: a social platform such as Facebook does not verify every profile post, whereas a bank or financial institution depends on strict accuracy for every account and transaction. Loss of integrity can render an entire data repository unreliable or unusable.
+
+Organizations maintain integrity through **hashing**, **data validation checks**, **data consistency checks**, and **access controls**. An **integrity check** measures whether a file, image, or record has remained consistent by running a hash function to capture a snapshot of the data at a specific instant in time.
+
+### Availability
+
+The principle that information systems and services must remain accessible to authorized users whenever needed, despite cyberattacks or hardware failures. High-availability architectures rest on three design principles: **eliminate single points of failure**, **provide for reliable crossover**, and **detect failures as they occur**.
+
+Organizations sustain availability through seven operational practices: regular equipment maintenance, operating system and software updates, testing backups, disaster recovery planning, deploying resilient new technologies, monitoring for unusual activity, and testing systems specifically to verify availability.
+
+## The three states of data
+
+### Data at rest
+
+Information retained on a storage device when no user or process is actively using it. Storage may sit locally on a computing device or centrally on a network.
+
+<DataTable caption="Four storage architectures used to hold data at rest.">
+
+| Architecture | Structure | Key characteristics |
+| --- | --- | --- |
+| Direct-Attached Storage (DAS) | Storage connected directly to a single computer (hard drive, USB flash drive). | Simple local storage; not shared natively across a network. |
+| Redundant Array of Independent Disks (RAID) | Combines multiple physical hard drives into one logical volume seen by the OS. | Improves read/write performance and provides fault tolerance against drive failure. |
+| Network-Attached Storage (NAS) | Dedicated storage device connected to a network for centralized file access. | Flexible and scalable; administrators add capacity as needed. |
+| Storage Area Network (SAN) | High-speed network-based storage architecture linking multiple servers to a centralized disk repository. | High-speed interfaces, strong performance, and shared server access. |
+
+</DataTable>
+
+### Data in transit
+
+Information being transmitted from one device to another across **sneaker net** (physically carrying removable media between machines), **wired networks** (cables), or **wireless networks** (airwaves). Protecting data in transit is among the hardest tasks in cybersecurity because attackers can target all three CIA properties at once: capturing and stealing packets (**confidentiality**), intercepting and altering payloads (**integrity**), or deploying rogue or unauthorized devices to disrupt transmission (**availability**).
+
+### Data in process
+
+Information during initial input, modification, computation, or output. Integrity protection begins at initial input — whether through manual typing, form scanning, file uploads, or sensor feeds — because each channel can introduce corrupted values. During computation, **data modification** occurs legitimately through user edits, program calculations, encoding/decoding, compression/decompression, and encryption/decryption, or illegitimately through equipment failure and malicious code corruption.
+
+## Cybersecurity countermeasures
+
+### Technology safeguards
+
+Technical controls span four deployment layers across hosts, appliances, networks, and cloud platforms.
+
+<DataTable caption="The four layers of technological safeguards introduced in Module 3.">
+
+| Layer | Examples and mechanisms |
+| --- | --- |
+| Software-based | Programs and services safeguarding operating systems, databases, workstations, portable devices, and servers. |
+| Hardware-based | Dedicated appliances installed inside network facilities: firewall appliances, Intrusion Detection Systems (IDS), Intrusion Prevention Systems (IPS), and content filtering systems. |
+| Network-based | Virtual Private Networks (VPNs) encrypting packet payloads between endpoints over public networks; Network Access Control (NAC) verifying antivirus and OS updates before admitting devices; and wireless AP authentication and encryption. |
+| Cloud-based | Software as a Service (SaaS) hosting apps and data on provider servers; Infrastructure as a Service (IaaS) providing virtualized servers, storage, and hardware; and virtual security appliances running hardened OS images on virtualized hardware. |
+
+</DataTable>
+
+### Education and training
+
+Technology alone fails when employees are unaware of safe procedures. Formal security awareness programs should be built into employee onboarding, tied to job requirements and performance evaluations, delivered through in-person workshops and online courses, and run continuously as new threats evolve.
+
+### Policies, standards, guidelines, and procedures
+
+Written governance translates management intent into repeatable daily operations.
+
+<DataTable caption="How organizational security documents differ in scope, authority, and detail.">
+
+| Document type | Purpose and flexibility |
+| --- | --- |
+| Security policy | States the organization’s security objectives, rules of behavior for users and administrators, and system requirements. |
+| Standards | Mandatory technology choices, criteria, and operating rules that keep network administration consistent. |
+| Guidelines | Flexible, usually non-mandatory recommendations explaining how to perform tasks securely and how standards are developed. |
+| Procedures | Longer, detailed step-by-step instructions — often with diagrams or graphics — for implementing policies and standards. |
+
+</DataTable>
+
+## IT security management framework: the ISO model
+
+Securing an entire enterprise end to end exceeds the expertise of any single specialist. The **International Organization for Standardization (ISO)** and the **International Electrotechnical Commission (IEC)** therefore created a comprehensive management framework: **ISO/IEC 27000** (first published in 2005 and revised in 2013). The ISO cybersecurity model is to security professionals what the **OSI networking model** is to network engineers — a shared reference architecture for complex systems. Although not legally mandatory, most countries treat ISO/IEC 27000 as the de facto standard for building an **Information Security Management System (ISMS)**.
+
+Twelve interconnected security domains surround core network security in the ISO/IEC 27000 model: *Risk Assessment*, *Security Policy*, *Organization of Information Security*, *Asset Management*, *Human Resources Security*, *Physical and Environmental Security*, *Communications and Operations Management*, *Information Systems Acquisition, Development and Maintenance*, *Access Control*, *Information Security Incident Management*, *Business Continuity Management*, and *Compliance*.
+
+To apply the framework, an organization first narrows down which domains, control objectives, and controls fit its operations using **ISO/IEC 27001** control objectives as an applicability checklist tied to upper management’s policies, procedures, and guidelines. IT professionals then implement **ISO/IEC 27002** controls for technical direction across CIA objectives and data states: the network security team guards data in transmission, programmers and data-entry staff guard data in processing, and hardware and server specialists guard stored data.
+
+<Callout title="When you review">
+Name all three dimensions and nine elements of the McCumber Cube, distinguish confidentiality from privacy, contrast DAS, RAID, NAS, and SAN, and separate policy, standards, guidelines, and procedures from ISO 27001 vs. ISO 27002.
+</Callout>
